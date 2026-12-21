@@ -1,0 +1,41 @@
+{
+  "status": "PROPOSED_NEXT_CANDIDATE_FIC_PROFILE_NOT_APPLIED_TO_FROZEN_APP",
+  "purpose": "Three photo actors are all qualified device users; visitor is distinct and never a legitimate system user",
+  "system_users": [
+    {
+      "account_id": "FIC-U-A",
+      "provisioned_device": "FIC-D-A",
+      "qualification": "SERVER_PREPROVISIONED_SYNTHETIC_OWNER_FACT_NOT_REAL_HARDWARE_PROOF"
+    },
+    {
+      "account_id": "FIC-U-B",
+      "provisioned_device": "FIC-D-B",
+      "qualification": "SERVER_PREPROVISIONED_SYNTHETIC_OWNER_FACT_NOT_REAL_HARDWARE_PROOF"
+    },
+    {
+      "account_id": "FIC-U-C",
+      "provisioned_device": "FIC-D-C",
+      "qualification": "SERVER_PREPROVISIONED_SYNTHETIC_OWNER_FACT_NOT_REAL_HARDWARE_PROOF"
+    }
+  ],
+  "device_ownership_rule": "one owner per device; no per-account permanent maximum chosen; do not add a reverse unique account constraint from this example",
+  "photo_scenario": {
+    "A": "qualified device user and original uploader",
+    "B": "qualified device user and actual activity participant; not appearing in PNG is irrelevant",
+    "C": "qualified device user, not activity participant; denied absent resource grant, may read exact PNG only after valid additional authorization within finalized participation/authorization rules"
+  },
+  "visitor": {
+    "subject_id": "FIC-VISITOR-NO-DEVICE",
+    "system_account": false,
+    "device": null,
+    "can_register_or_gain_system_eligibility_via_invitation_or_photo_grant": false,
+    "credentials": "none by default; any legacy-orphan negative fixture must be explicitly owner-provisioned as invalid, never promoted to a valid user"
+  },
+  "friend_graph": {
+    "status": "NOT_DECIDED_BY_THIS_PROFILE",
+    "C_vs_AB": "no implicit friendship grant; no proof of final nonfriend participation policy",
+    "note": "system qualification does not authorize activity participation, photo access or messaging"
+  },
+  "execution": "NOT_IMPLEMENTED_NOT_APPLIED",
+  "C_firmware_or_message_device_runtime": "NOT_IMPLEMENTED_BY_PROFILE; provisioning a photo eligibility fact does not claim actual third device firmware/messages"
+}

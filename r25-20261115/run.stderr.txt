@@ -1,0 +1,6 @@
+Running as unit: r25-record-playback.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 7.966s
+             CPU time consumed: 5.787s
+                   Memory peak: 50.3M (swap: 0B)

@@ -1,0 +1,45 @@
+QA-R26 — PASS_SCOPED
+2026-11-15, independent Windows / Python 3.14.10 execution.
+
+固定被测包：pendant-thumbnail-r26-candidate-01.zip
+SHA256: 05527e51e8b71b5c5a39d02c34d1d90e76ab22e0ff4becdd1cddf8253e0b0bc4
+包含 825 项，824 条逐文件清单全部重算通过，ZIP CRC 通过。测试后原交接 ZIP 哈希仍一致。
+作者 validation ZIP 的 SHA256 与交接一致：1b277cf04d5ff45f13cb2fe745d588d099535b512c2a16b035c579750bc89a3c；该 ZIP 的 CRC 通过。作者测试没有执行，其 8 组 / 244 检查 / 241 HTTP 不计入本回执。
+自有新目录执行，固定选取 134 个源文件；其中继承的 128 个 r25 文件均与上一固定包逐字节相同。每个子进程实际加载 48 个被测 Python 模块，加载哈希与固定清单一致。测试后源文件哈希一致，未修改冻结被测源码。
+
+最终采用 8 组，共 792 / 792 检查通过、351 次真实本机回环 HTTP、11 个正常服务生命周期：
+  pixels-02           158 checks / 55 HTTP / 1 lifecycle
+  nonparticipant-02    63 checks / 28 HTTP / 1 lifecycle
+  late-members-03     132 checks / 61 HTTP / 1 lifecycle
+  current-facts-04     69 checks / 29 HTTP / 1 lifecycle
+  cache-faults-04      79 checks / 33 HTTP / 2 lifecycles
+  busy-revoke-05       58 checks / 30 HTTP / 3 lifecycles
+  http-boundaries-04   49 checks / 38 HTTP / 1 lifecycle
+  capacity-04         184 checks / 77 HTTP / 1 lifecycle
+
+逐像素验证使用自编解析式源图与预期 RGB，不导入被测解码器、缩略图算法或作者测试 oracle。实际 HTTP 返回 PNG 由独立 stdlib CRC / zlib / PNG 行过滤解析器重开检查。覆盖灰度 1/2/4/8/16、RGB 8/16、索引色 1/2/4/8 共 11 种组合，源图含 PNG 过滤器 0–4，另含小图不放大、宽/高图、1×256、256×1、256×256 边界。尺寸及每个输出 RGB 像素均按声明的左上取样与向下取整规则独立计算。
+
+当前参与者 C 在上传前加入活动后可读缩略图，无图中人物条件或人脸字段。C 只有已预置设备所有者事实，未新增 C 固件或现实设备证明。此路径未使用两两好友关系推导。
+非参与者：预热上传者缓存后仍拒绝 C；预览授权不生效，明确确认单图原始 PNG 字节授权后才可读。授权方设备所有者事实失效、显式撤销、旧确认回执重放均不能取得当前读取权。
+后加入成员：A、B 上传相同原始字节但产生不同 photo_id；C 后加入时两张旧图均拒绝。B 不能代 A 批准，A 批准只放行 A 的图，B 必须另行批准。撤销 A 的授权不会误撤 B 的授权；旧回执不能恢复 A 的访问。C 退出后新旧图均拒绝，重新加入后旧成员修订绑定的授权失效。
+资格与原图完整性：预热后删除读取者 C 的当前设备所有者事实，图片与描述符均 403；恢复自有事实后正常。原图 BLOB 损坏、同长度 TEXT、原图行缺失均令图片与描述符 404，即使缓存已预热也不取用缓存。恢复原自有 BLOB 后结果再次与解析式像素一致。
+缓存：实际命中计数已观察；所有预期拒绝的图片和描述符读取前后，缓存 audit 完全不变。官方私有实验控制注入 CORRUPT_BYTES / TEXT / WRONG_SOURCE / SWAP_OTHER_ENTRY 后均重新生成正确像素。33 张不同小图触发容量 32 的 LRU 淘汰，首图重取再次生成；进程重启清空内存缓存。
+忙库：持主库 BEGIN IMMEDIATE 写锁时公开撤权返回 503；负意图已持久写入安全 sidecar，当前进程立即拒绝缓存读取。保持写锁并重启实际 OS 进程，SQL 中原授权仍在，证明撤权尚未 SQL 对账；新进程缓存为空，旧会话失效。释放锁及后续重启、重新登录后仍拒绝被撤权目标，上传者正常可读。没有自动重发该撤权或排队正向授权。
+HTTP 边界：匿名与 URL token 不能读；额外或重复参数、Range 和条件请求均拒绝；HEAD 为 405；错误活动绑定拒绝。返回图片使用 private, no-store / nosniff，未产生公开不可撤销 URL 或 304 绕过。
+
+早期 QA 驱动记录完整保留，不计为最终通过组，也不归因于产品失败：
+  attempt 01：8 个组各到活动创建即停止，驱动误预期 200，实际正确返回 201；56 HTTP / 80 checks / 8 lifecycles。
+  late-members-02：驱动误把相册操作拒绝预期为缩略图读取的 404，实际按相册约定返回 403；24 HTTP / 44 checks / 1 lifecycle。
+  current-facts-03：驱动误把 active 控制标志当作系统用户资格，实际资格按 SYSTEM-USER-PROFILE 明确取决于当前所有者事实；14 HTTP / 22 checks / 1 lifecycle。C 原本 active=false，200 符合交接定义。最终改用移除所有者事实测试资格失效。
+  busy-revoke-04：54 / 54 检查、29 HTTP、2 lifecycles 已通过；因补测持锁期间重启，由 busy-revoke-05 替代计入最终结果，未重复累计。
+driver-attempt-01.py 至 driver-attempt-04.py、逐组结果、HTTP 原始轨迹、状态、私有测试控制和冷库全部保留。
+
+全部保留运行合计 474 次 HTTP、992 条检查记录、23 个正常生命周期、211 个被观察状态。最终通过计数只选上述 8 组。
+23 个进程均已 wait，exit=0，无强杀、stderr 为空。清理报告确认监听 fileno=-1、服务线程停止、继承 mapping/video/player 关闭、播放器输出释放，缩略图缓存 closed=true / entries=0 / cached_bytes=0。额外通过 Windows 进程状态与本机端口探测确认对应进程均已退出、端口不监听。
+76 个冷 SQLite 数据库逐个以只读方式 PRAGMA integrity_check=ok，连接关闭；122 条相册/PNG 事件的请求体哈希与冷库账本或持久负意图对账一致。86 份实际 PNG 响应文件重开、CRC 与 HTTP 响应哈希一致；85 条解析式像素观察对账一致。另 1 份 PNG 是上述错误 active 预期时收到的保留响应，重开结构通过，但没有被计作最终像素断言通过。四个数据库的观察快照分别读取，不声称跨库全局原子快照。
+
+结论仅针对固定 r26 合成缩略图增量。未重跑 r25 播放全套或语音全套，未执行浏览器、现实用户、真实图片、硬件、真实声音或服务器部署测试。启动参数/旧核心拒绝的作者负向启动测试未在此另行复跑。
+64×64、具体取样算法和缓存容量 32 均为实验配置，未选定产品政策。受支持的有界不透明 PNG 子集不等于完整 PNG 解码器。未加入 EXIF、推荐、时间地点匹配或通用非好友参与政策。退出后的照片处置仍是 UNDECIDED_NOT_EXECUTED；已交付到客户端的图片字节不能远程抹除。
+
+完整机器结果：FINAL-RESULTS.json、post-run-reconciliation.json、input-verification.json。
+本目录 SHA256SUMS.txt 覆盖封存载荷；backup/ 不递归纳入载荷。备份 SHA256 与独立 ZIP 重开核验见 backup/SHA256.txt、backup/independent-verification.json。该备份为本机副本，不声称异地备份。

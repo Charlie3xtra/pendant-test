@@ -1,0 +1,218 @@
+{
+  "schema": "r25-server-portable-handoff/1",
+  "date": "2026-11-15",
+  "execution_status": "NOT_EXECUTED_SERVER_OR_NEW_TESTS_IN_THIS_HANDOFF_TURN",
+  "gate_status": "FROZEN_CANDIDATE_AND_VERIFIED_FINAL_RECEIPT_READY_FOR_DSH",
+  "candidate": {
+    "file": "pendant-player-r25-candidate-01.zip",
+    "sha256": "57d07a75593cfd501a94367270dd0c15a2c53216c9be7c0d2a27732e858fe5b5",
+    "bytes": 7525802,
+    "members": 753,
+    "manifest_rows": 752
+  },
+  "final_QA": {
+    "status": "PASS_DECLARED_FULL_SYNTHETIC_SOFTWARE_CHAIN_SCOPE",
+    "verified_same_SUT": true,
+    "SUT_sha256": "57d07a75593cfd501a94367270dd0c15a2c53216c9be7c0d2a27732e858fe5b5",
+    "receipt_file": "QA-FIXED-RECEIPT.txt",
+    "receipt_sha256": "4489ad8b4920933a7abee2f9613dee7506f638f6d2f484921f23728fd5d18368",
+    "archive_sha256": "21f1a528211f20f66318a72dd3733dd02b38145751072f78cef2cf3eb85a5867",
+    "archive_bytes": 16033230,
+    "archive_included_in_server_packet": false,
+    "groups_across_runs": 7,
+    "checks": 309,
+    "HTTP": 189,
+    "single_full_suite": false,
+    "adopted_runs": [
+      "02 six groups",
+      "updates-04 one corrected group"
+    ]
+  },
+  "entry": {
+    "file": "run_record_playback_validation.py",
+    "sha256": "66e18851b2c86c484aba29a8b78d8b4ec9bc45ee48042491965880c673ea4793",
+    "cwd": "/ABS/EXTRACTED_R25",
+    "argv": [
+      "/ABS/EXISTING_CPYTHON_3_14",
+      "-B",
+      "-W",
+      "error::ResourceWarning",
+      "/ABS/EXTRACTED_R25/run_record_playback_validation.py",
+      "--out",
+      "/ABS/NEW_R25_EVIDENCE"
+    ]
+  },
+  "preflight": {
+    "file": "CHECK-FILES.py",
+    "read_only": true,
+    "argv": [
+      "/ABS/EXISTING_CPYTHON_3_14",
+      "-B",
+      "/ABS/SERVER_PACKET/CHECK-FILES.py",
+      "--packet-root",
+      "/ABS/SERVER_PACKET",
+      "--source-root",
+      "/ABS/EXTRACTED_R25"
+    ]
+  },
+  "environment": {
+    "interpreter": "existing CPython3.14; authored Windows3.14.10; server run not performed here",
+    "stdlib": [
+      "sqlite3 with transactions/WAL/foreign keys/URI",
+      "hashlib including pbkdf2_hmac",
+      "wave/struct/io",
+      "http.server/urllib",
+      "subprocess/threading",
+      "pathlib/json",
+      "fcntl on POSIX or msvcrt on Windows"
+    ],
+    "required_capabilities": [
+      "read full 753-file package without byte conversion",
+      "new writable absolute evidence directory outside source",
+      "regular nonlinked paths and single-link files",
+      "loopback 127.0.0.1 ephemeral bind",
+      "own child processes and stdin/stdout pipes",
+      "SQLite and per-instance exclusive file locks",
+      "fsync and atomic replace in own roots"
+    ],
+    "not_required_for_this_entry": [
+      "Node execution",
+      "pip/npm/dependency installation",
+      "audio device or codec service",
+      "GPU/BT/NFC/hardware",
+      "browser",
+      "external network/provider/production URL"
+    ]
+  },
+  "expected_portable": {
+    "status": "PASS",
+    "driver_exit_code": 0,
+    "strict_parent_stderr_clean": true,
+    "scenario_count": 10,
+    "check_count": 107,
+    "actual_HTTP": 135,
+    "error": null,
+    "normal_service_lifecycles": 2,
+    "expected_old_generation_startup_exit1": 1,
+    "independent_QA_counts_are_not_this_entry": true
+  },
+  "optional_trace": {
+    "default_execute": false,
+    "file": "run_record_playback_trace.py",
+    "expected_steps": 12,
+    "HTTP": 13,
+    "new_coverage_groups": 0,
+    "new_out_required": true
+  },
+  "supervision": {
+    "global_timeout_in_frozen_wrapper": false,
+    "unbounded_wait_points": [
+      "outer subprocess.run",
+      "startup stdout.readline",
+      "control stdout.readline",
+      "shutdown stdout.read before wait(timeout=15)"
+    ],
+    "DSH_external_job_process_tree_supervision_required": true,
+    "timeout_is_not_proof_of_port_closure": true,
+    "parent_abrupt_kill_cleanup_guaranteed": false
+  },
+  "preserve_results": [
+    "strict-run.json",
+    "result.json",
+    "driver.stdout.txt",
+    "driver.stderr.txt",
+    "process-*.stderr.txt",
+    "unadopted-player.stderr.txt",
+    "source-audit.json",
+    "updated-catalog.json",
+    "complete FIC-service root including 4 SQLite DBs/WAL/SHM/markers/time-floor/lock files",
+    "FIC-unadopted evidence"
+  ],
+  "execution_boundaries": {
+    "only_own_loopback_and_new_FIC_roots": true,
+    "no_old_root_adoption": true,
+    "no_source_patch": true,
+    "no_browser_access_or_retry": true,
+    "no_real_audio_hardware_music": true,
+    "no_server_operation_by_preparer": true,
+    "no_new_tests_by_preparer": true,
+    "no_global_cross_DB_atomicity_or_power_loss_claim": true,
+    "public_catalog_update": false,
+    "special_content_trigger": "UNRESOLVED_NOT_IMPLEMENTED",
+    "voice_r4_integrated": false
+  },
+  "entry_sources": {
+    "run_record_playback_validation.py": {
+      "sha256": "66e18851b2c86c484aba29a8b78d8b4ec9bc45ee48042491965880c673ea4793",
+      "bytes": 1623
+    },
+    "portable_record_playback.py": {
+      "sha256": "585fe5412d0143f6ce12e70b1f1934d5611b5ce3c04355bc4d3c888954d7345f",
+      "bytes": 17288
+    },
+    "portable_record_mapping_slice.py": {
+      "sha256": "9f5c0534684685264ec8f42a23b0920d70e5e2f77c6990775247441311c34bdb",
+      "bytes": 15978
+    },
+    "record_playback_process.py": {
+      "sha256": "370bd20a5e844633fbb88cf133736d8de1f6f4682640b9edf48cc0bc3799864d",
+      "bytes": 4370
+    },
+    "record_player_model.py": {
+      "sha256": "30b133817ff3af04f638be88bc83eb86c1b49d455e43c1db3279d5dc0b8f1fae",
+      "bytes": 16807
+    },
+    "record_player_service.py": {
+      "sha256": "058f802723fe9e0ff2a95fbee24ca9e912e13642cf4d687de726860cbf7d7826",
+      "bytes": 9029
+    },
+    "record_mapping_bridge.py": {
+      "sha256": "a292b235a5dad1fc15de9d0032b65e9f1a3911ec67811dd6e8721a02ce37fca3",
+      "bytes": 11150
+    },
+    "record_mapping_service.py": {
+      "sha256": "8bb391a7569cd9296a3c2b6a8e3730b18656fd9e3cac76d9575907c7d8cbfb73",
+      "bytes": 4455
+    },
+    "RECORD-PLAYER-PROFILE.json": {
+      "sha256": "da96951b1dc71bcfbac68f020f33a1c58b630e0f3543bc827789cd7a16f174a4",
+      "bytes": 644
+    },
+    "RECORD-MAPPING-PROFILE.json": {
+      "sha256": "651ea1080e97186d502bcb43576c2090d00c1766c0cdbb8f91d0608a804a73c8",
+      "bytes": 596
+    },
+    "SYNTHETIC-PLAYER-MEDIA.json": {
+      "sha256": "1788964e2c119d39894c03610e3f711dac0cef5f7871d15a6d9bb3e98b1fd56c",
+      "bytes": 10471
+    },
+    "CONTACTS-FIC-PROFILE.json": {
+      "sha256": "e62b847866c615a45aac41a1c7aa9e829c4af1a8b390098950ee54b5fedcff42",
+      "bytes": 1821
+    },
+    "SOFTWARE-LAB-PROFILE.json": {
+      "sha256": "e281dadf77c24b85147d8731e2fd8fd602b8760983851cf55ce32eeef978be9d",
+      "bytes": 382
+    },
+    "PAIRING-VIDEO-SQLITE-PROFILE.json": {
+      "sha256": "513fd75ae635bfa284a928c7d7c7bc8f925d63a2256e0768e03ebde858553f13",
+      "bytes": 553
+    },
+    "PNG-SUBSET-PROFILE.json": {
+      "sha256": "75d1afbe201f0385512cd2dd95a09195111224d6932aba66cc75774af2cb36a9",
+      "bytes": 492
+    },
+    "references/qa-v5/FIC-provision.json": {
+      "sha256": "a2b2c10e953b47250b607e98c2c8ab31af6deb8e28da52c3e23eb99e2bcfadd1",
+      "bytes": 8431
+    },
+    "account_device_service.py": {
+      "sha256": "9bbe9640f3f8f519934a05c1ec386e106d580bdd0438402306b6264be8cf3552",
+      "bytes": 16603
+    },
+    "video_sqlite_repository.py": {
+      "sha256": "06268e452437d7f34d7b7ea96e6c78d5f2d57c63e806a2aa787760edc6128436",
+      "bytes": 16009
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "evidence_level": "ACTUAL_HTTP_SQLITE_ADAPTER_CANDIDATE",
+  "new_video_cases": 10,
+  "affected_r18_regressions": [
+    "S10",
+    "S15",
+    "T01",
+    "T13",
+    "T14"
+  ],
+  "source_actual_HTTP": 535,
+  "source_cases_passed": 15,
+  "source_portable_checks": 57,
+  "source_portable_HTTP": 23,
+  "actual_processes": 3,
+  "first_process_abruptly_terminated": true,
+  "upstream_nine_tests_repeated": false,
+  "A08_SQLite_executed": true,
+  "durability_implemented": true,
+  "durability_accepted": false,
+  "independent_QA": "PENDING_EXACT_HASH",
+  "real_video": false,
+  "native_browser": false,
+  "actual_camera": false,
+  "A06_imported_or_executed": false
+}

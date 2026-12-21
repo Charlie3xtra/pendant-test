@@ -1,0 +1,27 @@
+{
+  "sha256": "b9b47ed4fdb609a956a5eebc3b62c909454cdb78fa5a79ab9cfecfd35b0af3ca",
+  "selected_JS_files": {
+    "app.mjs": "eba148624dc6251e28ef8126c3d0d0ffbea9807005baf651d2ce6348cd94d0e0",
+    "provider.mjs": "e3634e104ba79e57b846bdcbc632351b94076d001cc192af3d9eeaa109532e3f",
+    "test-teardown.mjs": "971f742121aff34cb44267f5afeebd9b4073a3b3d095d6ec2b2babf0f0a5f3ab",
+    "test-dom.mjs": "8680a424066226ece99cfa4b2730c5cc763a856f2164ae21c7089a45c9f29a03",
+    "test-dom-persistence.mjs": "23f5f7417327ea669dc5803d59a9d0f8d9377bc7db5bb57f07ded70374384bc3",
+    "test-provider.mjs": "49863fd1bd24d7302f5a0a1ade8361176587fa2bedf12995937de897ec313b5a",
+    "test-persistence-model.mjs": "63a4eafb0c7ff8cc4fe6e7711b3ccd7cce58b2661eda375f60fa22899105a59e"
+  },
+  "SQLite_files_hashes_only_NOT_COPIED": {
+    "private-video-pairing-teardown-candidate/synthetic_backend.py": "0470fccf4bb7286910277f1ce6887349bd8b60bc68da754e87c6227b5ce92302",
+    "private-video-pairing-teardown-candidate/test_sqlite.py": "fdec63ea243ab0ceb3be3df9539eb7a93bb2aef1a9327269b579508023f3b3c1"
+  },
+  "accepted_persistence": false,
+  "status_at_original_pin": "COORDINATOR_REPORT_8_OK_1_TEARDOWN_WINERROR32_RETEST_PENDING",
+  "latest_coordinator_status": "CLEANUP_FIX_FORMAL_9_OF_9_EXIT0_NO_WARNING; EXACT_NEW_SOURCE_HASH_AND_INDEPENDENT_QA_PENDING",
+  "cleanup_fixed_ZIP_SHA": "eabe133657444d3d23b60c81018c113209151991536f6be8f557df36644b7cfd",
+  "cleanup_owner_evidence_ZIP_SHA": "468bb0b7fa8e52174b0708982d223ca5df10828b04c73cff78326b2cd244afc0",
+  "cleanup_code_hashes": {
+    "synthetic_backend.py": "0470fccf4bb7286910277f1ce6887349bd8b60bc68da754e87c6227b5ce92302",
+    "test_sqlite.py": "18f1c9b8e16157ca5c3a96e9bf3a563c30f447e1e402e1daf3a1e45aa3afb4f8"
+  },
+  "cleanup_source_included_in_runtime": false,
+  "cleanup_independent_QA": "PENDING_NO_ACCEPTED_RECEIPT_RECEIVED"
+}

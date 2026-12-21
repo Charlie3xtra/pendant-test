@@ -1,0 +1,95 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "revision": "qualified-device-users-and-media-type-r16",
+  "extra_interface_version": "pendant-photo-extra/0.1",
+  "envelope_protocol_version": "pendant-album-http/0.1",
+  "identity": "real local password verification and header-only random session; A/B/C public synthetic credentials, not production identity",
+  "public_C_password": "FIC-PASSWORD-C-ONLY-LOCAL-EXPERIMENT",
+  "C_device_ownership": "FIC-D-C server preprovisioned owner fact; active control0; C runtime not implemented",
+  "capability_discovery": "GET /api/identity/me boundaries.extra_photo_access; same authenticated subject only",
+  "command_endpoint": "POST /api/album/commands exact {scope,protocol_version,request_id,op,fields}; existing account-scoped immutable original-request body hash/query contract applies",
+  "extra_ops": {
+    "photo.extra.preview": [
+      "activity_id",
+      "photo_id",
+      "target"
+    ],
+    "photo.extra.confirm": [
+      "approval_id",
+      "expected_digest",
+      "confirmed"
+    ],
+    "photo.extra.revoke": [
+      "grant_id",
+      "expected_grant_revision"
+    ]
+  },
+  "new_reads": {
+    "GET /api/album/extra-inbox": "only current effective grants addressed to authenticated account, exact photo/activity IDs, issuer, scope, resource hash and grant revision; no activity membership",
+    "GET /api/album/extra-issued": "only grants issued by own original-uploader account; optional exact activity_id+photo_id filter; available for restriction even after issuer leaves",
+    "GET /api/album/photo?activity_id=...&photo_id=...": "current member uses existing member-photo ACL; nonmember may use one current explicit extra grant; unknown/unauthorized same403"
+  },
+  "scope_fixed_by_server": "NONPARTICIPANT_SINGLE_PHOTO_DESCRIPTOR_READ",
+  "preview_bindings": [
+    "purpose",
+    "activity_id",
+    "photo_id",
+    "target",
+    "issuer",
+    "immutable resource_sha256",
+    "issuer member revision",
+    "target participation state and revision",
+    "activity membership revision",
+    "photo ACL revision",
+    "expected prior extra-grant revision",
+    "activity_membership_granted=false"
+  ],
+  "issuer_policy": "minimal local engineering candidate: original uploader who remains current JOINED member. No broad delegation policy inferred from user decisions.",
+  "target_policy": "qualified system user plus existing nonparticipant/current-revision resource rules; no visitor promotion",
+  "validity": "local candidate until explicit revoke while issuer membership, target participation binding and immutable resource remain valid; no production TTL decided. A membership transition invalidates old binding; join/exit does not revive old grant.",
+  "member_old_photo_rule": "separate old photo.expansion table/purpose. Extra grants cannot bypass joined later-member old-photo requirement; cross-purpose approval IDs denied. Extra confirmation does not update member photo ACL revision/grants.",
+  "restriction": "RAM closes then fsync restrictive album_extra_revoke journal, SQL plus original-request receipt reconciles atomically. Busy503 remains denied, duplicate pending intent blocked, restart restores restriction. Failed journal is not durable success.",
+  "history": "exact original-request replay/query is historical only and current_access_granted=false; cannot reactivate revoked permission or apply old revocation to a later regrant",
+  "ui": "/album supports A/B/C, separate member expansion and nonparticipant extra preview/confirmation buttons, received inbox and own issued-grant revoke; token/password RAM only, persistent unknown original ID+body hash only",
+  "dependencies": {
+    "python": "3.10+ standard library driver",
+    "node": "existing runnable20+ required for default provision validator; PENDANT_SIM_NODE explicit path first, else PATH, existing Windows fallback only on Windows",
+    "diagnostics": "runtime_node.py probes --version, no install/download/fallback hiding invalid explicit setting",
+    "linux_tests": "local injected Linux branch simulation only; final actual Linux DSH"
+  },
+  "startup": "python -B serve_extra_album.py --db NEW_OWN_R13_FIC_DB --port 8773 --log-retention-days 17 --session-ttl-seconds 600; values are explicit local test config, no production defaults",
+  "prior_database": "A/B-only prior database refused read-only before schema mutation; no migration of r12 demo or production DB",
+  "not_implemented_or_accepted": [
+    "real image bytes/upload/face analysis",
+    "exit photo retention/delete/ownership policy",
+    "production identity/device proof",
+    "complete diagnostic record deletion/raw recording",
+    "activity auto-join consent/encounter eligibility",
+    "admin member removal",
+    "native browser/physical BLE/hardware",
+    "actual r13 Linux/server execution"
+  ],
+  "acceptance": "CANDIDATE; current execution and independent QA in external immutable release receipts",
+  "r16_system_qualification": {
+    "version": "pendant-device-qualified-user/0.1",
+    "source_authority": "references/device-qualification-source/source-authority.json",
+    "predicate": "current server identity account joined to any identity_device_access owner fact; not active control flag",
+    "enforcement": [
+      "before login session insertion",
+      "each private session authentication",
+      "actor album_get/album_command/media_content",
+      "member lookups for issuer and target",
+      "activity.invite target",
+      "extra preview/confirm target and currently effective grant issuer/target"
+    ],
+    "discovery": "authenticated GET /api/identity/me:system_user_eligible=true and boundaries.system_user_qualification",
+    "positive": "A/B/C qualified synthetic owners; C nonparticipant is still a device user",
+    "negative": "orphan credential fixture valid password403,no session; invitations/extra photo grants cannot create eligibility",
+    "stored_type_fix": "original_png must be actual bytes on retrieval; invalid type is uniform404 without changing upload validation or old contract",
+    "qualification_vs_resource_errors": "authentication401; invalid current system qualification403; qualified actor forbidden/unknown/corrupt resource404",
+    "friend_policy": "not selected or expanded",
+    "C_runtime": "not implemented; owner fact only",
+    "binding_loss_test": "controlled owned SQLite fault injection,not public unbind/transfer API",
+    "independent_QA": "PENDING_NEW_FIXED_CANDIDATE"
+  }
+}

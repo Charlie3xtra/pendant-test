@@ -1,0 +1,33 @@
+{
+  "status":"PROPOSED_NEXT_INCREMENT_NOT_IMPLEMENTED_OR_ACCEPTED",
+  "gap":"NONPARTICIPANT_EXTRA_AUTHORIZATION_ENDPOINT_UI_AND_POSITIVE_READ_FLOW_MISSING",
+  "frozen_r12_sha256":"24bc278c69a90a5d4785ee947b367e484f9f0a331b996e7a111d783829081532",
+  "current_limits":{"identity":"only preprovisioned FIC-U-A/B, no native authenticated C", "read":"current activity member required before per-photo ACL", "old_photo_expansion":"target must be current joined member", "UI":"A/B options and old-photo expansion only", "media":"synthetic metadata only, no actual image upload"},
+  "separate_models":{
+    "member_old_photo_expansion":"existing uploader-confirmed exact photo/current member and revision binding",
+    "nonparticipant_extra_grant":"new explicit authorized subject/object/scope/revision purpose, without implicit activity membership; issuer policy to be resolved"
+  },
+  "proposed_minimum_slice":[
+    "independent new candidate directory; frozen r12 and shared contracts unchanged",
+    "explicit server-provisioned third synthetic account with actual local password/session verification, no public actor/session bypass or production identity claim; keep account, device-control and album grant scopes separate",
+    "reviewable extra-grant request, authoritative issuer checks, explicit confirmation, original request ID query/dedup, separate revoke path",
+    "bind exact target, immutable objects/versions, intended readable scope and authorization revision; no old-photo expansion intent reused as an extra grant",
+    "server reads evaluate actual current membership or a currently valid explicitly scoped extra grant; no client permission boolean, no implicit friend grant",
+    "stale preview/response and withdrawn grants deny new access; uncertain commit only original-ID query, no automatic resend",
+    "separate UI labels for participating member old-photo expansion and nonparticipant extra authorization; keep current account generation and unknown-request recovery barriers"
+  ],
+  "central_policy_questions":["who may issue the extra authorization", "which objects and read surfaces the grant covers, including whether any activity summary/list is included", "expiry and revocation rules; no invented production TTL", "relationship to uploader consent and other photo purposes without conflating member old-photo approval", "withdrawal propagation and cached or already delivered copies"],
+  "minimum_actual_service_acceptance":[
+    "A/B join through real service; A shares synthetic metadata; B reads without any face predicate",
+    "authenticated nonparticipant C denied before grant; an unknown photo probe does not disclose existence",
+    "valid explicit extra grant permits only its declared scope while C remains a nonmember; UI does not claim a member join",
+    "invalid issuer, other target, changed object/revision, wrong purpose, revoked grant and changed session deny access",
+    "later-member old-photo flow remains separately uploader-confirmed and its approval cannot authorize nonmember C",
+    "original-ID query/dedup, SQL-busy restriction, real restart and no-secret logging verified in owned processes",
+    "record backend HTTP, original adapter DOM+HTTP and native browser evidence separately; no fixture result substituted"
+  ],
+  "not_started":true,
+  "r13_existing_scope_draft":"PRESERVED_NOT_REPLACED",
+  "real_photo_upload_or_face_analysis":"NOT_IMPLEMENTED_OR_CLAIMED",
+  "server":"DSH_ONLY_NO_SERVER_OPERATION_IN_THIS_REVIEW"
+}

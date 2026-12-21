@@ -1,0 +1,36 @@
+{
+  "status": "ACTIVE_SUPPORTED_R16_FIC_SERVER_PROVISION_ONLY_NOT_REAL_DEVICE_PROOF",
+  "version": "qualified-device-users-r16/0.1",
+  "system_users": [
+    {
+      "account_id": "FIC-U-A",
+      "device_owner_fact": "FIC-D-A",
+      "device_control_active": true,
+      "runtime_implemented": true
+    },
+    {
+      "account_id": "FIC-U-B",
+      "device_owner_fact": "FIC-D-B",
+      "device_control_active": true,
+      "runtime_implemented": true
+    },
+    {
+      "account_id": "FIC-U-C",
+      "device_owner_fact": "FIC-D-C",
+      "device_control_active": false,
+      "runtime_implemented": false
+    }
+  ],
+  "negative_credential_record": {
+    "account_id": "FIC-VISITOR-NO-DEVICE",
+    "system_user": false,
+    "device": null,
+    "login_with_correct_negative_password": "403 no session issued",
+    "source": "identity_service.NEGATIVE_CREDENTIALS; no public registration or qualification API"
+  },
+  "is_system_user_predicate": "current server identity account joined to any identity_device_access owner fact; not active control flag",
+  "no_reverse_account_unique_constraint": true,
+  "no_contact_or_friend_graph_added": true,
+  "nonfriend_participation_policy": "not inferred from this fixture",
+  "old_DB_migration": false
+}

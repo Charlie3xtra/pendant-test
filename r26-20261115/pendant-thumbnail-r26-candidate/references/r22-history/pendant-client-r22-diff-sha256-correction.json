@@ -1,0 +1,41 @@
+{
+  "scope": "DIFF_CHECKSUM_METADATA_CORRECTION_ONLY",
+  "candidate_sha256": "9dd12760d2ccc184fc325e07c408977ea48be3d60317b8e9e32a7d1db372ee04",
+  "candidate_modified": false,
+  "source_modified": false,
+  "original_declared_prewrite_text_sha256": "483d8733b789c46d746b1a1fd056c4fb1625c3c164da70887462e00d105a4e23",
+  "actual_frozen_diff_file_sha256": "d2849b256ab63cbd337b6bb36f76d652aa9e24f88ec9dae93aa9f911f9704594",
+  "frozen_manifest_matches_actual_diff_bytes": true,
+  "archive_and_external_diff_bytes_identical": true,
+  "canonical_review_diff": "pendant-client-r22-runtime-diff-canonical.patch",
+  "canonical_review_diff_sha256": "2245411605e45b21b3d5bd7dd0af2006e3eca1675328d7f03c7ce26c17564842",
+  "canonical_review_normalizes_line_endings": true,
+  "exact_source_byte_hashes": {
+    "contacts-client.js": {
+      "r21": "6dc30cea0a9c96e4599179ed3f256ff431817392315b916f4ed2b78c716b557c",
+      "r22": "565cb3298399305fb9be6a723c7655bac021c9db8a6e936064ebf970a617bfed"
+    },
+    "pairing-view.mjs": {
+      "r21": "d3e582546419fc457876b489fe63f28e94583a1f1d58045da2c97d83524231cb",
+      "r22": "98bc697ba4688ed3dbc468e3984f50f5245656e61511ba1c4cb926f88586433b"
+    },
+    "contacts-app.js": {
+      "r21": "67a996eb0f7b8bccef2fa95337db200b2670b29d3af9b1c170b1d30c96d529c2",
+      "r22": "44c267536b7f51a9a965bc246b5b013985d81bd0f8ecd9612dabc497400df379"
+    },
+    "workbench-app.js": {
+      "r21": "11c62fd1d2db9c9e409f280ddffc8ebff0255b81338675cdbf61042da27435ac",
+      "r22": "5baec52e6894957fb4536e9ea402db146f8ef2372814742d20d754f1e0c11af6"
+    },
+    "video_sqlite_repository.py": {
+      "r21": "b2d19e289e3786df2604e23a8e584fdc79744a0ea936a898ebd5005a50567494",
+      "r22": "06268e452437d7f34d7b7ea96e6c78d5f2d57c63e806a2aa787760edc6128436"
+    },
+    "pairing-workbench.html": {
+      "r21": "2558ca2f88f1d5c4de7e1ef057ec05ec9286b139f1ac23d0961db79e57f635d9",
+      "r22": "00224e7fc150ed4f9c533ae2274b2e16bf00e49e76943def8800765ac0f9f182"
+    }
+  },
+  "original_handoff_metadata_preserved": true,
+  "new_tests_or_approval_calls": false
+}

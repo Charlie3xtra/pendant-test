@@ -1,0 +1,19 @@
+A06 localhost synthetic HTTP tests — 2026-11-14
+Interpreter: C:\Users\Charlie\Documents\Codex\2026-11-13\simulation-tools\python-3.14.10\python.exe
+Command: <interpreter> -B outputs/localhost-backend/test_http.py
+
+Sandbox attempt 1: exit 1; 4 startup errors; temporary directory cleanup produced WinError 5 access denied. No HTTP scenario passed.
+Sandbox attempt 2: exit 1; 4 startup errors; cleanup access denied in workspace temporary directories obscured original startup errors.
+Sandbox diagnostic attempt 3: exit 1; 4 startup errors; sqlite3.OperationalError: unable to open database file. No test passed. Temporary directory cleanup may have left isolated fixture directories; no real data was used.
+Formal require_escalated approval granted for same local synthetic test. First authorized run: exit 0; 4 tests passed in 2.477s. Then a durable sequence field was added and the same test rerun under formal approval:
+
+test_confirmation_binding_and_idempotency (__main__.HTTPTests.test_confirmation_binding_and_idempotency) ... ok
+test_offline_and_disconnect_no_automatic_queue (__main__.HTTPTests.test_offline_and_disconnect_no_automatic_queue) ... ok
+test_restart_receipts_and_query (__main__.HTTPTests.test_restart_receipts_and_query) ... ok
+test_revoke_before_commit_or_delivery (__main__.HTTPTests.test_revoke_before_commit_or_delivery) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.650s
+
+OK
+Exit 0. Real localhost HTTP requests, child process restart and SQLite fixtures; no user server, real identity, real device, cryptographic proof or real delivery tested.

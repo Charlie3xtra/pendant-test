@@ -1,0 +1,125 @@
+{
+  "review_status": "P1_SCOPED_FIX_CONFIRMED_P2_ORIGINAL_FIX_CONFIRMED_WITH_OPEN_CLEANUP_GAP",
+  "reviewed_at": "2026-11-15T22:43:13.313051+08:00",
+  "inputs": [
+    {
+      "file": "pendant-unified-r28-portable-off-contract-03.zip",
+      "sha256": "78d63f1b7bb31ffbbab99a1602316fa880b9a7d9a847659de461e3361f39765f",
+      "bytes": 8106583,
+      "manifest_rows_verified": 19
+    },
+    {
+      "file": "pendant-unified-r28-portable-off-precision-evidence-03.zip",
+      "sha256": "142a6b8bf5bc4ef9e7ff7e57dcfb08f1f6b5f7d4da37aa6af06b30d59f044736",
+      "bytes": 66800,
+      "manifest_rows_verified": 138
+    }
+  ],
+  "fixed_SUT_SHA256": "40c0e2a0b3f965cea30c6b6670436c359449dcc04639f62ad62d48e7a7666286",
+  "independent_results": {
+    "case_groups": 24,
+    "own_driver_assertions": 63,
+    "fresh_child_assertions": 66,
+    "total_behavior_assertions": 129,
+    "static_pin_checks": 15,
+    "all_assertions_passed": true,
+    "assertions_passed_does_not_mean_all_findings_closed": true,
+    "own_driver_errors": 0
+  },
+  "actual_scope": {
+    "actual_platform": "win32",
+    "Python": "3.14.10",
+    "actual_Linux": false,
+    "SUT_executed": false,
+    "author_test_suites_executed": false,
+    "Node_executed": false,
+    "unified_HTTP": 0,
+    "provider_HTTP": 0,
+    "browser_launches": 0,
+    "server_dispatch": false,
+    "full_03_contract_executed": false,
+    "r28_r29_retested": false,
+    "fresh_import_children": 11,
+    "stdio_only_helpers": 2,
+    "actual_coordinator_dependency_refusal_children": 1,
+    "nested_Python_version_probe_children": 1,
+    "total_external_processes_excluding_QA_driver": 15,
+    "all_15_waited_and_reaped": true,
+    "helper_ignore_STOP_exit_code": 1,
+    "expected_dependency_refusal_exit_code": 1
+  },
+  "disposition": [
+    {
+      "id": "P1-LINUX-PROBE-EXCEPTION",
+      "status": "FIX_CONFIRMED_BY_STATIC_AND_WINDOWS_PRECISION_UNITS_NATIVE_LINUX_PENDING",
+      "evidence": [
+        "off_import_guard raises ModuleNotFoundError(name=fullname) for Linux-policy Windows module probes and records expected_missing_platform_probes separately from r8 forbidden imports.",
+        "Fresh real import controls preserve old base-ImportError failure and exception-only incomplete-fix counterexample. Fixed probe, downstream finder non-reach, uncaught _overlapped refusal, r8 prefix refusal and actual-registry preloads all independently checked.",
+        "Production guarded_off_process invokes OffImportGuard().install() before pathlib/argparse/asyncio, accepts no test registry/platform CLI, then final coordinator requires actual registry and actual policy.",
+        "Linux-policy tests explicitly use a copied registry excluding actual Windows startup modules. sys.platform and sys.modules identity unchanged. They are not native-Linux fresh-asyncio end-to-end evidence."
+      ]
+    },
+    {
+      "id": "P2-FAILURE-REPORT-FINALLY",
+      "status": "ORIGINAL_SECOND_WAIT_REPORT_BYPASS_FIXED_IN_TESTED_PATHS_CLEANUP_COMPLETENESS_PARTIAL",
+      "evidence": [
+        "Both wait timeouts, terminate error, STOP write, independent pipe close and reader failures remain recorded while protected finalization writes FAIL. Original body error string is preserved.",
+        "Cleanup/enrich callback exceptions cannot bypass final report. Primary writer failure, final serialization failure, and total filesystem failure are independently distinguished. Checkpoint exists before cleanup. Total filesystem failure reports no persisted paths.",
+        "A blocked close returns an explicit timeout/FAIL while its pipe remains open; QA later releases only its own fixture. Process exit0 is not equated with resource release.",
+        "Two real stdio-only helpers prove normal STOP and ignored-STOP/owned termination. Actual03 main refuses a Python executable supplied as Node before SUT hash/extraction/import/network and persists the original assertion failure plus saved version child cleanup."
+      ],
+      "remaining_finding": "P2-STDERR-SINK-BEFORE-POPEN"
+    },
+    {
+      "id": "O1",
+      "status": "DOCUMENTATION_NARROWING_CONFIRMED",
+      "detail": "http_bridge_alias_calls observes only asyncio.new_event_loop exported alias; not Runner/events.new_event_loop/all application loops or an absence of Windows Proactor. OFF bridge worker/job/loop evidence remains separate. This QA constructs no event loop."
+    },
+    {
+      "id": "O2",
+      "status": "CURRENT_NATIVE_DEPENDENCIES_UNVERIFIED",
+      "detail": "Node /usr/bin/node v24.22.1 and Python /usr/bin/python3 are historical provenance only; the historical record has no Python version. No current Linux host has been inspected."
+    },
+    {
+      "id": "O3",
+      "status": "FULL_CONTRACT_COUNTS_EXPECTED_ONLY",
+      "detail": "45 Python +19 frozen DOM=64;31 parent+43 client=74 unified HTTP;provider0. Not run by this QA. Author28 precision assertions are not counted as independent evidence."
+    },
+    {
+      "id": "O4",
+      "status": "SAVED_VERSION_PROBE_ACCOUNTING_CONFIRMED",
+      "detail": "Actual dependency-refusal report independently contains one saved Python --version PID, completion/exit0 and error-free cleanup. Expected future full run separates application, Node version probe, and Node DOM driver."
+    }
+  ],
+  "open_findings": [
+    {
+      "id": "P2-STDERR-SINK-BEFORE-POPEN",
+      "priority": 2,
+      "status": "OPEN_ISOLATED_EXACT_CLEANUP_PATH_REPRODUCED",
+      "file": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-14\\smart-pendant-blackbox-qa\\outputs\\r28-portable03-independent-qa\\inputs\\contract03\\run_portable_off_contract.py",
+      "open_line": 63,
+      "application_Popen_line": 64,
+      "cleanup_condition_line": 95,
+      "trigger": "Opening app.stderr.txt succeeds, then the application Popen constructor raises before assigning proc. The finally callback sees proc=None.",
+      "observed": "Exact cleanup_all AST isolated with proc=None, opened errfile and no owned commands leaves the sink open and records no owned_application_cleanup. Only the nonlocal declaration was removed to provide closure values through isolated globals. QA then closes its own witness handle.",
+      "impact": "The explicit owned-resource cleanup contract is incomplete on this startup failure path. Final FAIL persistence is still protected; this finding does not claim an orphan application, failed original-error persistence or a handle surviving interpreter exit.",
+      "runtime_limit": "No actual SUT application launch or actual OS Popen failure was attempted; this is exact-closure fault-state reproduction plus static control flow.",
+      "recommendation": "Track the stderr sink immediately after open and close/report it independently when no Popen object was obtained. Preserve original launch error and make sink-close exceptions bounded FAIL facts. Recheck this isolated path in a new immutable wrapper revision; do not change frozen r28 SUT.",
+      "evidence_case": "P2-residual-app-Popen-failure-sink"
+    }
+  ],
+  "launch_level_server_preflight_ready": false,
+  "read_only_dependency_inventory_may_be_planned": true,
+  "native_Linux_acceptance": false,
+  "automatic_dispatch_authorized": false,
+  "sealed_02_records_changed": false,
+  "wrapper_hashes_after": {
+    "guard_probe.py": "ae3a4e3fad01875bed679dcd65ec40c48affe956c247bacfff86f18c880c88ca",
+    "guarded_off_process.py": "25173393352a0c98b4df7a694acfa3fd32a8265d774d77bff175af657f0d09d6",
+    "off_import_guard.py": "572bad58c2c58bc2f605e69f9d189e59773dfe32218c7ed58591542c93fb016f",
+    "owned_finalization.py": "329cf094847df5a1523c952f72ec4260297af95607ae9dc0ac8917df876841a8",
+    "run_portable_off_contract.py": "9b8692bdb860838aedf2aff3426b928c4dc85434a94b08498d0a62dcbfb9ec5f",
+    "test_wrapper_precision.py": "d08a99e3b459f85ee2e9d2a0884c7dab92b05e66f1b9b2b3b9af4cc608f91c05"
+  },
+  "recommended_next_step": "Repair or explicitly disposition the independent sink-cleanup gap, then separately arrange existing native-Linux dependency inventory and fresh native guard test. Full contract dispatch requires its own explicit arrangement."
+}

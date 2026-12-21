@@ -1,0 +1,28 @@
+{
+  "version": 4,
+  "status": "AUTHOR_POPEN_SINK_OWNERSHIP_FIX_PASS_INDEPENDENT_REVIEW_PENDING_NO_LINUX",
+  "fixed_SUT_SHA": "40c0e2a0b3f965cea30c6b6670436c359449dcc04639f62ad62d48e7a7666286",
+  "fixed03_SHA": "78d63f1b7bb31ffbbab99a1602316fa880b9a7d9a847659de461e3361f39765f",
+  "independent03_review_archive_SHA": "75b5edfd1e2f43bcfc97b50f46bed1246435a1c1e92f8a74a20678972420598e",
+  "independent03_results": {
+    "groups": 24,
+    "assertions": 129,
+    "static_checks": 15,
+    "remaining_finding": "P2-STDERR-SINK-BEFORE-POPEN"
+  },
+  "author04": {
+    "exact_sink_assertions": 13,
+    "inherited_wrapper_assertions": 28,
+    "SUT_executed": false,
+    "HTTP": 0,
+    "provider_HTTP": 0,
+    "actual_Linux": false
+  },
+  "full_contract_expected_only": {
+    "Python_checks": 45,
+    "DOM_checks": 19,
+    "HTTP": 74,
+    "provider_HTTP": 0
+  },
+  "server_dispatch": false
+}

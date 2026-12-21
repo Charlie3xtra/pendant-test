@@ -1,0 +1,849 @@
+[
+  {
+    "runtime_archive": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-13\\simulation-tools\\python-3.14.10\\python314.zip",
+    "member": "subprocess.pyc",
+    "member_sha256": "7883b268ad2646e36f5aafbe9ced0348711ba2a12dc3f9e88f02031aed1b9f83",
+    "inspection": "marshal code object + disassembly only; code not executed",
+    "matches": [
+      {
+        "code_object": "subprocess",
+        "target": "msvcrt",
+        "instructions": [
+          {
+            "offset": 126,
+            "opname": "STORE_NAME",
+            "argrepr": "__all__",
+            "line": 63
+          },
+          {
+            "offset": 128,
+            "opname": "NOP",
+            "argrepr": "",
+            "line": 70
+          },
+          {
+            "offset": 130,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 71
+          },
+          {
+            "offset": 132,
+            "opname": "LOAD_CONST",
+            "argrepr": "None",
+            "line": 71
+          },
+          {
+            "offset": 134,
+            "opname": "IMPORT_NAME",
+            "argrepr": "msvcrt",
+            "line": 71
+          },
+          {
+            "offset": 136,
+            "opname": "STORE_NAME",
+            "argrepr": "msvcrt",
+            "line": 71
+          },
+          {
+            "offset": 138,
+            "opname": "LOAD_CONST",
+            "argrepr": "True",
+            "line": 75
+          },
+          {
+            "offset": 140,
+            "opname": "STORE_NAME",
+            "argrepr": "_mswindows",
+            "line": 75
+          },
+          {
+            "offset": 142,
+            "opname": "LOAD_NAME",
+            "argrepr": "sys",
+            "line": 78
+          },
+          {
+            "offset": 144,
+            "opname": "LOAD_ATTR",
+            "argrepr": "platform",
+            "line": 78
+          },
+          {
+            "offset": 164,
+            "opname": "LOAD_CONST",
+            "argrepr": "frozenset({'tvos', 'wasi', 'watchos', 'ios', 'emscripten'})",
+            "line": 78
+          },
+          {
+            "offset": 166,
+            "opname": "CONTAINS_OP",
+            "argrepr": "not in",
+            "line": 78
+          },
+          {
+            "offset": 170,
+            "opname": "STORE_NAME",
+            "argrepr": "_can_fork_exec",
+            "line": 78
+          },
+          {
+            "offset": 172,
+            "opname": "LOAD_NAME",
+            "argrepr": "_mswindows",
+            "line": 80
+          },
+          {
+            "offset": 174,
+            "opname": "TO_BOOL",
+            "argrepr": "",
+            "line": 80
+          },
+          {
+            "offset": 182,
+            "opname": "POP_JUMP_IF_FALSE",
+            "argrepr": "to L3",
+            "line": 80
+          },
+          {
+            "offset": 186,
+            "opname": "NOT_TAKEN",
+            "argrepr": "",
+            "line": 80
+          },
+          {
+            "offset": 188,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 81
+          },
+          {
+            "offset": 190,
+            "opname": "LOAD_CONST",
+            "argrepr": "None",
+            "line": 81
+          },
+          {
+            "offset": 192,
+            "opname": "IMPORT_NAME",
+            "argrepr": "_winapi",
+            "line": 81
+          },
+          {
+            "offset": 194,
+            "opname": "STORE_NAME",
+            "argrepr": "_winapi",
+            "line": 81
+          },
+          {
+            "offset": 196,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 82
+          },
+          {
+            "offset": 198,
+            "opname": "LOAD_CONST",
+            "argrepr": "('CREATE_NEW_CONSOLE', 'CREATE_NEW_PROCESS_GROUP', 'STD_INPUT_HANDLE', 'STD_OUTPUT_HANDLE', 'STD_ERROR_HANDLE', 'SW_HIDE', 'STARTF_USESTDHANDLES', 'STARTF_USESHOWWINDOW', 'STARTF_FORCEONFEEDBACK', 'STARTF_FORCEOFFFEEDBACK', 'ABOVE_NORMAL_PRIORITY_CLASS', 'BELOW_NORMAL_PRIORITY_CLASS', 'HIGH_PRIORITY_CLASS', 'IDLE_PRIORITY_CLASS', 'NORMAL_PRIORITY_CLASS', 'REALTIME_PRIORITY_CLASS', 'CREATE_NO_WINDOW', 'DETACHED_PROCESS', 'CREATE_DEFAULT_ERROR_MODE', 'CREATE_BREAKAWAY_FROM_JOB')",
+            "line": 82
+          },
+          {
+            "offset": 200,
+            "opname": "IMPORT_NAME",
+            "argrepr": "_winapi",
+            "line": 82
+          },
+          {
+            "offset": 202,
+            "opname": "IMPORT_FROM",
+            "argrepr": "CREATE_NEW_CONSOLE",
+            "line": 82
+          },
+          {
+            "offset": 204,
+            "opname": "STORE_NAME",
+            "argrepr": "CREATE_NEW_CONSOLE",
+            "line": 82
+          },
+          {
+            "offset": 206,
+            "opname": "IMPORT_FROM",
+            "argrepr": "CREATE_NEW_PROCESS_GROUP",
+            "line": 82
+          },
+          {
+            "offset": 208,
+            "opname": "STORE_NAME",
+            "argrepr": "CREATE_NEW_PROCESS_GROUP",
+            "line": 82
+          },
+          {
+            "offset": 210,
+            "opname": "IMPORT_FROM",
+            "argrepr": "STD_INPUT_HANDLE",
+            "line": 82
+          }
+        ],
+        "exception_handlers": [
+          {
+            "offset": 922,
+            "opname": "PUSH_EXC_INFO",
+            "argrepr": "",
+            "line": null
+          },
+          {
+            "offset": 924,
+            "opname": "LOAD_NAME",
+            "argrepr": "ModuleNotFoundError",
+            "line": 72
+          },
+          {
+            "offset": 926,
+            "opname": "CHECK_EXC_MATCH",
+            "argrepr": "",
+            "line": 72
+          },
+          {
+            "offset": 928,
+            "opname": "POP_JUMP_IF_FALSE",
+            "argrepr": "to L13",
+            "line": 72
+          },
+          {
+            "offset": 932,
+            "opname": "NOT_TAKEN",
+            "argrepr": "",
+            "line": 72
+          },
+          {
+            "offset": 934,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 72
+          },
+          {
+            "offset": 936,
+            "opname": "LOAD_CONST",
+            "argrepr": "False",
+            "line": 73
+          },
+          {
+            "offset": 938,
+            "opname": "STORE_NAME",
+            "argrepr": "_mswindows",
+            "line": 73
+          },
+          {
+            "offset": 940,
+            "opname": "POP_EXCEPT",
+            "argrepr": "",
+            "line": 73
+          },
+          {
+            "offset": 942,
+            "opname": "EXTENDED_ARG",
+            "argrepr": "",
+            "line": 73
+          },
+          {
+            "offset": 944,
+            "opname": "JUMP_BACKWARD_NO_INTERRUPT",
+            "argrepr": "to L2",
+            "line": 73
+          },
+          {
+            "offset": 946,
+            "opname": "RERAISE",
+            "argrepr": "",
+            "line": 72
+          },
+          {
+            "offset": 948,
+            "opname": "COPY",
+            "argrepr": "",
+            "line": null
+          },
+          {
+            "offset": 950,
+            "opname": "POP_EXCEPT",
+            "argrepr": "",
+            "line": null
+          },
+          {
+            "offset": 952,
+            "opname": "RERAISE",
+            "argrepr": "",
+            "line": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "runtime_archive": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-13\\simulation-tools\\python-3.14.10\\python314.zip",
+    "member": "asyncio/__init__.pyc",
+    "member_sha256": "345995c4f92a7715b689c73cd235fca1364bb3d1afe41165f12582b1fd1809fe",
+    "inspection": "marshal code object + disassembly only; code not executed",
+    "matches": [
+      {
+        "code_object": "asyncio/__init__",
+        "target": "subprocess",
+        "instructions": [
+          {
+            "offset": 116,
+            "opname": "CALL_INTRINSIC_1",
+            "argrepr": "INTRINSIC_IMPORT_STAR",
+            "line": 18
+          },
+          {
+            "offset": 118,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 18
+          },
+          {
+            "offset": 120,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 19
+          },
+          {
+            "offset": 122,
+            "opname": "LOAD_CONST",
+            "argrepr": "('*',)",
+            "line": 19
+          },
+          {
+            "offset": 124,
+            "opname": "IMPORT_NAME",
+            "argrepr": "subprocess",
+            "line": 19
+          },
+          {
+            "offset": 126,
+            "opname": "CALL_INTRINSIC_1",
+            "argrepr": "INTRINSIC_IMPORT_STAR",
+            "line": 19
+          },
+          {
+            "offset": 128,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 19
+          },
+          {
+            "offset": 130,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 20
+          },
+          {
+            "offset": 132,
+            "opname": "LOAD_CONST",
+            "argrepr": "('*',)",
+            "line": 20
+          },
+          {
+            "offset": 134,
+            "opname": "IMPORT_NAME",
+            "argrepr": "tasks",
+            "line": 20
+          },
+          {
+            "offset": 136,
+            "opname": "CALL_INTRINSIC_1",
+            "argrepr": "INTRINSIC_IMPORT_STAR",
+            "line": 20
+          },
+          {
+            "offset": 138,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 20
+          },
+          {
+            "offset": 140,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 21
+          },
+          {
+            "offset": 142,
+            "opname": "LOAD_CONST",
+            "argrepr": "('*',)",
+            "line": 21
+          },
+          {
+            "offset": 144,
+            "opname": "IMPORT_NAME",
+            "argrepr": "taskgroups",
+            "line": 21
+          },
+          {
+            "offset": 146,
+            "opname": "CALL_INTRINSIC_1",
+            "argrepr": "INTRINSIC_IMPORT_STAR",
+            "line": 21
+          },
+          {
+            "offset": 148,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 21
+          },
+          {
+            "offset": 150,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 22
+          },
+          {
+            "offset": 152,
+            "opname": "LOAD_CONST",
+            "argrepr": "('*',)",
+            "line": 22
+          },
+          {
+            "offset": 154,
+            "opname": "IMPORT_NAME",
+            "argrepr": "timeouts",
+            "line": 22
+          },
+          {
+            "offset": 156,
+            "opname": "CALL_INTRINSIC_1",
+            "argrepr": "INTRINSIC_IMPORT_STAR",
+            "line": 22
+          },
+          {
+            "offset": 158,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 22
+          },
+          {
+            "offset": 160,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 23
+          },
+          {
+            "offset": 162,
+            "opname": "LOAD_CONST",
+            "argrepr": "('*',)",
+            "line": 23
+          },
+          {
+            "offset": 164,
+            "opname": "IMPORT_NAME",
+            "argrepr": "threads",
+            "line": 23
+          },
+          {
+            "offset": 166,
+            "opname": "CALL_INTRINSIC_1",
+            "argrepr": "INTRINSIC_IMPORT_STAR",
+            "line": 23
+          },
+          {
+            "offset": 168,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 23
+          },
+          {
+            "offset": 170,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 24
+          },
+          {
+            "offset": 172,
+            "opname": "LOAD_CONST",
+            "argrepr": "('*',)",
+            "line": 24
+          }
+        ],
+        "exception_handlers": []
+      }
+    ]
+  },
+  {
+    "runtime_archive": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-13\\simulation-tools\\python-3.14.10\\python314.zip",
+    "member": "asyncio/subprocess.pyc",
+    "member_sha256": "8473caf970b4abebc36ed2ab4eab23ed80d46df4e5a52a59e5b65188abda3808",
+    "inspection": "marshal code object + disassembly only; code not executed",
+    "matches": [
+      {
+        "code_object": "asyncio/subprocess",
+        "target": "subprocess",
+        "instructions": [
+          {
+            "offset": 2,
+            "opname": "LOAD_CONST",
+            "argrepr": "('create_subprocess_exec', 'create_subprocess_shell')",
+            "line": 1
+          },
+          {
+            "offset": 4,
+            "opname": "STORE_NAME",
+            "argrepr": "__all__",
+            "line": 1
+          },
+          {
+            "offset": 6,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 3
+          },
+          {
+            "offset": 8,
+            "opname": "LOAD_CONST",
+            "argrepr": "None",
+            "line": 3
+          },
+          {
+            "offset": 10,
+            "opname": "IMPORT_NAME",
+            "argrepr": "subprocess",
+            "line": 3
+          },
+          {
+            "offset": 12,
+            "opname": "STORE_NAME",
+            "argrepr": "subprocess",
+            "line": 3
+          },
+          {
+            "offset": 14,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 5
+          },
+          {
+            "offset": 16,
+            "opname": "LOAD_CONST",
+            "argrepr": "('events',)",
+            "line": 5
+          },
+          {
+            "offset": 18,
+            "opname": "IMPORT_NAME",
+            "argrepr": "",
+            "line": 5
+          },
+          {
+            "offset": 20,
+            "opname": "IMPORT_FROM",
+            "argrepr": "events",
+            "line": 5
+          },
+          {
+            "offset": 22,
+            "opname": "STORE_NAME",
+            "argrepr": "events",
+            "line": 5
+          },
+          {
+            "offset": 24,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 5
+          },
+          {
+            "offset": 26,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 6
+          },
+          {
+            "offset": 28,
+            "opname": "LOAD_CONST",
+            "argrepr": "('protocols',)",
+            "line": 6
+          },
+          {
+            "offset": 30,
+            "opname": "IMPORT_NAME",
+            "argrepr": "",
+            "line": 6
+          },
+          {
+            "offset": 32,
+            "opname": "IMPORT_FROM",
+            "argrepr": "protocols",
+            "line": 6
+          },
+          {
+            "offset": 34,
+            "opname": "STORE_NAME",
+            "argrepr": "protocols",
+            "line": 6
+          },
+          {
+            "offset": 36,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 6
+          },
+          {
+            "offset": 38,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 7
+          },
+          {
+            "offset": 40,
+            "opname": "LOAD_CONST",
+            "argrepr": "('streams',)",
+            "line": 7
+          },
+          {
+            "offset": 42,
+            "opname": "IMPORT_NAME",
+            "argrepr": "",
+            "line": 7
+          },
+          {
+            "offset": 44,
+            "opname": "IMPORT_FROM",
+            "argrepr": "streams",
+            "line": 7
+          },
+          {
+            "offset": 46,
+            "opname": "STORE_NAME",
+            "argrepr": "streams",
+            "line": 7
+          },
+          {
+            "offset": 48,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 7
+          },
+          {
+            "offset": 50,
+            "opname": "LOAD_SMALL_INT",
+            "argrepr": "",
+            "line": 8
+          },
+          {
+            "offset": 52,
+            "opname": "LOAD_CONST",
+            "argrepr": "('tasks',)",
+            "line": 8
+          },
+          {
+            "offset": 54,
+            "opname": "IMPORT_NAME",
+            "argrepr": "",
+            "line": 8
+          },
+          {
+            "offset": 56,
+            "opname": "IMPORT_FROM",
+            "argrepr": "tasks",
+            "line": 8
+          },
+          {
+            "offset": 58,
+            "opname": "STORE_NAME",
+            "argrepr": "tasks",
+            "line": 8
+          }
+        ],
+        "exception_handlers": []
+      }
+    ]
+  },
+  {
+    "runtime_archive": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-13\\simulation-tools\\python-3.14.10\\python314.zip",
+    "member": "asyncio/runners.pyc",
+    "member_sha256": "0a71da5574548c38c2911cbea0b0703d05430ce92b180f9b3fed2377dada6f7c",
+    "inspection": "marshal code object + disassembly only; code not executed",
+    "matches": [
+      {
+        "code_object": "asyncio/runners.Runner._lazy_init",
+        "target": "new_event_loop",
+        "instructions": [
+          {
+            "offset": 150,
+            "opname": "LOAD_ATTR",
+            "argrepr": "_loop_factory",
+            "line": 146
+          },
+          {
+            "offset": 170,
+            "opname": "POP_JUMP_IF_NOT_NONE",
+            "argrepr": "to L4",
+            "line": 146
+          },
+          {
+            "offset": 174,
+            "opname": "NOT_TAKEN",
+            "argrepr": "",
+            "line": 146
+          },
+          {
+            "offset": 176,
+            "opname": "LOAD_GLOBAL",
+            "argrepr": "events",
+            "line": 147
+          },
+          {
+            "offset": 186,
+            "opname": "LOAD_ATTR",
+            "argrepr": "new_event_loop",
+            "line": 147
+          },
+          {
+            "offset": 206,
+            "opname": "PUSH_NULL",
+            "argrepr": "",
+            "line": 147
+          },
+          {
+            "offset": 208,
+            "opname": "CALL",
+            "argrepr": "",
+            "line": 147
+          },
+          {
+            "offset": 216,
+            "opname": "LOAD_FAST_BORROW",
+            "argrepr": "self",
+            "line": 147
+          },
+          {
+            "offset": 218,
+            "opname": "STORE_ATTR",
+            "argrepr": "_loop",
+            "line": 147
+          },
+          {
+            "offset": 228,
+            "opname": "LOAD_FAST_BORROW",
+            "argrepr": "self",
+            "line": 148
+          },
+          {
+            "offset": 230,
+            "opname": "LOAD_ATTR",
+            "argrepr": "_set_event_loop",
+            "line": 148
+          },
+          {
+            "offset": 250,
+            "opname": "TO_BOOL",
+            "argrepr": "",
+            "line": 148
+          },
+          {
+            "offset": 258,
+            "opname": "POP_JUMP_IF_TRUE",
+            "argrepr": "to L3",
+            "line": 148
+          },
+          {
+            "offset": 262,
+            "opname": "NOT_TAKEN",
+            "argrepr": "",
+            "line": 148
+          },
+          {
+            "offset": 264,
+            "opname": "LOAD_GLOBAL",
+            "argrepr": "events",
+            "line": 151
+          },
+          {
+            "offset": 274,
+            "opname": "LOAD_ATTR",
+            "argrepr": "set_event_loop",
+            "line": 151
+          },
+          {
+            "offset": 294,
+            "opname": "PUSH_NULL",
+            "argrepr": "",
+            "line": 151
+          },
+          {
+            "offset": 296,
+            "opname": "LOAD_FAST_BORROW",
+            "argrepr": "self",
+            "line": 151
+          },
+          {
+            "offset": 298,
+            "opname": "LOAD_ATTR",
+            "argrepr": "_loop",
+            "line": 151
+          },
+          {
+            "offset": 318,
+            "opname": "CALL",
+            "argrepr": "",
+            "line": 151
+          },
+          {
+            "offset": 326,
+            "opname": "POP_TOP",
+            "argrepr": "",
+            "line": 151
+          },
+          {
+            "offset": 328,
+            "opname": "LOAD_CONST",
+            "argrepr": "True",
+            "line": 152
+          },
+          {
+            "offset": 330,
+            "opname": "LOAD_FAST_BORROW",
+            "argrepr": "self",
+            "line": 152
+          },
+          {
+            "offset": 332,
+            "opname": "STORE_ATTR",
+            "argrepr": "_set_event_loop",
+            "line": 152
+          },
+          {
+            "offset": 342,
+            "opname": "JUMP_FORWARD",
+            "argrepr": "to L5",
+            "line": null
+          },
+          {
+            "offset": 344,
+            "opname": "LOAD_FAST_BORROW",
+            "argrepr": "self",
+            "line": 154
+          },
+          {
+            "offset": 346,
+            "opname": "LOAD_ATTR",
+            "argrepr": "_loop_factory + NULL|self",
+            "line": 154
+          },
+          {
+            "offset": 366,
+            "opname": "CALL",
+            "argrepr": "",
+            "line": 154
+          },
+          {
+            "offset": 374,
+            "opname": "LOAD_FAST_BORROW",
+            "argrepr": "self",
+            "line": 154
+          }
+        ],
+        "exception_handlers": []
+      }
+    ]
+  }
+]

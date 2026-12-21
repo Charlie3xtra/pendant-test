@@ -1,0 +1,6 @@
+Running as unit: r12-album-diag.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.964s
+             CPU time consumed: 4.584s
+                   Memory peak: 65.1M (swap: 0B)

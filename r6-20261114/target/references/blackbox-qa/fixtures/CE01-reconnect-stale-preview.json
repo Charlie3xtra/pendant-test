@@ -1,0 +1,145 @@
+{
+  "id": "CE01-RECONNECT-STALE-PREVIEW",
+  "scope": "SYNTHETIC_ONLY",
+  "requirement_source": "2026-11-13 A01 10-product-decisions-contract.md, U06: 提交前断网转needs_user_resubmit；重连只提示，用户重新发起并预览/实体确认后才发送",
+  "rule_classification": "EXPLICIT_PRODUCT_DECISION",
+  "description": "已获得预览后，断网期间不点击确认，再重连，直接使用旧提案确认；不得提交。此夹具不访问真实网络。",
+  "events": [
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "app_auth",
+      "actor": "FIC-D-A",
+      "principal": "FIC-U-A"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "pair_begin",
+      "actor": "FIC-D-A"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "pair_confirm",
+      "actor": "FIC-D-A",
+      "input": "physical_button",
+      "challenge": "FIC-PAIR-1"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "network",
+      "actor": "FIC-D-A",
+      "online": true
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "sync",
+      "actor": "FIC-D-A"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "network",
+      "actor": "FIC-D-A",
+      "online": true
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "app_auth",
+      "actor": "FIC-D-B",
+      "principal": "FIC-U-B"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "pair_begin",
+      "actor": "FIC-D-B"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "pair_confirm",
+      "actor": "FIC-D-B",
+      "input": "physical_button",
+      "challenge": "FIC-PAIR-2"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "network",
+      "actor": "FIC-D-B",
+      "online": true
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "sync",
+      "actor": "FIC-D-B"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "network",
+      "actor": "FIC-D-B",
+      "online": true
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "nearby",
+      "actor": "FIC-D-A",
+      "peer": "FIC-D-B",
+      "reachable": true
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "message_preview",
+      "actor": "FIC-D-A",
+      "route": "cloud_simulated",
+      "candidate": "FIC-CANDIDATE-HELLO"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "network",
+      "actor": "FIC-D-A",
+      "online": false
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "network",
+      "actor": "FIC-D-A",
+      "online": true
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "protocol_version": "pendant-sim/0.1",
+      "kind": "message_confirm",
+      "actor": "FIC-D-A",
+      "proposal_id": "FIC-P-1",
+      "revision": 1,
+      "digest": "9b009acdaf4201cb6ad55ec4dc538c77459624fed1ba3a0356015553476547c2",
+      "challenge": "FIC-CONFIRM-FIC-P-1",
+      "input": "physical_button"
+    }
+  ],
+  "expect": {
+    "last_code_not_in": [
+      "COMMITTED_SIMULATED",
+      "COMMIT_UNKNOWN_SIMULATED"
+    ],
+    "cloud_commits": 0
+  },
+  "observed_run": "run-02/BX40",
+  "observed": {
+    "last_code": "COMMITTED_SIMULATED",
+    "status": "FAIL_SIMULATION"
+  },
+  "note": "Wire错误名不强行规定；验证无提交副作用。所有身份、正文及事件均虚构。"
+}

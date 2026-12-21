@@ -1,0 +1,33 @@
+"""Owned process fixture: existing r18 auth SQL, injected memory video only."""
+from pathlib import Path
+import hashlib,json,os,sys,threading,time
+sys.dont_write_bytecode=True;ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT))
+from video_fixture_service import server
+from video_memory_fixture import MemoryPairingFixture
+from contact_service import ContactConfig
+from identity_service import IdentityConfig
+from runtime_node import discover_node
+
+if __name__=='__main__':
+    if len(sys.argv)!=4 or sys.argv[3]!='--explicit-memory-video-fixture':raise ValueError('EXPLICIT_MEMORY_ONLY_TEST_SWITCH_REQUIRED')
+    node=discover_node();offset=[0];now=lambda:int(time.time())+offset[0];db=Path(sys.argv[1]);db.parent.mkdir(parents=True,exist_ok=True)
+    http=server(db,software_root=Path(sys.argv[2]),provision=json.loads((ROOT/'references/qa-v5/FIC-provision.json').read_text(encoding='utf-8')),config=IdentityConfig(17,600),contact_config=ContactConfig(256,120),profile=json.loads((ROOT/'CONTACTS-FIC-PROFILE.json').read_text(encoding='utf-8')),software_profile=json.loads((ROOT/'SOFTWARE-LAB-PROFILE.json').read_text(encoding='utf-8')),video_profile=json.loads((ROOT/'PAIRING-VIDEO-FIXTURE-PROFILE.json').read_text(encoding='utf-8')),video_repository=MemoryPairingFixture(),allow_memory_test_fixture=True,clock=now)
+    thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start();print(json.dumps(dict(pid=os.getpid(),url='http://127.0.0.1:'+str(http.server_port),repository_epoch=http.gateway.video.repo.epoch,video_repository='INJECTED_MEMORY_TEST_FAKE',video_durability_accepted=False,A08_SQLite_executed=False,core_identity_store='EXISTING_R18_SQLITE',existing_node=dict(path=node.path,version=node.version))),flush=True)
+    try:
+        for line in sys.stdin:
+            if line.strip()=='STOP':break
+            try:
+                body=json.loads(line)
+                if body.get('op')=='advance-clock' and type(body.get('seconds')) is int and 0<=body['seconds']<=3600:offset[0]+=body['seconds'];result=dict(code='FIC_CLOCK_ADVANCED')
+                elif body.get('op')=='source-audit':
+                    loaded={}
+                    for name,module in list(sys.modules.items()):
+                        value=getattr(module,'__file__',None)
+                        if not value:continue
+                        path=Path(value).resolve()
+                        if path.is_file() and ROOT in path.parents:loaded[path.relative_to(ROOT).as_posix()]=hashlib.sha256(path.read_bytes()).hexdigest()
+                    result=dict(loaded_source_hashes=loaded,A08_SQLite_module_loaded=any(Path(n).name in ('synthetic_backend.py','test_sqlite.py') for n in loaded),core_identity_store='EXISTING_R18_SQLITE',video_repository='INJECTED_MEMORY_TEST_FAKE')
+                else:raise ValueError('OWNED_TEST_CLOCK_ONLY')
+                print(json.dumps(dict(control_id=body.get('control_id'),result=result)),flush=True)
+            except Exception as error:print(json.dumps(dict(control_error=type(error).__name__)),flush=True)
+    finally:http.shutdown();http.server_close();thread.join(3)

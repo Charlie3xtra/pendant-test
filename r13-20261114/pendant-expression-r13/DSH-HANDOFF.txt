@@ -1,0 +1,12 @@
+r9 最小可移植合同入口 — 交指定 DSH 服务器专线执行
+
+本包由统一集成任务在本机创建。当前仅本机 Python/Node、回环 HTTP、SQLite、RAM 和最小 DOM 验证；r8/r9 没有服务器或跨端验收。r6 的服务器记录不能代替本版。此文件不授权自行 SSH、部署现网或调整权限。
+
+1. 接收 pendant-expression-r9.zip、其 SHA256、同版回执及解压复跑报告。核对外部回执 SHA；安全解压到全新隔离目录。核对 SHA256SUMS.txt 的每个文件；不使用旧生产库或现有监听端口。
+2. 使用服务器专线已批准的 Python 3.10+，不安装依赖：
+   python -B portable_contract.py --out /absolute/NEW-r9-evidence-directory
+   --out 必须不存在且在包目录之外。脚本只创建自己的 FIC SQLite/sidecar、回执和回环服务器子进程；不接现有服务、不访问外部地址、不使用凭据。Windows 同样可传全新绝对目录。
+3. 应退出 0 并生成 contract-receipt.json、FIC-portable.sqlite 及 sidecar。回执保留实际源码哈希、两次 PID、每次事件请求/响应、分层结果。失败保留原回执和库，不以改库/改断言/业务重发掩盖失败。
+4. 专线回传命令、Python 版本、执行位置、退出码、stdout/stderr、文件 SHA 和原回执。逐项比对：双逻辑离线 Nearby 正向、缓存风险、已知撤权、云旧回调隔离、未知不补发/不转云、真实进程重启 Nearby 清空/云保留。
+
+该合同只证明服务器环境里运行了本机回环模拟，不证明跨客户端、真实 BLE/硬件、物理键认证、生产鉴权或通知。可另行运行 run.py test 的完整套件，但需要已有 Node；不得把缺失 Node 记作业务路径通过。本机任务仅准备并封存入口，后续服务器执行由指定 DSH 承接。

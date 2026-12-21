@@ -1,0 +1,45 @@
+{
+  "status": "DEVICE_USER_ELIGIBILITY_REQUIREMENT_CLARIFIED_NOT_FULL_SPEC_EXHAUSTION",
+  "primary_user_reference": {
+    "url": "https://chatgpt.com/c/6af5a0f4-07dc-83ea-871c-864dc6efa277?messageId=395df88d-d3c3-43f9-966c-5ea1581a9c6b",
+    "authority": "DIRECTLY_READ_BY_COORDINATOR_AND_FORWARDED; not directly fetched by this writer",
+    "question_context": "Compare only physical-device-owning friends as system users versus device-less friends joining activities/uploading/viewing authorized memories",
+    "visible_user_answer": "只有实体设备的就行了",
+    "limitations": "original reader flagged content_omitted; not a complete exhaustive original specification"
+  },
+  "local_specialist_source": {
+    "path": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-14\\smart-pendant-unified-sim\\outputs\\pendant-media-r15-candidate\\references\\r11-requirements\\01-roadmap.md",
+    "sha256": "1d4ddf3f8d499bcfa3c5e284c72a3c0b5e9eaa65624ea06dbfa0a80c663ff9eb",
+    "copy": "references/A01-roadmap-frozen-copy.md",
+    "line": 12,
+    "visible_constraint": "没有实体设备的访客不成为用户",
+    "classification": "SPECIALIST_SOURCE_PACKAGE_CORROBORATION_NOT_PRIMARY_VERBATIM"
+  },
+  "additional_attribution": [
+    {
+      "message_id_prefix": "9f142e13",
+      "speaker": "assistant",
+      "statement": "activity participants need not all be mutual friends",
+      "authority": "NOT_A_DIRECT_USER_DECISION; do not promote this assistant wording alone"
+    },
+    {
+      "message_id_prefix": "d38cc91f",
+      "speaker": "user via coordinator summary",
+      "statement": "participation allows seeing shared photos without appearing in them",
+      "scope": "does not itself define who qualifies to participate"
+    }
+  ],
+  "three_gates": [
+    "system user eligibility based on having qualified device ownership/binding",
+    "activity participation and resource-specific photo ACL/extra grants",
+    "friend/message interaction chain"
+  ],
+  "not_inferred": [
+    "device-less visitors as system users",
+    "all qualified users mutually connected",
+    "final nonfriend activity participation policy from assistant proposal",
+    "per-account permanent maximum device count",
+    "new transfer/deactivation/binding lifecycle APIs"
+  ],
+  "later_decisions": "old-photo uploader consent amendments do not by themselves remove device qualification; coordinator found no such cancellation in visible later evidence, not an exhaustive full-text claim"
+}

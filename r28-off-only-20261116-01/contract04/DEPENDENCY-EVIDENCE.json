@@ -1,0 +1,16 @@
+{
+  "archive": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-14\\smart-pendant-unified-sim\\outputs\\pendant-expression-r13-linux-dsh-supplement.zip",
+  "archive_sha256": "46af90bc220404f654bc8e754c1c611066ec2e387bca855a817140734b127cd9",
+  "member": "raw/run-meta.json",
+  "member_sha256": "6690d537a126a672cdf46d292a2403a28e8e3fa5c4e946785021cea941e347ab",
+  "historical_command": "python3 -B portable_extra_album_contract.py --out <evidence>",
+  "historical_started_at": "2026-11-14T22:29:05+08:00",
+  "historically_existing_Node_path": "/usr/bin/node",
+  "historically_existing_Node_version": "v24.22.1",
+  "Python_path": "/usr/bin/python3",
+  "Python_version_in_this_evidence": "NOT_RECORDED",
+  "current_Linux_environment_verified": false,
+  "CPython3_14_stdlib_preflight": "PENDING_INDEPENDENT_NO_INSTALL",
+  "r28_Linux_acceptance": false,
+  "server_dispatch_allowed": false
+}

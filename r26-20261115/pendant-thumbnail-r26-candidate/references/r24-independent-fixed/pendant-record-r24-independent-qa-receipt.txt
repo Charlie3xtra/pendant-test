@@ -1,0 +1,31 @@
+r24 鉴权唱片描述符接口：独立增量 QA 回执
+
+结论：PASS，限本回执实际覆盖的鉴权描述符 HTTP 切片与既有接口冒烟回归；不是完整播放桥接或稳定发行验收。
+固定候选：pendant-record-r24-candidate-01.zip
+SHA256：32a83309e5a1654e30defcfa4c9f1e496302ff135f2876b8144687836562a42e
+固定 QA-handoff ZIP SHA256：c88d7bacddad0bf30fb7a827c816e59963fe076d2695d61d7fe72db9f88af6eb
+683成员、682行清单、CRC与逐成员SHA256全部独立核对。选定100个源码/配置/资源文件，44个实际加载Python模块逐字节匹配；固定唱片模块仍为f805ae84cbe6855a7815556ca525eb4cde87d4ffe58bb38be987c8aa2cf9b569。与固定r23的89个共同选定文件字节完全相同，这是静态比对，不等于全包回归。
+
+实际执行：6/6组、257/257条检查、179次真实自有回环HTTP；首次独立驱动执行exit0，完整stderr为空，无ResourceWarning、Exception ignored或未关闭数据库标记。检查数包含准备、状态码与不变量，不代表257个独立产品功能。未运行作者7组/62检查/49HTTP，未重跑已封存的唱片模块20组，也未把这些数字加入本回执。
+
+分组：
+- authority-01：48检查、38HTTP。匿名401、无设备资格的正确虚构凭据403、C未声明映射运行态409；A/B各自目录与11个显式record/tag/track/role绑定。调用方伪造friend/actor/maintainer/device或顶层owner、查询选择friend、未知维护操作及不合类型op均拒绝。B不能修改A设备控制；A关闭设备控制后GET/POST拒绝，恢复控制的新修订不复活旧引用。服务端当前设备归属资格移除时403；精确会话到期和登出后401，新会话没有旧pending。
+- references-history-01：41检查、25HTTP。A引用在B及A的另一真实认证会话中均不可完成；原会话仍可完成一次。重放/查询是owner历史域，不返回resolution_id、内容、资源或token，不恢复能力；同RID不同正文409。重复完成惰性失效，未知tag错误恢复原有效放置与pending，旧引用仍可完成。
+- receipt-rollback-busy-01：46检查、29HTTP。4个一次性故障与1个mapping SQL忙锁均503，无目录或回执半提交，失败请求未入队、不自动重发；旧上下文及引用按预期恢复。两次故障使用候选现有before_commit测试钩子，实际位置为上下文改变后、回执INSERT前；另两次由自有连接包装器在回执INSERT后、SQL COMMIT前抛出OperationalError，候选执行ROLLBACK并恢复临时上下文。包装器不改冻结源码，触发后恢复原连接方法。resolve/complete/remove/BT状态的失败均未虚假消耗或改变原pending。写锁只BEGIN/ROLLBACK，不插入业务行。
+- updates-restart-01：49检查、32HTTP。维护仅调用实际MappingBridge.lab_update的自有私有测试控制，未新增公共维护API或维护权限。合法A07换内容至版本2并重排两张列表，11稳定槽位和special保留，B不变；旧目录引用返回STALE_CATALOG_IGNORED。夹带前有效修改/后缺资源的整包拒绝，表行及原有效引用保持。自有并发驱动同时调用两次现有私有lab_update、同expected_revision仅一份成功，另一REVISION_CONFLICT，HTTP读回精确获胜者整份快照而非混合。实际停止并启动新OS进程后，同实例与更新目录保持；旧认证401，旧临时引用不恢复，重新登录/显式新请求解析出版本2内容与原稳定track槽位。
+- bt-descriptor-01：28检查、18HTTP。注入BT已连接（含空闲）后旧pending失效，普通和special标签均只返回BT显示投影、track=null，无唱片资源/内容/解析引用。断开不自动解析，只有显式新请求返回合成描述符。special无内容、资源、引用或触发；布尔类型及未实现播放操作门禁有效。此组没有调用旧/api/events播放路径，不能认为已重验旧完整BT状态机或真实蓝牙。
+- existing-interfaces-01：45检查、37HTTP。原联系人完整预览/独立确认与B原文读取、A05显式14天plan、SQLite配对SKIP后显式open/合成帧，以及不透明PNG原件上传和当前成员原字节读取通过；非成员读取404。仅冒烟，不是r22/r23全套回归、PNG UI或完整照片授权专项重跑。
+
+持久化与证据：
+6套隔离实例，7个正常服务生命周期（含1次真实进程重启），PID27388、24936、19912、14000、8020、11956、26372；全部wait exit0、无强杀。每个子进程结束时listener_fileno=-1、服务线程停止、mapping_closed/video_closed=true。没有访问既有演示服务或留下常驻测试服务。
+保存179条实际请求/响应摘要、99个按运行区分的规范化数据库状态、全部私有控制及生命周期。认证凭据、邀请码、视频句柄和解析引用均脱敏，保留实际请求正文散列用于关联。53条落库联系人/相册/软件/视频/映射回执正文SHA与实际发出的正文匹配；映射历史回执无resolution_id/content/resource/token。
+24份自有停止后冷库（主库、retention、video、mapping各6份）integrity_check=ok、foreign_key_check为空；mapping实例/profile/core绝对路径绑定与主库绑定一致，目录快照与持久kit身份一致。1次PNG真实响应原字节保存并匹配响应SHA。四个数据库和时间文件分别读取，不具有跨库全局原子快照；没有声称目录维护与其他领域回执跨库原子提交。
+
+未覆盖和接入边界：
+公共HTTP只有GET state/原请求查询及resolve/complete/remove/BT合成命令。私有lab_update用profile里的虚构维护人，不是公共维护API、真实维护者认证、朋友自助改歌、UI或SDK。输入选择/目录及资源均合成；track在固定模块中是稳定逻辑槽位，内容/资源/版本可改变，不等于“歌曲不能替换”。
+独立执行覆盖正常相同profile/实例启动、真实重启及冷库绑定一致；第二写者、变更profile、旧核拒绝启动三项只保留作者交接，未在本线重跑，不算独立启动负例通过。未覆盖断电/介质回滚、故障恢复、真实维护签名或完整压力/安全测试。
+没有替换或连接旧完整播放引擎；不产生SIM_START/SIM_STOP、真实音频或音乐字节。特别第11张仍是special、内容/触发未核准/未实现；不推断开箱或私人视频关联。无真实NFC/RF、BT/A2DP、马达、设备、固件、原生浏览器或硬件验收。
+现有PNG回归仅合成无脸字段、无实际位置数据的当前成员原图路径，说明该数据路径未依赖出镜/位置字段，不是人脸算法或自动时间地点匹配验证。thumbnail、EXIF、推荐派生、派生输出撤权与新图片UI均未在本回执实现或验收；后加入成员旧照仍应逐原上传者同意，不能与非参与者单张额外授权混同。
+本回执不追认旧模块/旧包/全统一功能通过，也不将89个静态不变文件当运行回归。全部原始预期拒绝/故障503均保留，无本轮非预期产品或驱动失败；冻结候选与作者源未改。
+
+交付：本目录含固定输入、独立驱动、源码固定、完整输出、冷库、OFFLINE-VALIDATION.json及回执。backup/内为本机校验备份，根SHA256SUMS覆盖除backup/外固定载荷，ZIP不递归包含自身；不是异地备份。

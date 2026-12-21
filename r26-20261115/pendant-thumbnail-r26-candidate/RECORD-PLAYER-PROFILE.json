@@ -1,0 +1,19 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "pendant-record-player-http/0.1",
+  "schema": "R25_SOFTWARE_PLAYER_CANDIDATE",
+  "media_manifest_sha256": "1788964e2c119d39894c03610e3f711dac0cef5f7871d15a6d9bb3e98b1fd56c",
+  "resolve_delay_ms": 40,
+  "bt_wait_ms": 5000,
+  "max_advance_ms": 10000,
+  "max_media_bytes": 32768,
+  "sample_rate": 8000,
+  "channels": 1,
+  "sample_width": 2,
+  "max_frames": 8000,
+  "trace_limit": 128,
+  "output_device": "FAKE_PCM_SINK_NO_SOUND",
+  "active_catalog_update": "REJECT_WHILE_RECORD_RESOLVING_OR_PLAYING_LAB_GUARD",
+  "production_defaults": false,
+  "special_content_trigger": "UNRESOLVED_NOT_IMPLEMENTED"
+}

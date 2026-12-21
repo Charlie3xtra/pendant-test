@@ -1,0 +1,22 @@
+{
+  "candidate": "R26_THUMBNAIL_AUTHORIZED_DERIVATIVE",
+  "base_r25_sha256": "57d07a75593cfd501a94367270dd0c15a2c53216c9be7c0d2a27732e858fe5b5",
+  "author_result": "PASS_SCOPED",
+  "groups": 8,
+  "checks": 244,
+  "actual_HTTP": 241,
+  "independent_QA": "PENDING",
+  "runtime_source_tested": {
+    "thumbnail_model.py": "31c2ee4c7c139fe595692b40789b752e36bf986afba281b892816e444bffd846",
+    "thumbnail_service.py": "b386d1ee800472e22b4f160b14237e4c02e5e6615359d8bcb9832bdb78d53531",
+    "thumbnail_process.py": "2b19120b3a0d6e0ec5f15a2215e95e93a21a936b6f9c60c7fdb623db107656b2",
+    "thumbnail_validation.py": "703abd1aa50c92c345f5256c65be5162cf1681ab3182dc62848619bf21d164fe",
+    "run_thumbnail_validation.py": "a9e01de7f32239e11e37e3b61cda4a51bc241789623d970a41078467bcd9cd4d"
+  },
+  "prior_runtime_all_unchanged": true,
+  "runtime_inputs": "existing synthetic PNG subset and current r25 authorization",
+  "playback_policy_pending": true,
+  "new_voice_provider_integrated": false,
+  "voice_r7_status_source": "coordinator attestation of limited cancellation47/47 only; not independently revalidated here",
+  "voice_resources_concurrency_real_service": "UNRESOLVED_NOT_INTEGRATED"
+}

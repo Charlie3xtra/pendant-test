@@ -1,0 +1,15 @@
+{
+  "contract_version": "a06-policy-contract/0.4-draft",
+  "protocol_version": "DRAFT_VALUE_PENDING_A01",
+  "status": "SYNTHETIC_REVIEW_ONLY_NOT_EXECUTED",
+  "debug_consent": {"disclosure_is_consent": false, "explicit_confirmation_required": true, "duration": "UNTIL_WITHDRAWN", "withdrawal_allowed": true},
+  "audio_retention": {"candidate_days": [14, 30], "selected_days": null, "null_means": "UNDECIDED_FAIL_CLOSED", "deletion": "AUTOMATIC_WITH_RETRY_AND_STATUS"},
+  "offline_friend_grant": {"use_last_synchronized_authorized_scope": true, "expire_only_due_to_offline_duration": false, "known_revocation": "DENY", "unknown_revocation": "CANNOT_BE_OBSERVED_OFFLINE"},
+  "auto_activity": {"initially_preselected_may_be_true": true, "explicit_informed_confirmation_required": true, "withdrawable": true},
+  "old_photo_new_member": {"uploader_explicit_approval_required": true, "album_exit_photo_policy": "UNDECIDED"},
+  "cloud_message": {"offline": "DO_NOT_SEND_OR_AUTO_QUEUE", "preexisting_committed_result": "QUERY_ORIGINAL_ID"},
+  "nearby_message": {"status": "CANDIDATE_REQUIRES_TECHNICAL_VALIDATION", "reachability": "DIRECTLY_REACHABLE_AUTHORIZED_PEER_ONLY", "security_profile": "UNDECIDED_REQUIRES_REVIEW", "receipt": "AUTHENTICATED_PEER_PERSISTED_ACK"},
+  "private_video": {"qr_is_identity_proof": false, "paired_identity_and_acl_required": true},
+  "audio_mode": {"enable": "EXPLICIT", "connected_mode": "BLUETOOTH", "audio_idle_is_disconnect": false, "unconnected_timeout": null},
+  "test_status": "NOT_EXECUTED"
+}

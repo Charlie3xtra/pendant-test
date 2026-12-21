@@ -1,0 +1,39 @@
+{
+  "scope":"SYNTHETIC_ONLY",
+  "revision":"activity-album-auth-r12",
+  "protocol_version":"pendant-album-http/0.1",
+  "transport":"ACTUAL_OWNED_LOOPBACK_HTTP_WITH_SQLITE",
+  "identity":"existing real local FIC password/session adapter; exactly one Authorization Bearer header, no caller actor/owner capability",
+  "public":["GET /album", "GET /album-client.js", "existing identity login and health only"],
+  "private_get":{
+    "/api/album/activities":"own joined entries plus own pending minimal summaries; candidates empty, no auto-join",
+    "/api/album/activity?activity_id=...":"joined current detail/roster; pending only ID, inviter, coarse hint and own revision",
+    "/api/album/photos?activity_id=...":"only currently authorized synthetic photo descriptors; no hidden-photo IDs/counts/index",
+    "/api/album/photo?activity_id=...&photo_id=...":"same membership and per-photo ACL; outsider/hidden/unknown same 403",
+    "/api/album/assets":"server provisioned synthetic metadata owned by current account, no uploads or URLs",
+    "/api/album/request?request_id=...":"only own original request receipt, immutable body hash; historical result grants no current access"
+  },
+  "post":"POST /api/album/commands exact {scope,protocol_version,request_id,op,fields}; request_id FIC-[A-Za-z0-9-]{1,80}; op-specific exact fields",
+  "ops":{
+    "activity.create":["title","coarse_hint"],
+    "activity.invite":["activity_id","target","expected_membership_revision"],
+    "activity.respond":["activity_id","accept","expected_member_revision"],
+    "activity.exit":["activity_id","expected_member_revision"],
+    "photo.share":["activity_id","asset_key"],
+    "photo.expansion.preview":["activity_id","photo_id","target"],
+    "photo.expansion.confirm":["approval_id","expected_digest","confirmed"],
+    "photo.expansion.revoke":["activity_id","photo_id","target","expected_acl_revision"]
+  },
+  "membership":"creator joins self only; invitation PENDING has zero album ACL, recipient personally accepts; friendship/face/encounter grants no access; exit closes self access",
+  "old_photos":"shared before current joined logical sequence hidden unless original uploader explicitly confirms one exact photo/target preview bound to member revision, activity membership revision and photo ACL revision; changed revision requires new preview/confirmation",
+  "rejoin":"new member revision/join sequence; clear stale expansion grants; earlier photos again require uploader confirmation",
+  "restriction":"exit and old-photo expansion revoke close RAM first, then fsync restrictive journal and reconcile SQL with original request receipt; SQL busy 503 remains closed, restart replays only restrictions; journal failure is not a durable-success claim",
+  "idempotency":"account+original request ID unique with canonical body hash; different body 409; exact replay is historical receipt only; own query survives restart; NOT_RECORDED_AT_QUERY is not proof a delayed request cannot arrive, no automatic resend/new ID",
+  "client_recovery":"only account-specific request ID and body hash in localStorage before write; credentials only RAM; unknown blocks new write across reload until original receipt is found; storage failure blocks sending",
+  "device_control":"device operation revocation is separate from activity membership, neither joining/leaving nor changing photo ACL. Session expiry/logout deny album requests. Member exit/grant revoke use independent ACL.",
+  "exit_photo_disposition":"UNDECIDED_NOT_IMPLEMENTED; access closes, no automated retention/deletion/ownership transfer executed",
+  "audit":"identity security metadata retention explicit 14..30 days; album business metadata/original-request dedup are not that diagnostic log and have no invented production retention policy",
+  "ownership":"one gateway owns one new FIC SQLite plus sidecar; no multi-worker, production IdP or real media storage",
+  "not_implemented":["real photo/thumb/original/media URL", "activity auto-join consent service", "encounter-to-membership", "member admin removal", "photo retention/delete/ownership-transfer policy", "complete diagnostic record delete", "raw recording", "production auth", "native browser/BLE/hardware/server acceptance"],
+  "acceptance":"CANDIDATE; final execution and QA status in immutable external release receipts"
+}

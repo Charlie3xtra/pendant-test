@@ -1,0 +1,42 @@
+{
+  "id": "R15-MEDIA-TEXT-BLOB-01",
+  "priority": "P2_CONTRACT_ERROR_NORMALIZATION_UNDER_STORAGE_FAULT",
+  "actual_status": 400,
+  "actual_response": {
+    "error": "INVALID_SYNTHETIC_REQUEST"
+  },
+  "expected_status": 404,
+  "expected_response": {
+    "error": "MEDIA_NOT_AVAILABLE",
+    "scope": "SYNTHETIC_ONLY"
+  },
+  "scope": "EXPLICIT_PRIVATE_SQLITE_CORRUPTION_ONLY; NOT_REACHABLE_UPLOAD_ACCEPTANCE_DEMONSTRATED",
+  "no_original_image_leaked": true,
+  "unauthorized_C_still_denied": true,
+  "photo_id": "FIC-PHOTO-f3c44a2da919ad76b4f0",
+  "activity_id": "FIC-ALBUM-46047bfa681fb503e020",
+  "source_sha256": "dd10dff567027d7e0589608689684cce923692af7dd61dc0380d8ca3819620cd",
+  "explanation": "MediaGateway.media_content bytes(str) raises TypeError for same-length TEXT stored under BLOB affinity; outer handler maps TypeError to400 instead of documented MEDIA_NOT_AVAILABLE404. API upload still enforces fixed bytes.",
+  "proposed_owner_action": "Normalize invalid stored original_png type/integrity to MEDIA_NOT_AVAILABLE, without weakening ACL or treating it as valid PNG. Do not change frozen candidate01.",
+  "source_anchors": [
+    {
+      "file": "source-01/media_service.py",
+      "line": 75,
+      "text": "raw=bytes(row['original_png'])"
+    },
+    {
+      "file": "source-01/media_service.py",
+      "line": 78,
+      "text": "except IdentityError:raise IdentityError(404,'MEDIA_NOT_AVAILABLE') from None"
+    },
+    {
+      "file": "source-01/media_service.py",
+      "line": 135,
+      "text": "except (ValueError,KeyError,TypeError):return self.reply(400,dict(error='INVALID_SYNTHETIC_REQUEST'))"
+    }
+  ],
+  "root_cause_classification": "Inference from pinned source and observed SQLite typeof/text + actual valid-query response, not a collected server stack trace.",
+  "unique_owner": "UNIQUE_UNIFIED_WRITER",
+  "frozen_candidate_01_modified": false,
+  "retest_next_candidate": "New immutable candidate/hash; rerun the storage-type reproducer plus affected byte/ACL error normalization. Keep candidate01 failure and primary passes."
+}

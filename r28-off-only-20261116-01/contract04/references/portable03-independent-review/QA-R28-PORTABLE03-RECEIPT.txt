@@ -1,0 +1,36 @@
+portable03 独立包装层复核｜2026-11-15
+
+结论：P1 的平台探测修复已由静态审查和 Windows 精确单元反例确认；P2 原有二次 wait 绕过报告的问题在已测路径修复，但新增发现一个显式收尾遗漏。因此不将 portable03 认定为完整收尾通过或可直接进行启动级 Linux 服务器预检。没有派发。
+
+固定输入：
+合同03 ZIP SHA256 78d63f1b7bb31ffbbab99a1602316fa880b9a7d9a847659de461e3361f39765f；8106583 bytes，20 成员/19 清单。
+作者精度证据03 ZIP SHA256 142a6b8bf5bc4ef9e7ff7e57dcfb08f1f6b5f7d4da37aa6af06b30d59f044736；66800 bytes，139 成员/138 清单。
+两包均独立校验全量成员、CRC、manifest SHA。作者 precision-run01–05 作为原始资料保留，未执行作者测试。
+嵌入 r28 SUT SHA256 40c0e2a0b3f965cea30c6b6670436c359449dcc04639f62ad62d48e7a7666286；8244616 bytes，1014 成员/1013 清单逐项哈希/CRC 验证，只按字节读取，未提取或执行 SUT。6 个包装/测试源码 pin 与审查前后哈希一致。
+02 原包 c5d5c17d315025dfa17cfd624638adae6bd6eeb0635f797d20b7733c035b7692 及所附4份独立审查文件与封存02原件完全一致；原 FAIL 事实没有覆盖。
+
+独立执行：
+24 组精度反例/控制，63 条驱动断言 +66 条新鲜子进程断言 =129，全部符合预期；另15条静态 pin/入口检查。反例断言通过包含确认未关闭项，不能读成全部缺陷已关闭。
+现有 CPython3.14.10，actual_platform=win32、actual_Linux=false。11个新鲜 -I -S -B 导入子进程、2个仅stdio helper、1个实际03依赖拒绝 runner、其1个 Python --version 子进程，共15个外部进程，均有保存对象/PID/退出或wait记录并已回收。忽略 STOP 的 helper 由本QA保存Popen terminate/wait，exit1，原 graceful timeout 仍记录为FAIL事实。未扫描或按名称杀进程。
+SUT执行0、统一HTTP0、provider HTTP0、实际Node执行0、浏览器0、Linux执行0；未重跑r28/r29/旧套件。未接触真实配置、密钥或用户媒体。
+
+P1：
+保留旧02普通 ImportError 逃出标准库 except ModuleNotFoundError 的对照，以及仅改异常子类却仍落入旧blocked桶的反例。新守卫正常probe落expected_missing_platform_probes，r8禁用尝试另记；真实下游finder不触达、未捕获强制Windows依赖仍拒绝、r8各前缀拒绝、实际registry预载voice/asyncio/subprocess均拒绝。生产入口默认实际registry/platform，且在asyncio前安装；单元注入不开放给CLI。
+Linux策略单元使用显式复制registry夹具；实际Windows启动winreg等保留，sys.platform/sys.modules身份未改。这不等于原生Linux新鲜asyncio端到端通过。
+
+P2 已确认部分：
+双wait超时、terminate错误、STOP/pipe/reader各阶段错误独立记录，原始body错误保留；危险收尾前已有FAIL_PENDING_FINALIZATION检查点。cleanup/enrich异常、一次主写失败、最终JSON序列化失败和全部写入失败分别验证。全部文件系统写入失败时没有谎称已落盘。阻塞close超时仍FAIL/未释放，随后QA仅释放自己的夹具，不追改先前FAIL。
+实际调用03主入口时，以现有Python作为错误Node输入，版本拒绝exit1、最终FAIL报告及原AssertionError保留；唯一版本探测PID/exit0/pipe清理完整。拒绝发生在SUT准入/提取/导入和任何网络之前。
+
+未关闭项 P2-STDERR-SINK-BEFORE-POPEN：
+run_portable_off_contract.py:63 打开app.stderr后，:64 的Popen若抛错，proc保持None；finally内 :95 仅在proc存在时调用cleanup_owned，所以该sink未显式关闭/记录。
+独立复现取实际cleanup_all的AST，仅去掉nonlocal声明并提供相同故障状态；执行后sink仍open、无owned_application_cleanup，QA随后显式关闭了自己的文件。没有真实启动SUT或制造OS级Popen故障；这是精确闭包路径复现及静态流分析。报告落盘仍受保护；不声称遗留应用进程、原错误丢失或文件一定跨解释器退出存活。
+建议：打开sink即纳入独立资源登记；proc未取得时仍有界close并记错，保留原启动错误。新不可变包装修订重验此分支，不改固定r28 SUT。
+
+下一步定义见 FUTURE-NATIVE-ENTRY.json：当前Linux依赖仍未核验；历史/usr/bin/node v24.22.1及/usr/bin/python3不是当前运行环境证据，历史未记录Python版本。待未关闭项修复/明确处置后，独立安排现有CPython3.14.x标准库及Node24.22.1只读依赖清点、新鲜原生守卫验证。缺失即阻塞，不安装/降级/回退，不自动放行启动级服务器预检或服务器。
+未来完整入口：<existing-absolute-CPython-3.14.x> -B -W error::ResourceWarning <absolute-contract03>/run_portable_off_contract.py --out <previously-nonexistent-absolute-directory-outside-contract> --node /usr/bin/node --sut-zip <absolute-contract03>/pendant-unified-client-r28-candidate-01.zip
+预期而未执行：45 Python+19原DOM=64，31+43=74统一HTTP、provider0、5组；1应用+1Node版本+1Node DOM=3外部进程。180秒是协作预算而非任意I/O硬实时保证。
+asyncio.new_event_loop仅HTTP桥导出别名观测，不覆盖Runner/events/all application loops或Proactor全局断言；旧r8 20/22 Windows/native waiter/所有权/资源/并发限制不变，语音跨Linux另行。
+
+主证据：FINDINGS.json、static-verification.json、independent-run-01/independent-precision-report.json、process-lifecycle.json、实际拒绝原始报告、导入/依赖拒绝stdout/stderr、stdio helper stdout及保存对象收尾记录、作者历史证据。两个stdio helper的stderr PIPE已关闭但未读取/保存，不据此断言stderr为空。独立脚本 own_* 随案保存，只有independent-run-01实际执行一次，无独立QA脚本错误或失败后覆盖记录。
+此文件及本目录将整体封存到backup；backup之外封存内容不再修改。

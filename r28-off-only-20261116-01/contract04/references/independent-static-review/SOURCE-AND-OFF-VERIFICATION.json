@@ -1,0 +1,68 @@
+{
+  "fixed_SUT_sha256": "40c0e2a0b3f965cea30c6b6670436c359449dcc04639f62ad62d48e7a7666286",
+  "embedded_bytes": 8244616,
+  "SUT_members": 1014,
+  "SUT_manifest_rows": 1013,
+  "all_embedded_hashes_CRC_pass": true,
+  "selected_SOURCE_PIN_hashes_pass": true,
+  "wrapper_source_hashes_pass": true,
+  "wrapper_AST_parse_pass": true,
+  "strict_OFF_profile": {
+    "scope": "SYNTHETIC_ONLY",
+    "version": "pendant-voice-http-experiment-r27/0.1",
+    "enabled": false,
+    "production_defaults": false
+  },
+  "OFF_source_snippets": {
+    "voice_http_experiment.py": [
+      {
+        "line": 20,
+        "text": "def validate_profile(profile):"
+      },
+      {
+        "line": 21,
+        "text": "    if isinstance(profile,dict) and profile==OFF and type(profile['enabled']) is bool and type(profile['production_defaults']) is bool:return copy.deepcopy(profile),None,None"
+      },
+      {
+        "line": 42,
+        "text": "        if self.enabled:"
+      },
+      {
+        "line": 46,
+        "text": "        loop=asyncio.new_event_loop();asyncio.set_event_loop(loop);self.loop=loop;loop.set_debug(True)"
+      },
+      {
+        "line": 211,
+        "text": "        if self.enabled:"
+      }
+    ],
+    "unified_demo_process.py": [
+      {
+        "line": 14,
+        "text": "    parser=argparse.ArgumentParser();parser.add_argument('--run-root',type=Path,required=True);parser.add_argument('--explicit-r28',action='store_true');parser.add_argument('--voice-profile',type=Path);a=parser.parse_args()"
+      },
+      {
+        "line": 18,
+        "text": "    profile=load('VOICE-HTTP-EXPERIMENT-PROFILE.json') if a.voice_profile is None else json.loads(a.voice_profile.read_text(encoding='utf-8'))"
+      },
+      {
+        "line": 20,
+        "text": "    http=server(run/'FIC-core.sqlite',voice_http_profile=profile,thumbnail_profile=thumbnail_profile(),software_root=run/'FIC-plan',video_root=run/'FIC-video',mapping_root=run/'FIC-mapping',mapping_profile=read_profile(),player_profile=player_profile(),explicit_sqlite_candidate=True,"
+      }
+    ],
+    "software_bridge.py": [
+      {
+        "line": 195,
+        "text": "            return asyncio.run(self.voice(owner, body['request_id'], f))"
+      }
+    ]
+  },
+  "historical_Node_meta_hash_pass": true,
+  "historical_origin_zip_hash_CRC_member_bytes_verified": true,
+  "current_Linux_dependency_verified": false,
+  "contract_tests_executed": false,
+  "SUT_executed": false,
+  "actual_Linux": false,
+  "actual_unified_HTTP": 0,
+  "actual_provider_HTTP": 0
+}

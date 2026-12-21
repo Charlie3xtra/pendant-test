@@ -1,0 +1,18 @@
+{
+  "FINDINGS.json": {
+    "sha256": "190f4767c82c57de67c6b725cd83946aaa0eac6d4da593672b72bc7d658d4eb4",
+    "bytes": 5287
+  },
+  "QA-R28-PORTABLE-OFF-STATIC-REVIEW.txt": {
+    "sha256": "c912e550a85ec6f411bf4a6bd0309f91dea9f77802758494b169eefc8018a981",
+    "bytes": 5002
+  },
+  "SOURCE-AND-OFF-VERIFICATION.json": {
+    "sha256": "0acf0ecb8e821518921356561f8f5a024e55269b0a9916a78d57494688185bf5",
+    "bytes": 2588
+  },
+  "stdlib-static-evidence.json": {
+    "sha256": "43e1982ec05d5c9bd894511e473343faeb5f53aa41da88ba38bf4e7b176c3ca3",
+    "bytes": 22466
+  }
+}

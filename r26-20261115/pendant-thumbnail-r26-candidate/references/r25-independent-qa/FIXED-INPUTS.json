@@ -1,0 +1,7 @@
+{
+  "SUT_sha256": "57d07a75593cfd501a94367270dd0c15a2c53216c9be7c0d2a27732e858fe5b5",
+  "QA_archive_sha256": "21f1a528211f20f66318a72dd3733dd02b38145751072f78cef2cf3eb85a5867",
+  "QA_archive_included": false,
+  "receipt_sha256": "4489ad8b4920933a7abee2f9613dee7506f638f6d2f484921f23728fd5d18368",
+  "scope": "existing independent synthetic software-chain PASS; split7/309/189; no r26 acceptance"
+}

@@ -1,0 +1,21 @@
+r26：相册原图派生缩略图授权闭环｜限定软件候选
+日期：2026-11-15（Asia/Shanghai）
+基线：冻结r25 ZIP SHA256 57d07a75593cfd501a94367270dd0c15a2c53216c9be7c0d2a27732e858fe5b5。
+状态：作者首轮严格定向验证PASS；最终同哈希独立QA待完成。不是生产、真实照片或浏览器验收。
+
+现存模块核对：MEDIA-INTERFACE.json明确thumbnail未实现；只有原图BLOB读取、原图哈希与统一authorized_photo。未发现可复用的已接入缩略图模块。本候选只新增thumbnail_model/service/process及定向验证，不另建ACL或改原图API。原有MEDIA-INTERFACE.json、PNG profile与全部r25运行时代码保持原字节；它们的历史状态/未实现标签描述原入口，新增覆盖只以THUMBNAIL-INTERFACE.json和本文件为准。
+
+新入口：thumbnail_process.py --run-root /ABS/NEW/FIC-R26 --explicit-r26。新根含继承的core/plan/video/mapping库，额外thumbnail_r26_binding绑定精确实验profile；不收养没有r26绑定的r25旧库，不连接旧演示或真实服务器。退出时停止自有监听/线程、关闭全部仓储、假PCM输出和缩略图缓存。
+
+新GET /api/media/thumbnail 与 /api/media/thumbnail-descriptor，query精确activity_id/photo_id。两者均在g.lock内先校验单个header-only Bearer、当前设备用户资格；再在同一SQL读事务核对当前资格、原图同一authorized_photo、原图BLOB类型/长度/哈希/格式完整性，最后才访问私有缓存。原图上传者针对后来成员的每照片扩权、撤权、成员退出/修订及既有非成员单照片原图字节授权原样继承。缩略图不建独立grant，不给后来成员自动扩权，不把描述符scope升级为字节读取。两个原图相同像素但不同上传者/照片ID仍分别授权。
+
+输出为无附属块RGB8 PNG。输入继续限定现有OPAQUE_NO_ANCILLARY_V1：0/2/3颜色类型，原有允许bit depth，非隔行；全部alpha/附属块（包括EXIF/tIME/tRNS）仍拒绝，原有32768字节、256×256、262144解压字节及32chunks上限不变。有限滤波还原、低位深/16位深及PLTE处理只服务这一个子集，不是通用或硬化生产解码器。没有EXIF提取、时间/地点匹配、真实图片或外部图像库。
+
+64×64框、不放大、nearest top-left、保持比例并向下取整、16位按整数比例降到8位、32条LRU，全部为显式合成实验参数，无产品默认。缓存只在当前私有进程内，key绑定photo_id+原图sha+profile指纹；命中仍执行全部权限与原图完整性检查，损坏/串图条目丢弃后从已验证原图重建。没有公共缓存文件或按摘要免鉴权URL，不持久化授权快照。成功返回image/png、private,no-store、nosniff；不会304或Range续取；已合法交付的字节不能承诺远程收回。
+
+首轮作者验证：8组244检查241实际HTTP。11个允许颜色/位深组合覆盖5种行滤波，与从解析式样本直接计算的独立RGB像素逐字节比较；纵横比/极窄/256边界/不放大；双上传者同像素的后来成员分别授权与撤权、旧回执不能复活；缓存损坏/串图、原图缺失/损坏/TEXT；非成员原图授权、当前读者/授权人资格；严格query/header/method与原子子集拒绝；32条LRU；busy撤权立即阻断缓存并重启重放限制；r25播放器1000帧窄smoke与加载源码hash；r26 profile及旧代际库拒绝。
+正常自有服务生命周期3个（2个r26，1个新建r25负例准备），均wait exit0、端口关闭、仓储/输出释放，3份正常stderr为空。另2个预期负向启动各exit1；不将它们算正常服务。原r25源码和QA套件未重跑，不把本轮smoke计为完整播放器复验。作者8/244/241不预填为独立结果。
+
+单盘重插/EOF/stop/位置记忆六项待决保持未决；本轮不影响其冻结实验选择。语音按总控最新事实仅r7取消专项47/47限定验收，资源/并发与真实服务仍未解决，本候选没有接入任何新HTTP语音provider。特别盘/视频、真实硬件/声卡/蓝牙/NFC/马达、浏览器、真实身份及Linux服务器均不新增验收。
+
+复验入口：现有CPython3.14标准库即可，python -B -W error::ResourceWarning run_thumbnail_validation.py --out /ABS/NEW_EVIDENCE。只用新合成根和自有loopback；无需安装依赖。全部实际进程、HTTP、坏例、原始响应摘要、独立源/输出PNG及冷库留在evidence/r26-thumbnail-author；前代证据是继承的历史，不参与本轮计数。

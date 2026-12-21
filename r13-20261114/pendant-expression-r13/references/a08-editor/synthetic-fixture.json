@@ -1,0 +1,80 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "schema": "FIC-EXPRESSION-EXPERIMENT/1",
+  "resource_id": "FIC-EXPR-EDITOR",
+  "resource_version": 1,
+  "kind": "handwriting",
+  "canvas": [
+    128,
+    128
+  ],
+  "duration_ms": 3000,
+  "chunk_count": 6,
+  "chunks": [
+    {
+      "index": 0,
+      "data": {
+        "at_ms": 0,
+        "op": "pen_down",
+        "point": [
+          5,
+          10
+        ]
+      },
+      "sha256": "d18491c547c577e0be4605ae766b717f0385d9e5d64fa5145a2fd897b547abf4"
+    },
+    {
+      "index": 1,
+      "data": {
+        "at_ms": 50,
+        "op": "move",
+        "point": [
+          30,
+          20
+        ]
+      },
+      "sha256": "5efabf63965b5b9c1f81d1c4f233a6d72f18a30e127d1b996826053b2dcc8e2a"
+    },
+    {
+      "index": 2,
+      "data": {
+        "at_ms": 100,
+        "op": "pen_up"
+      },
+      "sha256": "3fbe20cd7f4c90a2899cad1d2952f254827f934b4348677aad00f1fd0c651397"
+    },
+    {
+      "index": 3,
+      "data": {
+        "at_ms": 150,
+        "op": "pen_down",
+        "point": [
+          70,
+          30
+        ]
+      },
+      "sha256": "9e51383fbe8bcf84337bffe54c7e32962689ce5f3d7a01f65926e5c9a12cd01f"
+    },
+    {
+      "index": 4,
+      "data": {
+        "at_ms": 200,
+        "op": "move",
+        "point": [
+          85,
+          60
+        ]
+      },
+      "sha256": "6ca91c2326d6ecc1ca57f26f320b96c2afc5b3e9454c7000082eb3346a4a0294"
+    },
+    {
+      "index": 5,
+      "data": {
+        "at_ms": 250,
+        "op": "pen_up"
+      },
+      "sha256": "d7430dc92e32f24b99309d395cd9a101a88a3d1425891f0796029dae086318a3"
+    }
+  ],
+  "content_sha256": "5424b20b96aacf793cd421ba3c14d01e83be426ee32b699016c8cb2f06b786bd"
+}

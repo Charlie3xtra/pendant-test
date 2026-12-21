@@ -1,0 +1,43 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "candidate": "r24_record_mapping_descriptor_slice",
+  "base_r23_sha256": "d8d88ce92cb184dad72e749894e2dc153b1811ee5d64ad702c094a4f77f49d70",
+  "module_sha256": "f805ae84cbe6855a7815556ca525eb4cde87d4ffe58bb38be987c8aa2cf9b569",
+  "module_QA_archive_sha256": "3e3f80f0c079eb1df41a3f47eb8050a8eb294f6601a35252ac8106188bed00c0",
+  "module_QA_groups": {
+    "first": 18,
+    "supplement": 2,
+    "total_across_runs": 20,
+    "single_full_run": false
+  },
+  "author_integration": {
+    "scenarios": 7,
+    "checks": 62,
+    "HTTP": 49,
+    "normal_service_lifecycles": 2,
+    "negative_startup_exit1": 3,
+    "strict_parent_stderr_clean": true
+  },
+  "author_preparation_runs": [
+    {
+      "run": "01",
+      "groups": 7,
+      "checks": 60,
+      "HTTP": 49
+    },
+    {
+      "run": "02",
+      "groups": 7,
+      "checks": 62,
+      "HTTP": 49,
+      "own_harness_finalization_warning": true
+    }
+  ],
+  "all_author_HTTP_observed": 147,
+  "independent_integration_QA": "PENDING",
+  "real_media_or_hardware_accepted": false,
+  "legacy_playback_bridge": false,
+  "public_maintenance": false,
+  "voice_HTTP_adapter_integrated": false,
+  "special_content_trigger": "UNRESOLVED_NOT_IMPLEMENTED"
+}

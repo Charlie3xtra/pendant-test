@@ -1,0 +1,41 @@
+r26 缩略图｜DSH portable 服务器交接合同
+日期：2026-11-15（Asia/Shanghai）
+本轮仅只读签收和准备材料，服务器/新测试NOT_EXECUTED；仅DSH专线后续执行，不由本线程SSH、部署或重跑独立QA。
+
+固定输入
+候选：pendant-thumbnail-r26-candidate-01.zip
+SHA256：05527e51e8b71b5c5a39d02c34d1d90e76ab22e0ff4becdd1cddf8253e0b0bc4；7752873字节，825成员/824行清单。
+最终独立QA归档：c770828cd5c54bc4119410db630fd969d6e0e595417f34fe67f5e099a093b7b0；9082893字节，555成员/554行清单。
+原始回执QA-FIXED-RECEIPT.txt SHA256：8cc36b7460cf8e2d81ab02d6f2d32944880e18ae8090384d152a3eeb7c243002。
+已核CRC/全部清单、内嵌候选及回执原字节。独立采用分次8组792检查351HTTP、11正常生命周期；所有保留观察474/992/23另列，不计进服务器预期。材料门已READY，不是服务器已PASS。
+
+精确只读交接预检
+cwd=/ABS/SERVER_PACKET
+/ABS/EXISTING_CPYTHON_3_14 -B /ABS/SERVER_PACKET/CHECK-FILES.py --packet-root /ABS/SERVER_PACKET --source-root /ABS/EXTRACTED_R26
+先核交接ZIP外部SHA，再解压同一候选完整825文件到新的非链接目录，保留源字节。CHECK-FILES只做文件/清单/最终QA同哈希门核对，不导入候选，不启动服务，也不执行其测试。
+
+默认portable执行入口
+cwd=/ABS/EXTRACTED_R26
+/ABS/EXISTING_CPYTHON_3_14 -B -W error::ResourceWarning /ABS/EXTRACTED_R26/run_thumbnail_validation.py --out /ABS/NEW_R26_THUMBNAIL_EVIDENCE
+解释器路径由DSH填写服务器现存CPython3.14的绝对路径；Windows本机3.14.10不是Linux服务器路径。--out必须全新、绝对、在源码目录之外；测试自己建立新的FIC-R26根和新的r25负例准备根，不收养旧r23/r24/r25演示库。不要仅复制单个入口或改变profile/阈值以凑通过。
+
+依赖与权限
+仅现有CPython3.14标准库：sqlite3（WAL/事务/FK/URI）、zlib/struct、hashlib.pbkdf2_hmac、http.server/urllib/socket、subprocess/threading/queue、pathlib/json/base64，继承wave；POSIX文件锁fcntl或Windows msvcrt。需要自有新目录读写、fsync/atomic replace、排他锁、spawn/wait、stdio管道和127.0.0.1随机端口绑定。source/运行路径不能链接或hardlink复用。
+此精确入口显式读取FIC provision，静态调用链无Node执行；不需要pip/npm、图像库、ffmpeg、外网API、浏览器、音频设备、GPU或真实蓝牙/NFC/马达，也不用真实图片。不能推广成整包其他历史入口均无可选依赖。缺模块、权限或绑定能力时记录NOT_EXECUTED或实际失败，不自动安装、改权限或绕过正常限制。
+
+预期结果与生命周期
+thumbnail-validation-receipt.json应result=PASS、groups_passed长度8、checks_total=244、actual_HTTP=241、source_unchanged=true，进程返回0；error/cleanup_error无实际错误，所有检查passed。此处跑作者冻结portable，不是复跑独立8/792/351，也不把Windows已有成功JSON复制为服务器实跑。
+正常服务3个生命周期：r26初次+重启2个，新的自有r25负例准备1个，全部wait exit0；另外2个预期拒绝启动exit1，错误分别EXACT_EXPLICIT_R26_THUMBNAIL_PROFILE_REQUIRED与R26_NEW_CORE_REQUIRED_NO_R25_ADOPTION，正常stderr应为空，负向Traceback单列保留。新r25准备不是连接冻结演示，不是完整播放器回归。
+正常cleanup须listener_fileno=-1、thread_alive=false、mapping/video/player关闭、假输出释放；r26还须cache.closed=true、entries=0、cached_bytes=0。核对本次PID退出与端口不监听，不以TCP探针超时证明关闭，不碰其他既有进程。
+入口有HTTP8秒、startup queue15秒、control queue10秒、wait15秒、reader join3秒、negative run15秒等局部界限，但无全作业deadline；由DSH对本次作业树设置并记录有界监督，超时保留原始输出与阶段，只清理本次自有进程。异常强杀不等于正常清理PASS。
+
+完整回传
+保留实际argv/cwd/解释器版本/退出码/deadline、parent stdout/stderr、thumbnail-validation-receipt.json、source-audit.json、FIC-source/thumbnail PNG、process-1..3 stdout/stderr、两个negative stderr、坏profile、如有failure-traceback。
+保留完整新out树，包括FIC-R26、FIC-owned-r25-negative-fixture及FIC-reject-profile的实际有/无状态。各完整根含core、plan/retention.sqlite3、video/pairing.sqlite、mapping/FIC-record-mapping.sqlite及现存WAL/SHM、safety、time-floor、profile/instance/lease等。先确认所有本次写者停止再归档冷副本；不存在的旁文件明确标缺省，不默默忽略非空文件。不重开/修改原证据库，不宣称多库全局原子快照或普通复制证明断电恢复。
+完整目录加SHA256SUMS及归档SHA回传。若运行失败或材料缺失，逐项报告实际结果，不重写原回执，不自动重测或改冻结源码。
+
+边界
+仅合成有界不透明PNG派生缩略图，当前会话/资格/原图ACL/原图完整性先于缓存。原图上传前的当前成员、后来成员逐上传者确认、撤权/退出、非成员既有单图字节授权按冻结语义。没有出镜条件、两两好友推导、EXIF或时地匹配。64×64、采样方式和32条缓存为显式实验，不是产品默认；已交付字节不能远程抹除。
+不新增真实图片、浏览器、硬件、真实声卡或服务器通过结论；唱片六项待决不变，语音未接入。独立QA未复跑作者启动负例或r25/语音全套，不借其PASS扩大范围。
+
+服务器交接包包含固定SUT、原始QA回执和归档pin、RUN-SPEC、入口源码hash、只读CHECK-FILES及本合同；不含9MB完整独立QA归档，其原字节另存本地与原生Page备份。原被拒QA发送记录原样保留，本轮不重试。

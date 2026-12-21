@@ -1,0 +1,22 @@
+{
+  "version": "pendant-device-qualified-user/0.1",
+  "source_authority": "references/device-qualification-source/source-authority.json",
+  "predicate": "current server identity account joined to any identity_device_access owner fact; not active control flag",
+  "enforcement": [
+    "before login session insertion",
+    "each private session authentication",
+    "actor album_get/album_command/media_content",
+    "member lookups for issuer and target",
+    "activity.invite target",
+    "extra preview/confirm target and currently effective grant issuer/target"
+  ],
+  "discovery": "authenticated GET /api/identity/me:system_user_eligible=true and boundaries.system_user_qualification",
+  "positive": "A/B/C qualified synthetic owners; C nonparticipant is still a device user",
+  "negative": "orphan credential fixture valid password403,no session; invitations/extra photo grants cannot create eligibility",
+  "stored_type_fix": "original_png must be actual bytes on retrieval; invalid type is uniform404 without changing upload validation or old contract",
+  "qualification_vs_resource_errors": "authentication401; invalid current system qualification403; qualified actor forbidden/unknown/corrupt resource404",
+  "friend_policy": "not selected or expanded",
+  "C_runtime": "not implemented; owner fact only",
+  "binding_loss_test": "controlled owned SQLite fault injection,not public unbind/transfer API",
+  "independent_QA": "PENDING_NEW_FIXED_CANDIDATE"
+}

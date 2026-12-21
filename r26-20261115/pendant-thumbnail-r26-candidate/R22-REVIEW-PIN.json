@@ -1,0 +1,12 @@
+{
+  "review_path": "A08 r20-a08-static-review/REVIEW.md",
+  "review_sha256": "e7825f77e0da4607e983320cc39c89ea5f614276e895b3a3896d4b80d27cc997",
+  "review_only": true,
+  "HTTP_executed_by_review": false,
+  "base_r21_sha256": "b73808665a9c97792f01ac4e8575d75b06e09b265ea26cdc7b759f828b21a66b",
+  "findings": [
+    "P2 current session invalidation must clear client private state, preserve pending journal",
+    "P3 bind selected pair and repository epoch to open and every frame"
+  ],
+  "production_accepted": false
+}

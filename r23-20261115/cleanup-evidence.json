@@ -1,0 +1,96 @@
+{
+  "round": "r23-20261115",
+  "verification_timestamp": "2026-11-15T08:57:23+08:00",
+  "run": "FIRST_ROUND_EXACT_ENTRY",
+  "unit": "r23-png-subset-contract",
+  "unit_state_after": "inactive",
+  "unit_collected": true,
+  "interpreter": "python3.14 (/usr/bin/python3.14)",
+  "expected": {
+    "checks": 55,
+    "HTTP": 25,
+    "service_processes": 3
+  },
+  "observed": {
+    "checks": 55,
+    "HTTP": 25,
+    "service_processes": 3
+  },
+  "exit_semantics": {
+    "ABRUPT_expected_nonzero": [
+      {
+        "pid": 3593912,
+        "exit_code": -9,
+        "port": 33975
+      }
+    ],
+    "GRACEFUL_expected_zero": [
+      {
+        "pid": 3593932,
+        "exit_code": 0,
+        "port": 37293
+      },
+      {
+        "pid": 3593942,
+        "exit_code": 0,
+        "port": 33077
+      }
+    ],
+    "note": "Contract requires ONLY the crashed child to be non-zero; the other two must exit 0. All three stopped=True."
+  },
+  "child_pids": [
+    3593912,
+    3593932,
+    3593942
+  ],
+  "child_pid_state": {
+    "3593912": "EXITED",
+    "3593932": "EXITED",
+    "3593942": "EXITED"
+  },
+  "ports_used": [
+    33077,
+    33975,
+    37293
+  ],
+  "per_port_release_state": {
+    "33077": "RELEASED",
+    "33975": "RELEASED",
+    "37293": "RELEASED"
+  },
+  "all_ports_released": true,
+  "all_children_exited": true,
+  "residue_processes": "NONE",
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": [],
+  "cleanup_scope": "ONLY_THIS_ROUND_CHILD_PROCESSES_AND_TRANSIENT_UNIT",
+  "artifacts_deleted": false,
+  "note": "Only this round's own subprocesses and transient unit were stopped. Remote package, evidence, DB, sidecar and root dirs are RETAINED."
+}

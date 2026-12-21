@@ -1,0 +1,18 @@
+{
+  "status": "PASS_DECLARED_SYNTHETIC_MAPPING_SCOPE",
+  "candidate_sha256": "f805ae84cbe6855a7815556ca525eb4cde87d4ffe58bb38be987c8aa2cf9b569",
+  "QA_archive_sha256": "3e3f80f0c079eb1df41a3f47eb8050a8eb294f6601a35252ac8106188bed00c0",
+  "QA_archive_bytes": 300463,
+  "members": 61,
+  "manifest_rows": 60,
+  "CRC_all_member_hashes_and_embedded_SUT_verified": true,
+  "groups_across_runs": 20,
+  "first_run_groups": 18,
+  "process_supplement_groups": 2,
+  "single_full_suite": false,
+  "processes_exit0": 7,
+  "process_checks": 29,
+  "prior_driver_failures_preserved": 2,
+  "special_content_trigger": "UNRESOLVED_NOT_IMPLEMENTED",
+  "new_tests_executed_here": false
+}

@@ -1,0 +1,44 @@
+r25 服务器 portable 合同｜DSH后续执行交接
+日期：2026-11-15（Asia/Shanghai）
+当前仅准备和只读核对：未连服务器、未运行新测试、未连接SQLite、未导入候选模块，冻结r25未改。
+材料门槛已满足：固定SUT与匹配的最终独立QA回执已齐备；执行留给DSH后续按既有授权及正常审批路径接手，本包不自动执行。
+
+1. 固定输入与两类结果
+pendant-player-r25-candidate-01.zip
+SHA256 57d07a75593cfd501a94367270dd0c15a2c53216c9be7c0d2a27732e858fe5b5
+7525802字节，753成员/752行清单，CRC与逐成员hash已只读核对。
+最终独立QA ZIP SHA256 21f1a528211f20f66318a72dd3733dd02b38145751072f78cef2cf3eb85a5867
+16033230字节、388成员/387行清单；本轮核对完整清单、内嵌SUT和原回执字节。同包回执QA-FIXED-RECEIPT.txt SHA256 4489ad8b4920933a7abee2f9613dee7506f638f6d2f484921f23728fd5d18368。
+独立结论为限定软件链路PASS：02轮六个已过组+updates-04更新/重启一组，分次7/7、309/309检查、189HTTP，不是一次全套。updates-04为62检查37HTTP、2进程，显式replay1000帧及重启后8000帧hash正确；原测试错误/引用解析错误全部保留，不改SUT、不删除失败分母。
+服务器portable将运行的是作者冻结入口，预期10组107检查135HTTP；不得把独立7/309/189预填成服务器结果或把两者混加。作者Windows已过不等于本次服务器已运行。
+
+2. 精确入口和先后顺序
+把本合同包与其内冻结ZIP放在独立普通目录；完整解包SUT到另一个空目录，保留全部753文件的字节/大小写，不只复制新播放器文件。不要把包内历史evidence/cold目录当运行数据库。
+先使用已有解释器做只读交付核对：
+/ABS/EXISTING_CPYTHON_3_14 -B /ABS/SERVER_PACKET/CHECK-FILES.py --packet-root /ABS/SERVER_PACKET --source-root /ABS/EXTRACTED_R25
+该工具只读ZIP、source及最终回执，不导入或执行候选；必须匹配固定hash、全部文件、回执hash与SUT绑定。异常时保留证据，不修补冻结源。
+DSH完成材料核对后，working directory用/ABS/EXTRACTED_R25，执行一次：
+/ABS/EXISTING_CPYTHON_3_14 -B -W error::ResourceWarning /ABS/EXTRACTED_R25/run_record_playback_validation.py --out /ABS/NEW_R25_EVIDENCE
+--out必须不存在，使用source之外的新绝对目录；内部创建FIC-service/FIC-unadopted等自有夹具。不要复用r23/r24/r25旧演示根、测试根或Windows冷库，数据库绑定了profile/实例/核心绝对路径。不迁移或收养旧库。
+不要把record_playback_process.py当默认常驻部署；主入口会管理自己的IPC/服务并关闭。手工诊断入口仅供另有需要时参考：python -B record_playback_process.py --run-root /ABS/NEW/FIC-r25 --explicit-r25；stdin EOF会触发关闭，STOP加换行正常结束。
+可选run_record_playback_trace.py只用于额外证据，新目录、12步13HTTP、0新增覆盖组；默认不重复运行它，不复跑独立7组或旧模块/套件。
+
+3. 依赖与本入口范围
+ZIP不含解释器。用服务器已有CPython3.14，作者实际Windows3.14.10；服务器本包执行仍NOT_EXECUTED。本次不安装任何软件。需要标准库sqlite3（事务/WAL/FK/URI）、hashlib.pbkdf2_hmac、wave/struct/io、http.server/urllib、subprocess/threading/pathlib/json；POSIX文件锁用fcntl，Windows用msvcrt。需要读取全部源/21 WAV、在新自有根创建文件/SQLite/WAL/SHM、fsync/atomic replace、排他文件锁、spawn/wait和stdio管道、绑定127.0.0.1随机端口。
+source与运行路径不能是symlink/junction/hardlink复用。缺解释器/编译模块、文件锁、写权限或回环绑定时报告NOT_EXECUTED或实际失败，走正常权限路径，不绕过、换身份或修改安全设置。Windows作者解释器绝对路径不是Linux服务器可执行文件。
+本精确入口显式传入references/qa-v5/FIC-provision.json，不执行Node/A09默认生成；无需Node、pip/npm、GUI/音频设备、ffmpeg、GPU、蓝牙/NFC/马达、真实歌曲或外网API。此静态调用链结论不推广到整包其他历史入口；完整包仍有其他可选依赖/旧说明。
+
+4. 预期、监督与结束
+strict-run.json应PASS、driver_exit_code=0、strict_parent_stderr_clean=true、scenario_count=10、check_count=107、actual_HTTP=135、error=null。主套件2个正常服务生命周期wait exit0；另1个无player绑定旧核按特定错误exit1是预期拒绝启动，不算第3个正常服务。source-audit应对应冻结源；输出实际server结果，不复制作者成功JSON冒充实跑。
+正常STOP结束须见listener_fileno=-1、thread_alive=false、mapping_closed/video_closed/player_closed及player_outputs_released=true，并核对本次PID退出。TCP探针超时不是关闭证明。允许DSH用其已有只读方式核对本次端口；不连接已有演示或结束其他进程。
+冻结包装器没有全局timeout：外层subprocess.run、启动/控制readline和关闭时先stdout.read都可能阻塞，wait(timeout=15)不是全程上界。DSH应以本次作业的进程树监督设置有界期限并记录，超时仅处理本次自有进程、保留stdout/stderr/已完成阶段；父进程强杀不保证所有子进程清理完成，不能写成正常PASS。
+
+5. 回传与备份
+保留strict-run.json、result.json、driver.stdout/stderr、两正常服务stderr、预期拒绝stderr、source-audit.json、updated-catalog.json和完整新运行根。收齐FIC-core.sqlite、FIC-plan/retention.sqlite3及WAL/SHM、FIC-video/pairing.sqlite及WAL/SHM、FIC-mapping/FIC-record-mapping.sqlite及可能WAL/SHM，连同实例/代际profile绑定、时间下限与锁标记。不存在的旁文件记不存在，不能默默丢失已有非空旁文件。
+先确认本次全部写者停止，再归档完整自有目录并固定SHA；不要移动/删除原证据或用重开数据库改写原件。若另需SQLite backup API，只针对自有实例且明确记录方法。四库/时间文件不是全局原子快照，普通文件复制不自动证明断电恢复。服务器结果/日志/冷库/旁文件未齐备时，只报告具体回传缺口，不称全备份。
+
+6. 语义边界
+仅鉴权目录→本机合成WAV→PCM字节→无声假输出。LOCAL离线可播；SIMULATED_NETWORK只是本机文件的故障模拟，当前故障停止唱片音频/解析，网络恢复不自动播放。旋转仍按在位模拟规则，未定义真实马达故障策略。BT连接含空闲均优先、隐藏唱片信息，唱片放上/拿下/失败不打断BT；不是真实BT/A2DP。忙时私有维护拒绝是候选工程门禁，不是正式在播换歌产品策略，也不是公共维护API。
+特别第11仅special角色，内容/触发未核准，不推断开箱视频。无真实音箱、音乐、NFC、马达、固件、浏览器/UI或稳定发行结论；禁止任何浏览器访问/替代重试。语音r3失败/r4待独立验收，均未接入。本合同不扩生产权限或改变冻结源码。
+
+本服务器包含冻结候选、最终QA原回执、归档pin、RUN-SPEC、入口hash和只读CHECK-FILES，不含16MB原始独立QA全档；该原档另按两段原字节备份，完整SHA如上。读回/重组只核文件，不执行其中测试。

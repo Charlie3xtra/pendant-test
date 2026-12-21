@@ -1,0 +1,86 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "revision": "freehand-expression-r10",
+  "status": "INTERNAL_EXPERIMENT_NOT_PRODUCTION_PROTOCOL",
+  "domain": "expression_resource_experiment",
+  "post": "/api/event",
+  "state": "/api/state",
+  "limits_get": "/api/expression/import-limits",
+  "base_envelope": {
+    "scope": "SYNTHETIC_ONLY",
+    "protocol_version": "pendant-sim/0.1",
+    "actor": "FIC-D-A",
+    "kind": "explicit kind"
+  },
+  "context": "GET state.expression.resource_import.editor_epoch + edit_sequence; exact current context required",
+  "events": {
+    "expression_edit_barrier": [
+      "editor_epoch",
+      "edit_sequence"
+    ],
+    "expression_import_draft": [
+      "editor_epoch",
+      "edit_sequence",
+      "editor_revision integer 0..1000000",
+      "resource exact bounded object",
+      "recipient=FIC-D-B",
+      "route=cloud_simulated or nearby_ble_simulated"
+    ]
+  },
+  "resource": {
+    "scope": "SYNTHETIC_ONLY",
+    "schema": "FIC-EXPRESSION-EXPERIMENT/1",
+    "resource_id": "FIC-EXPR-EDITOR",
+    "resource_version": 1,
+    "kind": "handwriting",
+    "canvas": [
+      128,
+      128
+    ],
+    "duration_ms": 3000,
+    "max_chunks": 64,
+    "max_canonical_utf8_bytes": 16384,
+    "root_keys": [
+      "scope",
+      "schema",
+      "resource_id",
+      "resource_version",
+      "kind",
+      "canvas",
+      "duration_ms",
+      "chunk_count",
+      "chunks",
+      "content_sha256"
+    ],
+    "chunk_keys": [
+      "index",
+      "data",
+      "sha256"
+    ],
+    "operations": [
+      "pen_down: at_ms,point",
+      "move: at_ms,point",
+      "pen_up: at_ms"
+    ],
+    "coordinates": "integers 0..127, booleans/floats rejected",
+    "time": "integer 0..3000 monotonic",
+    "strokes": "closed; each has down and at least one move before up; editor tap uses same-point move",
+    "hashes": "lowercase 64 hex SHA256; original r8 canonical JSON and validator"
+  },
+  "binding": [
+    "original r9 full resource/recipient/route binding",
+    "editor_epoch",
+    "edit_sequence",
+    "editor_revision"
+  ],
+  "import_outcome": "LOCAL_IMPORTED_DRAFT_ONLY_NOT_QUEUED: no preview, executable confirmation, message or receipt",
+  "workflow": "import -> existing expression_local_experiment cloud preview/confirm or expression_nearby_experiment explicit route preview/confirm -> receive -> 25 bounded renderer steps -> presentation",
+  "unknown": "retain original route/proposal, no resend/fallback, import blocked until original query resolves",
+  "barrier": "RAM restrictions first plus durable metadata, invalidates pending cloud/Nearby previews, SQL busy remains closed",
+  "restart": "new editor epoch; old import context rejected, Near RAM clears, cloud saved payload/ID/receipts survive",
+  "editor": "hash-locked A08 core/UI body with observer wrapper; component QA separate from R10 integration",
+  "server": "DSH_ONLY_NOT_EXECUTED",
+  "browser": "NOT_EXECUTED",
+  "hardware": "NOT_EXECUTED",
+  "authentication": "FICTIONAL_FIXTURE_NOT_TRUSTED_PHYSICAL_CONFIRMATION"
+}

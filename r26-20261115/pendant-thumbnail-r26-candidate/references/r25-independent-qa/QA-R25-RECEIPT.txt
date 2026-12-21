@@ -1,0 +1,41 @@
+r25 完整合成软件播放桥接：独立增量 QA 回执
+
+结论：PASS，限本回执实际执行的鉴权目录→本地合成WAV→PCM字节→无声假输出软件链路。不是实际歌曲、扬声器/蓝牙/NFC/硬件、浏览器或稳定发行验收。
+固定 SUT：pendant-player-r25-candidate-01.zip
+SHA256：57d07a75593cfd501a94367270dd0c15a2c53216c9be7c0d2a27732e858fe5b5
+固定 QA-handoff ZIP SHA256：85238cfd869fa4c655cbd6d7b6615aeb647213023a82784e625a4fd1f4f4aa8b
+753成员、752行清单、CRC与逐成员SHA256全部独立核对；128个选定源码/配置/合成媒体文件和46个实际加载Python模块匹配。r24选定的100文件中99个字节不变，RECORD-MAPPING-PROFILE.json新增integrated_player_generation=R25_FULL_SOFTWARE_PLAYER（并有格式变化），已精确固定；不沿用“全部不变”假设。静态比对不等于旧版本完整回归。
+
+最终有效执行：分次7/7组、309/309条检查、189次真实自有回环HTTP。
+采用02轮已通过六组，加04轮修正后更新/重启组；不是一次全套7/7。检查数含准备、状态码和不变量，不代表309个独立产品功能。作者10组/107检查/135HTTP及另12步/13HTTP轨迹均仅作交接来源，未运行、未计入独立结果；旧r24六组和唱片模块20组没有重跑。
+
+分组结果：
+- chain-02：45检查、25HTTP。放上普通盘后先鉴权/解析，39虚拟ms无PCM，精确40ms开始PCM。独立从RIFF fmt/data字节读出输入PCM，125ms消费1000帧、再250ms到3000帧，前缀SHA精确相符。短暂漏读、重复读卡不取走/重播；取下立即停止解析与输出、释放PCM；旧媒体/结束回调不能复活。第二首EOF消费8000帧完整hash并释放，不自动重播；显式replay才新增一次start。
+- ownership-02：47检查、35HTTP。新player API匿名401、C无运行映射409、伪造owner/actor400；A/B派生各自目录及假设备，A的错误B标签或B播放引用不能读取/停止B输出。关闭A控制后GET/advance403；恢复控制的新修订在下一次获准state访问时限制性停止旧唱片，旧回调不复活。精确会话到期与登出后401。本组没有把“拒绝请求”扩大解释为真实物理音箱已停止。
+- bt-02：42检查、25HTTP。显式启用等待不抢占当前唱片，重复启用不延长5000ms实验期限；连接含空闲优先，释放唱片PCM，显示只有BLUETOOTH且record/track/content/title为空。在位仍按模拟规则旋转。BT播放时普通/special放上、拿下、旧媒体失败及模拟断网均不启动唱片或打断BT，interruptions保持0；过期断连事件惰性失效。明确断连才计一次中断，断连不自动恢复唱片，仅显式replay可再播放本地离线文件。
+- failures-02：48检查、30HTTP。本地LOCAL文件离线可消费；SIMULATED_NETWORK仍是本地文件，仅模拟当前源失败，解析中/播放中断网停止并释放，恢复网络不续播。私有夹具MISSING、CORRUPT和假输出写异常均安全停止，pending/playback为空、PCM保留0、文件关闭；错误后无自动重试。故障后在位可继续模拟旋转，没有据此新增真实马达停止策略。
+- updates-04：62检查、37HTTP。任一朋友正在解析、自己的解析或播放时，私有维护明确RECORD_BUSY_UPDATE_NOT_QUEUED，停止不会补做。停止后新的显式更新才成功：A09内容/资源改为已注册V2并重排，11个record/tag/track/role槽位及special保留，B不变；未注册媒体更新拒绝。相同在位标签的重复place继续保持停止，显式replay后V2消费1000帧前缀正确。真实进程重启后目录/实例及V2保持，presence/pending/PCM/BT均不自动恢复，旧进程回调无效；显式新放盘到EOF的8000帧hash正确并释放。
+- receipts-02：45检查、29HTTP。拿下后回执故障503绝不回滚为播放；SQL忙导致stop503仍限制性停止，不排队、不自动重发。自有连接包装器在回执INSERT后、COMMIT前抛OperationalError，候选回滚SQL回执并停止本次刚启动的PCM，而非恢复旧播放。历史查询/重放只有元数据、current_state_restored=false，没有设备状态/回调恢复；他人原请求不可见。BT播放中拿下/回执失败不会停止BT或暴露唱片显示。现有before_commit故障点实际为事件后、回执INSERT前，另一次连接包装器覆盖INSERT后COMMIT前；均为自有测试注入，不改冻结源码。
+- startup-02：20检查、8HTTP。第二写者、改变player profile、无player绑定的自有r24核心库均按具体错误拒绝；3个负向启动子进程各wait exit1、未监听，核心逻辑状态/会话或复制旧核字节不变，新根未被创建/收养。未使用旧演示根或迁移旧库。
+
+PCM与资源证据：
+21份固定WAV均经独立RIFF遍历核对原件SHA、fmt、data及PCM SHA：1秒、8000帧、mono PCM16、8000Hz；不是候选wave解码器自证。最终有效运行实际19次WAV打开/读取，每次读16044字节且真实file.closed为true；自有透明追踪只观察固定媒体文件，不改变源文件。MISSING在打开前失败，不虚报一次读取。
+HTTP中的25个活动PCM状态，其资源SHA及消费前缀均与独立输入字节对应。按每个不同runtime的total_frames_consumed最大值计，假输出累计消费21360帧，避免重复累加轮询；不是实际有声播放时长。110行独立事件/PCM CSV记录状态、帧cursor、hash、显示、BT、在位旋转和PCM保留量；另保留全部原始JSON与文件关闭追踪。没有声卡输出、真实蓝牙或浏览器访问。
+
+清理与持久状态：
+最终8个正常服务生命周期（更新组含2个）均wait exit0、无强杀；监听fileno=-1、线程停止、mapping/video/player仓储关闭，所有假输出active=false且PCM为空，全部实际WAV文件已关闭。最终成功采用的进程输出无ResourceWarning或Exception ignored。没有留下常驻新服务。
+最终7套四数据库共28份冷库均integrity_check=ok、foreign_key_check为空，mapping/core/profile/player绑定一致，稳定kit身份与catalog一致。93条player回执正文SHA与实际请求相符；持久回执只存code/physical_output=false/current_state_restored=false。130个规范化SQL状态保存并重算。四库观察不是全局原子快照；也没有把不可逆假输出行为当可回滚SQL事务。
+
+全部失败及驱动修正保留，不计新增覆盖：
+1. 准备时“r24全部100个选定文件不变”的QA假设被新增代际profile否定，0HTTP/0测试进程。精确差异已固定，候选未改。
+2. 最初启动配置仍传旧r24 mapping profile、遗漏代际字段；服务就绪前0HTTP、无DB创建。清理驱动没处理Windows已关闭stdin的OSError22，原子进程stderr未完整收集，父进程结束有Popen/管道ResourceWarning。PID25572后续只读确认已不存在，未声称该次正常wait或产品通过。根因由原配置与固定validate_profile源码对照推断，原子进程错误文本缺失如实保留；已修自有配置与清理处理。
+3. 02轮7组中6过1失败：277检查（276过）、171HTTP。更新组29/30、19HTTP，在仍在位且USER_STOPPED_WAIT_EXPLICIT时发送同tag place，候选正确DUPLICATE_PLACEMENT_IGNORED；驱动误期待V2开始。虚拟205ms实际0帧、空SHA e3b0c442...，不是错误PCM字节被消费。
+4. 第一次修正的PowerShell引号解析失败，编辑没生效但误启动updates-03，仍29/30、19HTTP同一QA序列失败；无新覆盖，全部输出保留。
+5. 修正实际落盘后仅补updates-04：先断言重复放置保持停止，再显式replay；未放宽1000帧断言或hash。原V2预期前缀为1c3af1173f7cde685c56d558891c093e44a2953c5bf406fa2b272918d45d8ff3，原件WAV为ad633ff74d265263ef8fe18f6fb320df2b3a337ad51a6a252b7296f1945c7baa。详细实际/预期、时刻、帧、版本、驱动前后hash见UPDATE-PREFIX-COUNTEREXAMPLE-ANALYSIS.json。六个已过组的函数AST未变且未重跑。
+保留updates-02/03共38HTTP、60检查（58过）、2个正常服务生命周期，不加到最终有效189HTTP。包含这两次的所有已就绪观察为227HTTP、10个正常服务生命周期；另3个负向启动进程及最初未就绪失败单列。保留的另8份冷库也完整性通过，不把重复失败当新功能或产品缺陷。
+
+范围边界：
+所有媒体是数学合成音调；源、BT连接、在位和输出设备均为FIC模拟。40ms解析、5000ms等待及其他限制是固定工程profile，不是产品默认值或实际性能验收。当前软件链路可读真实合成WAV并消费PCM，输出为FAKE_PCM_SINK_NO_SOUND，不是实际扬声器、A2DP、NFC/RF、马达、电气或固件验收。
+维护只在自有进程私有stdin夹具中调用现有player.lab_update/lab_fault，不是公共管理API、生产维护认证或朋友自助音乐上传。解析/播放忙拒绝是明确候选实验门禁，不代定正式在播换歌策略。track是稳定逻辑槽位，歌曲内容/资源/版本允许变更。
+特别第11只有special角色，未核准内容与触发，不播放、不推断开箱或私人视频。无浏览器/UI、真实歌曲、生产鉴权、安全压力或断电/文件系统回滚保证。语音r3/r4未接入、未测试；本回执不转移旧专项或完整统一功能的结论。
+全部输入、失败、独立驱动、轨迹、冷库和回执在本目录；backup/内本机ZIP排除自身，根SHA256SUMS覆盖其余固定载荷。不是异地备份。

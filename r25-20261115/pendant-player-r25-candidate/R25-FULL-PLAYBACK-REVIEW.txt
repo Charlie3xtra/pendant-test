@@ -1,0 +1,27 @@
+r25 完整软件播放桥接候选｜本机合成媒体、无声假输出
+
+基线：r24固定ZIP 32a83309e5a1654e30defcfa4c9f1e496302ff135f2876b8144687836562a42e。
+r24独立QA已按3e1949d6a29356b6f3e50669a5fec4bc1cb00b934d8954a8ed78a1bd3d0e56ab固定签收：6组257检查179HTTP，7服务进程清理完成。该通过仅限原鉴权描述符接口及回执列明冒烟，不能转移为本完整播放桥接通过。原r24包、源码、回执均未改。
+
+新增实际管线：已有CatalogStore/MappingResolver给出版本化目录描述符，record_player_model.py读取本机合成WAV，校验有界字节数、SHA、PCM格式及PCM散列，将实际PCM字节交给FakePCMOutput。advance事件消费帧、推进cursor及输出前缀SHA；EOF、stop、remove或当前失败释放PCM并进入明确停止/等待状态。不是只回静态描述符，也不输出真实声音。21份1秒8000Hz单声道PCM16音调由数学函数生成，不是真歌曲；浏览器、系统音频和真实BT从未调用。
+新路径由record_player_service.py接入r24统一认证服务，服务端派生A/B的friend/device，调用方不能注入actor。每台模拟设备一个播放器，同一当前合法所有者的会话控制同一设备状态；公共HTTP不提供目录维护。旧core历史模拟播放器保留作兼容，不把其结果冒充本新PCM路径；新路径不需要浏览器。
+
+规则与门禁：
+• 放上普通盘建立有代次／放置／目录版本绑定的请求，解析完成后读WAV并开始假PCM播放；重复读卡不重播，短暂漏读不当取走，拿下立即停止并释放，旧回调不能重新启动。EOF不自动循环，stop/结束后仅明确replay或新放置才再次播放。
+• BT启用等待不抢占当前唱片；连接成功后BT优先，连接空闲也不转唱片。放盘/拿盘/旧媒体错误不打断BT，显示投影严格为BLUETOOTH且无唱片ID/曲目/内容/标题；盘在位可旋转。当前连接ID、wait token及旧断开/超时事件分开检查。断开后等待明确唱片动作，不自动恢复；5000ms等待和40ms解析延迟仅显式实验参数，不冻结未定产品期限或恢复策略。
+• 预存LOCAL媒体离线可播，普通网络状态变化不终止本地PCM。SIMULATED_NETWORK仍从本机文件模拟，但其当前请求/流的断网或媒体失败会安全停止唱片；重连不自动续播。缺文件、hash损坏、假输出写失败、绑定当前播放/请求的失败事件均停止并释放；旧失败不能停止新片段，更不停止BT。
+• 11个record/tag/track/role保持，内容ID/资源/版本另行更新。为不代定在播换歌策略，本候选私有维护在任何唱片解析/播放中明确拒绝，不排队、不换当前声音；stop后显式全量CAS更新，再放上/明确replay才使用新内容。此为候选工程限制，不是产品在播更新规则。BT无唱片解析/播放时不受目录维护影响。
+• 特别第11张仅稳定special角色；无PCM、资源请求或触发。可在位旋转，不推断开箱视频、私人视频或特别曲目内容。
+• 当前失败或回执SQL错误不把已停止/取下的唱片回滚成播放；回执ROLLBACK，内存停止是限制性结果，查询原RID仅历史元数据，不恢复播放、存在状态或回调，不自动重发。跨库全局原子、真实音频副作用回滚及物理断电均不作保证。
+• 新PLAYER profile及mapping generation指纹要求新自有根，旧r24核不自动收养。重启保留目录／回执，播放器存在边沿、PCM、pending和BT连接不自动恢复。
+
+作者验证：首次严格10组、107检查、135实际自有回环HTTP通过；2正常服务生命周期均wait exit0，监听句柄、线程、仓储与假输出释放；另1次无player绑定旧核启动exit1，源字节不变。严格包装器连解释器结束stderr一并捕获，无ResourceWarning/Exception ignored。未重跑r24独立6组、模块20组或旧播放套件。
+另保存单条受控事件轨迹12步、13HTTP、1正常服务生命周期，单列为证据采集、不增加覆盖组。轨迹包含放盘、PCM1000帧前缀散列、拿盘释放、BT播放/空闲优先及特别盘在位旋转而隐藏信息。只含合成事件与输出状态，无密码或bearer。两者HTTP总观察148，主套件仍报135，不称20组或将轨迹算一套独立QA。
+本新完整桥接仍待独立QA；特别内容/触发、真实NFC/蓝牙/音箱/马达/音乐、手机/浏览器UI、生产授权和断电未验收。语音r3据总控为22项18过4个F02取消交错失败，未集成；仍用原FakeProvider，不改语音预算或确认边界。
+
+复现：已有CPython3.14、标准库、完整解包，无安装。
+python -B -W error::ResourceWarning run_record_playback_validation.py --out /ABS/NEW/evidence
+可选事件轨迹（不是新覆盖）：python -B -W error::ResourceWarning run_record_playback_trace.py --out /ABS/NEW/trace
+服务夹具：python -B record_playback_process.py --run-root /ABS/NEW/FIC-r25 --explicit-r25
+只用新FIC根，不指向旧演示。stdin STOP关闭自有实例；私有player.lab-update/fault仅用于自有合成夹具，不是公共管理API。
+无浏览器访问或重试，没有常驻新演示；r22/r23/r24冻结包和现有服务保持原状。

@@ -1,0 +1,18 @@
+A06 expression r9 boundary contract — 2026-11-14
+Command: <existing Python 3.14.10> -B outputs/expression-contract-r9/test_boundary.py
+Execution: formally approved require_escalated; newly created isolated temporary SQLite and fictional fixtures. No r8 database or unified r9 directory touched.
+
+test_cloud_history_and_nearby_ram_isolation_restart (__main__.BoundaryTests.test_cloud_history_and_nearby_ram_isolation_restart) ... ok
+test_cross_route_same_key_conflict_in_current_instance (__main__.BoundaryTests.test_cross_route_same_key_conflict_in_current_instance) ... ok
+test_known_revoke_blocks_while_unsynced_stale_is_explicit (__main__.BoundaryTests.test_known_revoke_blocks_while_unsynced_stale_is_explicit) ... ok
+test_reconcile_only_matches_ids_not_human_read_proof (__main__.BoundaryTests.test_reconcile_only_matches_ids_not_human_read_proof) ... ok
+test_revoke_after_preview_blocks_nearby_send (__main__.BoundaryTests.test_revoke_after_preview_blocks_nearby_send) ... ok
+test_saved_is_not_rendered_and_failure_does_not_send (__main__.BoundaryTests.test_saved_is_not_rendered_and_failure_does_not_send) ... ok
+test_unknown_receipt_keeps_original_ids_and_blocks_resend_or_cloud_switch (__main__.BoundaryTests.test_unknown_receipt_keeps_original_ids_and_blocks_resend_or_cloud_switch) ... ok
+test_wrong_receipt_ids_never_advance (__main__.BoundaryTests.test_wrong_receipt_ids_never_advance) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.118s
+
+OK
+Exit 0. Synthetic in-process model only: not unified r9, real cryptography, authentic device receipts, physical rendering, Bluetooth, HTTP or production verification. Nearby operation, grant and deduplication state is RAM-only and resets on restart.

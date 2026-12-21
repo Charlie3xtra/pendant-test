@@ -1,0 +1,16 @@
+{
+  "stage": "CANDIDATE_INDEPENDENT_INTEGRATION_QA_PENDING",
+  "new_client_checks": 30,
+  "client_HTTP": 116,
+  "controller_only_model_checks_in_30": 4,
+  "clock_checks": 58,
+  "clock_HTTP": 34,
+  "clock_processes": 8,
+  "affected_backend_tests": 5,
+  "affected_backend_HTTP": 176,
+  "baseline_public_expired_handle_bypass_observed": false,
+  "baseline_busy_invite_gap_observed": true,
+  "A06_r3_included": false,
+  "upstream_specialist_tests_repeated": false,
+  "native_browser": false
+}

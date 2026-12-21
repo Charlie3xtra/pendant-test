@@ -1,0 +1,9 @@
+供统一r10负责人锁定编辑器的独立回执
+报告：C:\Users\Charlie\Documents\Codex\2026-11-14\smart-pendant-blackbox-qa\outputs\editor-pointer-qa-r9\QA-REPORT.txt
+原样源码：C:\Users\Charlie\Documents\Codex\2026-11-14\smart-pendant-blackbox-qa\outputs\editor-pointer-qa-r9\source-01
+机器证据：C:\Users\Charlie\Documents\Codex\2026-11-14\smart-pendant-blackbox-qa\outputs\editor-pointer-qa-r9\evidence\independent-closure.json
+editor-core.js SHA256 e697515f209769a431729ab6c52e30a007027b7f732068d04eaa81f5c8ce7edf
+editor-ui.js SHA256 cece59596336b10dfd4e43f2bf6044b96814f3f34671abe2cb63b241b508e19b
+独立检查：纯模型6 + DOM替身20，全部通过，所给线索无已复现功能缺陷。捕获/丢失/出界由替身映射、旧timer由手动注入；真实浏览器/系统手势/实时重播未执行，不得写成原生捕获已通过。仅朋友端Web编辑，不改变挂件非触屏。
+旧发布ZIP的UI不同、pointer-regression未入包。请以本次hash/原样source-01锁定同版集成；其它hash需要重新核查。SHA只固定版本，不冻结生产资源/协议契约。
+r10动态导入→预览确认→云/Nearby→接收渲染尚不在本次通过范围，后续独立QA单列。未修改A08、统一SUT、共享契约或任何冻结包。

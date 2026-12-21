@@ -1,0 +1,23 @@
+"""Interface-prep entry, explicit memory video fake. No A08 SQLite backend."""
+from pathlib import Path
+import argparse,json,sys
+sys.dont_write_bytecode=True;ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT))
+from video_fixture_service import server
+from video_memory_fixture import MemoryPairingFixture
+from contact_service import ContactConfig
+from identity_service import IdentityConfig
+from runtime_node import discover_node
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ('db','software-root','contact-profile','software-profile','pairing-profile'):p.add_argument('--'+name,required=True)
+    for name in ('max-text-codepoints','preview-ttl-seconds','log-retention-days','session-ttl-seconds'):p.add_argument('--'+name,type=int,required=True)
+    p.add_argument('--test-only-memory-repository',action='store_true',required=True);p.add_argument('--allow-owned-core-reopen',action='store_true');p.add_argument('--port',type=int,default=0);a=p.parse_args();node=discover_node()
+    db=Path(a.db);root=Path(a.software_root)
+    if not a.allow_owned_core_reopen and (db.exists() or root.exists()):raise ValueError('NEW_OWN_FIXTURE_DB_AND_PLAN_ROOT_REQUIRED')
+    db.parent.mkdir(parents=True,exist_ok=True)
+    http=server(db,port=a.port,provision=json.loads((ROOT/'references/qa-v5/FIC-provision.json').read_text(encoding='utf-8')),config=IdentityConfig(a.log_retention_days,a.session_ttl_seconds),contact_config=ContactConfig(a.max_text_codepoints,a.preview_ttl_seconds),profile=json.loads(Path(a.contact_profile).read_text(encoding='utf-8')),software_root=root,software_profile=json.loads(Path(a.software_profile).read_text(encoding='utf-8')),video_profile=json.loads(Path(a.pairing_profile).read_text(encoding='utf-8')),video_repository=MemoryPairingFixture(),allow_memory_test_fixture=True)
+    print(json.dumps(dict(url='http://127.0.0.1:'+str(http.server_port)+'/pairing-workbench',scope='INTERFACE_PREPARATION_NOT_RELEASE_ACCEPTED',video_repository='INJECTED_MEMORY_TEST_FAKE',video_repository_epoch=http.gateway.video.repo.epoch,video_durability_accepted=False,A08_SQLite_executed=False,core_identity_store='EXISTING_R18_SQLITE',existing_node=node.version)),flush=True)
+    try:http.serve_forever()
+    except KeyboardInterrupt:pass
+    finally:http.server_close()

@@ -1,0 +1,64 @@
+{
+  "interface": "pendant-thumbnail-r26/0.1",
+  "scope": "SYNTHETIC_ONLY",
+  "status": "AUTHOR_SCOPED_PASS_PENDING_INDEPENDENT_QA",
+  "entry": "thumbnail_process.py",
+  "content": {
+    "path": "/api/media/thumbnail",
+    "query": [
+      "activity_id",
+      "photo_id"
+    ],
+    "success": "200 derived image/png; private,no-store; nosniff",
+    "auth": "current header-only Bearer every request",
+    "shared_authority": "unchanged MediaGateway.authorized_photo and current device-user qualification",
+    "current_checks_before_cache": [
+      "session",
+      "qualification",
+      "original photo ACL",
+      "original BLOB binding/type/length/hash/format"
+    ],
+    "qualified_forbidden_unknown_missing_corrupt": "404 MEDIA_NOT_AVAILABLE",
+    "unauthenticated_or_stale_session": 401,
+    "current_actor_no_qualifying_device": 403,
+    "range_or_conditional": 400,
+    "HEAD_PUT_DELETE": 405
+  },
+  "descriptor": {
+    "path": "/api/media/thumbnail-descriptor",
+    "same_full_current_checks": true,
+    "public_capability_or_authorization_snapshot": false
+  },
+  "cache": {
+    "kind": "private memory LRU",
+    "key": [
+      "photo_id",
+      "source_sha256",
+      "profile_sha256"
+    ],
+    "not_authority": true,
+    "no_public_files": true,
+    "source_rechecked_even_on_hit": true,
+    "corruption": "discard entry then regenerate from currently authorized verified source"
+  },
+  "format": "unchanged OPAQUE_NO_ANCILLARY_V1 input; bounded RGB8 output; no format expansion",
+  "profile": "THUMBNAIL-PROFILE.json; explicit experiment only; no production defaults",
+  "new_consent_or_membership_policy": false,
+  "new_mutating_HTTP_operations": false,
+  "historical_album_receipts": "metadata only; cannot authorize thumbnail reads",
+  "not_implemented": [
+    "EXIF_processing",
+    "time_location_matching",
+    "arbitrary_image_formats",
+    "real_user_images",
+    "native_browser",
+    "production_decoder",
+    "persisted_thumbnail_cache",
+    "real_hardware"
+  ],
+  "existing_MEDIA_INTERFACE": "unchanged historical legacy interface; thumbnail overlay applies only to r26 entry",
+  "author_checks": 244,
+  "author_groups": 8,
+  "author_actual_HTTP": 241,
+  "independent_QA": "PENDING_EXACT_FIXED_CANDIDATE"
+}

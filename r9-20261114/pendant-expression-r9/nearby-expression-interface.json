@@ -1,0 +1,86 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "revision": "nearby-expression-r9",
+  "status": "INTERNAL_LOCAL_EXPERIMENT_NOT_PRODUCTION_PROTOCOL",
+  "post": "/api/event",
+  "get_state": "/api/state",
+  "cloud_domain": "expression_local_experiment",
+  "nearby_domain": "expression_nearby_experiment",
+  "nearby_route": "nearby_ble_simulated",
+  "cloud_route": "cloud_simulated",
+  "base_envelope": {
+    "scope": "SYNTHETIC_ONLY",
+    "protocol_version": "pendant-sim/0.1",
+    "actor": "FIC-D-A or FIC-D-B",
+    "kind": "explicit event kind"
+  },
+  "draft": {
+    "domain": "expression_local_experiment",
+    "kind": "expression_draft",
+    "actor": "FIC-D-A",
+    "route": "nearby_ble_simulated",
+    "recipient": "FIC-D-B",
+    "sample_id": [
+      "FIC-EXPR-PAPER-STAR",
+      "FIC-EXPR-TWO-STROKES"
+    ]
+  },
+  "nearby_events": {
+    "expression_preview": [
+      "draft_id",
+      "idempotency_key starts FIC-"
+    ],
+    "expression_confirm": [
+      "proposal_id",
+      "revision",
+      "digest",
+      "challenge",
+      "draft_id",
+      "binding_hash",
+      "expression_binding exact from preview",
+      "input=physical_button FICTIONAL"
+    ],
+    "message_cancel": [
+      "proposal_id"
+    ],
+    "message_query": [
+      "proposal_id ORIGINAL_ONLY"
+    ],
+    "deliver": [
+      "actor=FIC-D-B",
+      "message_id"
+    ],
+    "present": [
+      "actor=FIC-D-B",
+      "message_id: always RECEIVER_RENDER_COMPLETION_REQUIRED"
+    ],
+    "expression_render_start": [
+      "actor=FIC-D-B",
+      "message_id after receive"
+    ],
+    "expression_render_tick": [
+      "actor=FIC-D-B",
+      "run_id",
+      "message_id",
+      "delta_ms integer 1..500"
+    ]
+  },
+  "required_nearby_event_route": "nearby_ble_simulated on every event in expression_nearby_experiment",
+  "stages": [
+    "TRANSPORT_ACCEPTED_SIMULATED (no cloud save, no receive claim)",
+    "NEARBY_RECIPIENT_SAVED_RAM",
+    "NEARBY_PRESENTED_SIMULATED_NOT_HUMAN_READ"
+  ],
+  "permission": "bound and bilateral local_friends and last synced message grant and no known authority revoke; Internet online is not required",
+  "cache_source": "expression.permission_cache.devices.{actor}: source/revision/last_synced_ms; remote_unsynced_revocation and risk_notice",
+  "unreachable": "preview/confirm/deliver denied, old pending preview invalidated; UNKNOWN query has null recipient_saved/presented, resend=false, cloud_fallback=false",
+  "storage": "Nearby messages/proposals/payloads/receipts/runs/drafts PROCESS_RAM_ONLY; restart clears. SQL metadata actor/key/route/fingerprint/epoch fences only; no BLE receipt recovery",
+  "restart": "new epoch; original old Nearby ID -> NEARBY_RESULT_UNKNOWN_RESTART_OR_ABSENT; prior epoch key -> NEARBY_PREVIOUS_EPOCH_UNKNOWN_QUERY_ONLY",
+  "display_head": "expression.display_heads: route/run_id/message_id/generation; stale callback rejected both directions",
+  "replay": "GET /api/expression/replay?actor=FIC-D-B&message_id=...&route=nearby_ble_simulated ; already presented only, no business mutation",
+  "production_auth": "NOT_IMPLEMENTED_FIXTURE_ONLY",
+  "browser": "NOT_EXECUTED",
+  "radio": "NOT_EXECUTED",
+  "server": "NOT_EXECUTED",
+  "editor": "NOT_INTEGRATED"
+}

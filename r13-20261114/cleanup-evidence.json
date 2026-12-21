@@ -1,0 +1,68 @@
+{
+  "round": "r13-20261114",
+  "verification_timestamp": "2026-11-14T22:29:48+08:00",
+  "run": "FIRST_ROUND_NO_ENV_INJECTION",
+  "unit": "r13-extra-album-contract",
+  "unit_state_after": "inactive",
+  "unit_collected": true,
+  "env_injected": false,
+  "path_modified": false,
+  "pendant_sim_node_state": "UNSET",
+  "node_resolver_origin": {
+    "path": "/usr/bin/node",
+    "version": "v24.22.1",
+    "discovery": "PATH"
+  },
+  "child_pids": [
+    2728815,
+    2729284
+  ],
+  "child_pid_state": {
+    "2728815": "EXITED",
+    "2729284": "EXITED"
+  },
+  "ports_used": [
+    35379,
+    41017
+  ],
+  "per_port_release_state": {
+    "35379": "RELEASED",
+    "41017": "RELEASED"
+  },
+  "all_ports_released": true,
+  "all_children_exited": true,
+  "residue_processes": "NONE",
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": [],
+  "cleanup_scope": "ONLY_THIS_ROUND_CHILD_PROCESSES_AND_TRANSIENT_UNIT",
+  "artifacts_deleted": false,
+  "deployment_hygiene_note": "A local __pycache__/runtime_node.cpython-312.pyc (4460 B) created by my own importlib probe was mistakenly uploaded, making the remote package 392 files. It was removed; remote re-verified at exactly 391 files, 391/391 hashes match, internal manifest OK=390 BAD=0. No package file was modified.",
+  "note": "Only this round's own subprocesses and transient unit were stopped. Remote package, DB, sidecar and receipts are RETAINED."
+}

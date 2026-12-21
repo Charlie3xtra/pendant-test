@@ -1,0 +1,62 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "revision": "activity-album-auth-r12",
+  "ui_correlation_fix": "UI-CORRELATION-01 fixed; current proposal receipts and explicit historical message IDs separated",
+  "a06_0_2_review": "StoreCompat and own HTTP wrapper adapted selected fixes; specialty independent Handler not imported or overwritten",
+  "interactive_interface": "interactive-interface.json",
+  "interactive_entry": "python -B serve_identity.py --db NEW_OWN_FIC_DB --port 8771 --log-retention-days 14 --session-ttl-seconds 600",
+  "actual_local_http_sqlite": "EXECUTED_FICTIONAL_DATA_ONLY",
+  "r4_integrated": [
+    "A06 SQLite Store behind actual local HTTP",
+    "A08 controller(adapter).send routed to HTTP, not standalone subset",
+    "A09 validator and fictional UID/11-descriptor import",
+    "A10 five state SVG with derived current-track label"
+  ],
+  "r4_independent": [
+    "A07 ACL contract probe only",
+    "A04 comparison only; 2.52A/2.94A modeled peaks exceed 2A",
+    "production and physical hardware not connected"
+  ],
+  "baseline": "FROZEN_R10_449ddfd45003b3acee38a3a5aa2203a48ad04fbd5a20b1a2be45f8d69a833314",
+  "bx40_classification": "SIMULATION_CONTRACT_BUG_FIXED; fresh preview after sender pre-submit disconnect is a local experiment, not a production business intent_id decision",
+  "status": "RUNNABLE_UNIFIED_SCENARIOS_AND_TESTS_PASS",
+  "contract": "contract.json",
+  "runtime": "core.py UnifiedSim.dispatch(event) -> seq/event/code/payload/state",
+  "test_entry": "run.cmd test",
+  "scenario_entry": "run.cmd scenarios",
+  "receipts": [
+    "COMMITTED_SIMULATED = mock server saved in RAM",
+    "RECIPIENT_PERSISTED_SIMULATED = mock recipient saved in RAM",
+    "PRESENTED_SIMULATED_NOT_HUMAN_READ = mock screen presented once"
+  ],
+  "activity_acl_boundary": "Bilateral friend encounter authorization applies only to this two-person encounter experiment. General activity/photo membership and ACL are NOT derived from a friend clique. Activity/photo ACL is not implemented here.",
+  "integration_policy": "This directory is exclusively owned by the unified task. Optional candidate imports copied A06 0.1.0 as offline/network observer only and inlines copied A08 CSS. Canonical core unchanged. Other source handlers/extensions remain independent.",
+  "no_real_services_or_hardware": true,
+  "test_count": 270,
+  "scenarios": 7,
+  "event_count": 134,
+  "acceptance": "PENDING_INDEPENDENT_R11_QA_AND_FINAL_PACKAGE",
+  "p1_sqlite_busy": "Backend byte-identical to locally accepted frozen r6; no server/cross-endpoint acceptance",
+  "r7_isolation": "Separate r7 directory/ZIP only; frozen r6 outputs untouched",
+  "r6_p1": "Frozen r6 independent QA v6 locally closed for hashes only; r7 UI candidate is separate",
+  "ui_failure_close": "R7-REVIEW.md; write 503 + GET failure guarded; independent QA pending",
+  "expression_review": "R11-REVIEW.md",
+  "expression_contract": "resource-expression-interface.json",
+  "nearby": "IMPLEMENTED_LOCAL_RAM_HTTP_SIMULATION_NOT_RADIO",
+  "server_validation": "R11_NOT_EXECUTED_DSH_ONLY",
+  "editor": "HASH_LOCKED_A08_COMPONENT_R10_INTEGRATION_PENDING_QA",
+  "portable_contract": "portable_freehand_contract.py --out NEW_ABSOLUTE_DIRECTORY",
+  "dsh_handoff": "DSH-R10-HANDOFF.txt",
+  "identity_interface": "IDENTITY-INTERFACE.json",
+  "production_identity": "NOT_CONNECTED",
+  "device_cardinality": "CONFLICT_RECORDED_NO_BINDING_QUOTA_DECISION",
+  "activity_album": {
+    "interface": "ALBUM-INTERFACE.json",
+    "http": "ACTUAL_LOCAL_SESSION_AUTHENTICATED",
+    "storage": "ACTUAL_SQLITE_SYNTHETIC_METADATA_ONLY",
+    "known_old_photos": "ORIGINAL_UPLOADER_BOUND_CONFIRMATION",
+    "exit_disposition": "UNDECIDED_NOT_IMPLEMENTED",
+    "ui": "ORIGINAL_CONTROLLER_ACTUAL_HTTP_NO_BROWSER",
+    "production": "NOT_ACCEPTED"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "CANDIDATE_INDEPENDENT_INTEGRATION_QA_PENDING",
+  "new_HTTP_cases": 12,
+  "affected_cases": [
+    "S10",
+    "T13",
+    "W02",
+    "W10"
+  ],
+  "source_tests_pass": 16,
+  "source_HTTP": 538,
+  "source_process_checks": 55,
+  "source_process_HTTP": 25,
+  "source_processes": 3,
+  "FixtureGateway_copied_or_used": false,
+  "only_A06_guard": true,
+  "full_png_decoder": false,
+  "alpha_and_ancillary_supported": false,
+  "upstream_specialist_tests_repeated": false,
+  "native_browser": false,
+  "real_media": false
+}

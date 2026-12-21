@@ -1,0 +1,69 @@
+{
+  "round": "r16-20261115",
+  "verification_timestamp": "2026-11-15T02:31:32+08:00",
+  "run": "FIRST_ROUND_NO_NODE_INJECTION",
+  "unit": "r16-media-contract",
+  "unit_state_after": "inactive",
+  "unit_collected": true,
+  "env_injected": false,
+  "path_modified": false,
+  "pendant_sim_node_state": "UNSET",
+  "node_on_path": "/usr/bin/node",
+  "node_version": "v24.22.1",
+  "node_resolver_invoked_by_portable": false,
+  "node_resolver_note": "portable_media_contract.py does not import runtime_node/provision_bridge and does not spawn Node. Node presence was recorded as environment fact only; the Node resolver IS reachable through the imported module closure but was not exercised by this portable path, so no Node discovery claim is made.",
+  "expected_checks_from_frozen_script": 43,
+  "observed_checks": 43,
+  "http_calls": 53,
+  "child_pids": [
+    3416750,
+    3417064
+  ],
+  "child_pid_state": {
+    "3416750": "EXITED",
+    "3417064": "EXITED"
+  },
+  "ports_used": [
+    33033,
+    40423
+  ],
+  "per_port_release_state": {
+    "33033": "RELEASED",
+    "40423": "RELEASED"
+  },
+  "all_ports_released": true,
+  "all_children_exited": true,
+  "residue_processes": "NONE",
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": [],
+  "cleanup_scope": "ONLY_THIS_ROUND_CHILD_PROCESSES_AND_TRANSIENT_UNIT",
+  "artifacts_deleted": false,
+  "note": "Only this round's own subprocesses and transient unit were stopped. Remote package, DB, sidecar and receipts are RETAINED."
+}

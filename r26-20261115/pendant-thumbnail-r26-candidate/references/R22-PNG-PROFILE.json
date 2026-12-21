@@ -1,0 +1,14 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "pendant-opaque-png-subset-candidate-http/0.1",
+  "status": "CANDIDATE_INDEPENDENT_INTEGRATION_QA_PENDING",
+  "guard_sha256": "1954ae40ab851b4b920744a65f6997dc620c9e9ee7f291c2369c5be06e36240f",
+  "semantic_profile": "OPAQUE_NO_ANCILLARY_V1",
+  "max_bytes": 32768,
+  "max_width": 256,
+  "max_height": 256,
+  "max_decoded_bytes": 262144,
+  "max_chunks": 32,
+  "production_defaults": false,
+  "full_png_decoder": false
+}

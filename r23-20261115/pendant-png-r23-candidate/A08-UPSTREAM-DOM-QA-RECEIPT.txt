@@ -1,0 +1,23 @@
+A08 VIDEO TEARDOWN INDEPENDENT RETEST — 2026-11-15 Asia/Shanghai
+
+Fixed ZIP b9b47ed4fdb609a956a5eebc3b62c909454cdb78fa5a79ab9cfecfd35b0af3ca.
+Verdict: original A08-VIDEO-DESTROY-LISTENERS-01 FIXED in independent controlled DOM. No new unexpected SUT failures in executed pure-model/DOM cases. Native browser/camera/video/HTTP and SQLite remain unaccepted/unexecuted.
+
+Archive14 members/all CRC/SHA/13 manifest rows verified. Only12 JS/assets/docs/manifest files selected; synthetic_backend.py and test_sqlite.py were neither extracted nor imported/run. Source and origin unchanged. This does not retry denied SQLite work on another directory/runtime/identity, and uses no old approval.
+
+Results (not added together as unique product features):
+- Original independent21 regressions adapted only for declared tighter session-bound handle semantics:20 PASS,1 labeled default-new-memory-repository limitation,0 failure. Original old driver, failure and result retained in references. New-session use of an old handle now correctly fails; a fresh current-session handle succeeds. This is a stricter declared binding, not an expectation weakened to hide a defect.
+- New independent additive-DOM teardown suite:9/9 PASS. Normal DOM substitute retains0 active old listeners after destroy. Invoking all8 saved callback references or retained old nodes causes0 provider calls,0 new pairing codes and0 mock camera requests.
+- Repeated destroy signs out once. Remount on the same nodes produces exactly one8-handler set and4 identity/target options; old destroy/callbacks do not disturb the new mount, and one new click makes one provider action.
+- Late getUserMedia, video.play, detector.detect and queued RAF are stopped/ignored after destruction. srcObject is cleared; late detector data cannot refill code/status. Identity-switch late scan is ignored. A duck-typed DOM lacking removeEventListener still has inert disposed guards; this fallback does not replace the normal removal proof or claim native behavior.
+- Author5 suites independently rerun: provider18, DOM10, persistence-memory12, remount-DOM4 each report PASS (44 reported checks), plus test-teardown.mjs PASS. Handoff calls the latter22 assertions; its run result exposes scenarios rather than an instrumented assertion count, so no extra independent22-case count is claimed.
+
+Storage/permission boundaries:
+Repository reconstruction tests use shared JS Map/localStorage doubles, not file SQLite. Pair/skip and revocation survive reconstruction in those models, old process/session handles fail and new authorized handles can be issued. A fresh default memory repository still loses state; that retained old21 regression is only the default-fresh-repository boundary, not a claim that shared-storage reconstruction fails. No native page refresh or trusted persistent backend is proven.
+User-controlled localStorage and FIC identities cannot protect real private media. This remains a synthetic animation placeholder, not video bytes/formats/upload/stream/cache security, physical device ownership or two-device QR pairing. Production access authority, trusted receipts/keys, retention and resource lifecycle are not selected here.
+
+SQLite9 tests retain the author's original startup/cleanup permission-failure status,0 accepted passes. Reading archive bytes and running existing Node pure functions is not SQLite verification. No Python backend/SQLite driver, HTTP server, real camera, security-policy change, alternate host or permission bypass occurred. A06's separate approved/frozen package queue is unrelated.
+
+Old failed-video QA archive ee4c982f6cbc7ff0637c1d1b447d01c4f9c4e6edf4d67c219c9dbca5a051252f remains unchanged. No other specialist/frozen source was edited. Local QA backup only, not offsite.
+
+Evidence: SOURCE-PIN.json; FINDING-RETEST.json; independent-regressions.mjs; independent-teardown.mjs; evidence/author-reruns.json, independent-21-regressions.json, independent-teardown-results.json and review-validation.json; original P2 in references.

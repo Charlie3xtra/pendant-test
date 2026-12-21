@@ -1,0 +1,66 @@
+智能挂件统一模拟 · 独立黑盒QA报告
+版本：qa/1.0-local，2026-11-14（Asia/Shanghai）
+结论：本地合成验收未全通过。44项矩阵中实际执行36项：35项PASS_SIMULATION、1项FAIL_SIMULATION；另8项NOT_EXECUTED_CAPABILITY_GAP。测试夹具自检10/10通过，单独计数，不能加进目标通过数。
+
+1. 当前结果与阻碍
+【P2 / CE01 / BX40】预览后断网再重连，旧预览仍可被确认提交
+
+依据：A01 10-product-decisions-contract.md，U06“提交前断网转needs_user_resubmit，重连只提示，用户重新发起并预览/实体确认后才发送”。这是明确产品决定，不是本QA新增假设。
+
+前提：FIC-D-A与FIC-D-B已做模拟绑定与好友快照同步，A在线；生成云消息预览P。
+触发：network(A,false) → network(A,true) → message_confirm(P, physical_button)。断网期间没有尝试确认。
+预期：旧P不能提交，应保持cloud_commits=0，并要求用户重新发起/预览。错误码名称未强行规定。
+实际：返回COMMITTED_SIMULATED，cloud_commits=1。
+重连事件本身没有发送；缺陷发生在随后确认旧提案时。现有“离线不排队/重连不自动发送”测试通过，不能覆盖这个分支。
+
+证据：evidence/run-02/results.json BX40、run-03、最终run-04以及evidence/CE01-replay-01.json；均目标源码稳定、无IO拦截事件。独立重放包含17个公开事件，其中13个为FIC初始化，4个为preview/offline/online/confirm触发链。重放退出码1表示成功复现缺陷，不是环境阻塞。
+
+建议统一工程负责人在云预览到提交前的断网事件处作废相关旧提案；恢复网络不恢复可确认资格。用户应重新发起预览及实体确认。保持已提交/commit_unknown的原结果查询，不把已提交消息当未发送。这是修复建议，本任务未修改统一工程。
+
+修复验收：CE01-reconnect-stale-preview.json重放不再提交；BX40通过；BX09/BX10（离线无队列、离线确认失效）、BX13/BX14（unknown查询/回执幂等）、BX15（已提交收件人离线投递）继续通过。
+
+2. 已完成范围
+已按同一公开API贯通离线欢迎→未注册本地唱片→模拟配对→离线相遇→在线预览/实体按钮事件→云端RAM提交→接收端RAM保存→模拟展示。
+服务器保存、设备接收、设备展示分别断言；展示不证明真人已读。BLE链路接受也不证明设备保存。
+重复/迟到唱片回调、旧蓝牙连接回调、重复收件/展示、丢提交ACK只查、离线云消息不排队、BLE独立通路与不转云、长期离线最后授权、撤回同步延迟、已知撤回、配对会话退出、负时间推进、退出本轮不自动重入已做实际合成断言。
+唱片用例的“通过”包括第11资源缺失时诚实拒播；该fixture只有10份可解析虚构资源，不能算原要求11首全部可播放。
+
+3. 未执行和规则边界
+BX31：活动/照片/缩略图/旧链接ACL未提供，未测。活动参与者按明确共享授权，不要求两两好友；相遇实验的双向好友条件只用于两人相遇。新成员看旧照片仍须原上传者确认并绑定资产、成员和修订；退出相册照片去留待决。
+BX32：重新绑定/旧绑定代次失效无公开接口，未测。不擅定首版设备转让、回收或再分配规则。
+BX33：正式同意主体、用途、告知版本与修订证明无验证接口，未测。auto_confirm/diagnostic_consent/physical_button均为FIC事件，前端布尔与字符串不是正式同意或硬件证明。
+BX34：授权快照签名、修订回退、重放与迁移接口未提供，未测。普通protocol_version拒绝测试通过不代表授权版本验证通过。
+BX35：真实墙钟回拨、重启与持久去重未测。BX26只验证负虚拟tick不能恢复过期提案，不把它升级为真实RTC/重启证明。
+BX36：同ID异载荷、BLE分片/认证回执/会话epoch与seq没有注入接口，未测。
+BX37：真实服务/鉴权/删除、设备射频/音频/屏幕/旋转/供电/OTA/18h续航、浏览器视觉、Android/iOS、Web USB全部未执行。
+BX44：统一公开actor仅两人，未测三/四人，不把两人通过推及多人。
+
+未决产品参数保持未决：排错录音14/30天、蓝牙未连超时、断连后已有唱片如何恢复、退出相册照片处理。5000ms未连超时、120ms资源完成、20000ms提案期限，以及断开后等待显式唱片确认均是当前模拟的显式实验选择。报告不将其冻结为产品默认。排错14/30只检查元数据门禁，没有录音或上传。
+
+4. 执行环境和隔离证据
+cwd：C:\Users\Charlie\Documents\Codex\2026-11-14\smart-pendant-blackbox-qa
+目标：C:\Users\Charlie\Documents\Codex\2026-11-14\smart-pendant-unified-sim\outputs\pendant-unified-sim
+Python：3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]
+系统内核：10.0.22631；RuntimeInformation原文Microsoft Windows 10.0.22631，Python平台原文Windows-11-10.0.22631-SP0；注册表ProductName原文Windows 10 Enterprise/23H2。报告保留探针原文，以内核版本主键定位，未推定系统市场名称。
+最终执行时间：2026-11-14T08:26:43.332203+08:00
+实现入口只调用UnifiedSim()、dispatch(dict)、snapshot()；只读公开契约和公开测试形状示例，没有打开core.py或vendor model.py作白盒检查，也没有执行原test_core.py。
+使用-B和sys.dont_write_bytecode防止写目标pycache；目标调用期间审计钩子禁止一切写文件、外部文件读取、socket、进程和动态设备库。实际目标运行denied_io_attempts=[]，前后目标Python/JSON文件哈希一致。目标目录已有的__pycache__不归本任务创建；本任务未删除它。
+自检故意尝试4类禁止行为均被拦截；6个返回值变异反例均被断言识别。审计钩子是隔离检查，不能替代操作系统安全沙箱或证明真实密码学安全。
+未改共享契约/集成目录、历史原件、执行策略或安全设置。未接真实服务器、设备、用户资料、密码或私人媒体。无安装、部署、采购或外发消息。
+
+5. 交付与原标准映射
+acceptance-matrix.csv：44项跨模块矩阵，含PRODUCT/API_CONTRACT/EXPERIMENT/CAPABILITY_GAP分类、期望依据和实际状态。
+original-e2e-mapping.csv：原E2E-01至13逐项映射；全部未被本轮宣布为真机完整通过。
+qa_blackbox.py：独立可运行黑盒测试；replay_fixture.py及fixtures/CE01-reconnect-stale-preview.json：独立重放；harness_selftest.py：工具自检。
+evidence/run-04：最终完整输入/输出及快照、每项结果、目标源码哈希、执行环境；run-01至03保留历史，不覆盖。
+evidence/CE01-replay-01.json：独立重放；harness-selftest-01.json：工具自检。
+evidence/reviewed-sources.json：只读来源及哈希；本地未找到独立PRD原文件，已读原专项会话提示词中的共同需求和A01映射，未声称逐页审阅完整原PRD。
+README.txt给出复现命令。SHA256SUMS.txt逐项校验；相邻ZIP、SHA256文本及verification JSON为本机备份。本机目录和ZIP两份副本，不是异地备份。ZIP不包含原专项源码、原需求全文或Python运行时。
+
+【专项】独立黑盒QA
+【完成内容】44项矩阵、36项实际目标断言、10项工具自检、1条实际缺陷反例、报告/源码/日志/哈希备份。
+【依赖与接口改动】无共享接口改动；依赖pendant-sim/0.1本地公开API。
+【测试证据】35通过、1失败、8未执行；10工具自检另计。失败可重现，报告不宣称全通过。
+【未解决风险】BX40待统一工程修复；8项能力缺口及全部真实服务/硬件/正式同意验证待后续。
+【需总控决策】沿用既有未决清单，不新增产品默认；统一负责人处理BX40，补接口后按矩阵复测。
+【下一步】统一负责人完成修复后，用CE01回放和对应回归复核；目标目录保持归负责人独占。

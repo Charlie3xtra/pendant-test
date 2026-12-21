@@ -1,0 +1,20 @@
+Running as unit: a06-02-tests.service
+test_concurrent_confirm_commits_once_and_query_recovers (__main__.HTTPTests.test_concurrent_confirm_commits_once_and_query_recovers) ... ok
+test_concurrent_same_key_conflict (__main__.HTTPTests.test_concurrent_same_key_conflict) ... ok
+test_confirmation_binding_and_idempotency (__main__.HTTPTests.test_confirmation_binding_and_idempotency) ... ok
+test_invalid_requests_return_json_and_service_survives (__main__.HTTPTests.test_invalid_requests_return_json_and_service_survives) ... ok
+test_offline_and_disconnect_no_automatic_queue (__main__.HTTPTests.test_offline_and_disconnect_no_automatic_queue) ... ok
+test_preview_replay_shape_and_disconnected_revision (__main__.HTTPTests.test_preview_replay_shape_and_disconnected_revision) ... ok
+test_restart_receipts_and_query (__main__.HTTPTests.test_restart_receipts_and_query) ... ok
+test_revoke_before_commit_or_delivery (__main__.HTTPTests.test_revoke_before_commit_or_delivery) ... ok
+test_sqlite_write_lock_returns_503_then_recovers (__main__.HTTPTests.test_sqlite_write_lock_returns_503_then_recovers) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 9.300s
+
+OK
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 9.757s
+             CPU time consumed: 3.707s
+                   Memory peak: 33.4M (swap: 0B)

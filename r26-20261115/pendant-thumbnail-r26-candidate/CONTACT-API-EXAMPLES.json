@@ -1,0 +1,27 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "protocol_version": "pendant-contact-message-http/0.1",
+  "commands": [
+    {
+      "request_id": "FIC-EXAMPLE-EDIT",
+      "op": "message.edit",
+      "fields": {
+        "client_context_id": "FIC-EXAMPLE-CONTEXT",
+        "client_edit_generation": 1
+      }
+    },
+    {
+      "request_id": "FIC-EXAMPLE-PREVIEW",
+      "op": "message.preview",
+      "fields": {
+        "contact_entry_id": "FIC-CONTACT-A-B",
+        "expected_directory_revision": 1,
+        "client_context_id": "FIC-EXAMPLE-CONTEXT",
+        "client_edit_generation": 1,
+        "text": "FIC 完整虚构测试文字"
+      }
+    }
+  ],
+  "confirmation": "Use exact server preview binding; explicit human synthetic click only; never auto-confirm",
+  "credentials": "Public FIC fixture credentials documented in README; session tokens are never examples"
+}

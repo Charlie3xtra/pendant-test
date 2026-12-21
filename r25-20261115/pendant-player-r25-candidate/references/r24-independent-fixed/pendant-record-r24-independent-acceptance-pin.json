@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-15",
+  "status": "PASS_DECLARED_AUTHENTICATED_DESCRIPTOR_HTTP_SCOPE",
+  "SUT_sha256": "32a83309e5a1654e30defcfa4c9f1e496302ff135f2876b8144687836562a42e",
+  "QA_archive_sha256": "3e1949d6a29356b6f3e50669a5fec4bc1cb00b934d8954a8ed78a1bd3d0e56ab",
+  "QA_archive_bytes": 5125035,
+  "members": 255,
+  "manifest_rows": 254,
+  "CRC_and_all_member_hashes_and_embedded_input_verified": true,
+  "groups": 6,
+  "checks": 257,
+  "actual_HTTP": 179,
+  "service_lifecycles_exit0": 7,
+  "normal_cleanup_reported": true,
+  "independent_full_playback_accepted": false,
+  "public_catalog_update_accepted": false,
+  "tests_rerun_here": false,
+  "upstream_cold_databases_opened_here": false
+}

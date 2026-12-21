@@ -1,0 +1,29 @@
+P1 本地合同缺陷 / V5-E05 / 真实自有localhost HTTP与SQLite
+范围：仅FIC合成业务；不是生产服务器或真实设备事件。
+
+最小反例：
+1. 两端虚构配对/同步，甲在线，创建本机SQL预览P。
+2. 在QA自己的DB连接执行BEGIN IMMEDIATE，保持写锁。
+3. 经HTTP发送unified_simulation network(A, online=false)。约5秒后HTTP连接直接关闭。
+4. GET /api/state显示RAM甲online=False，SQL devices甲online=1。
+5. 释放QA写锁，保持RAM离线，不重新联网。用原P做实体按钮合成确认。
+6. 返回COMMITTED_SIMULATED，实际SQL消息/回执/核心消息计数[1, 0, 0]。
+
+判定依据：用户已定无网不发云消息；当前接口也声明network状态镜像到Store。不是依赖“是否创建新intent”或“重连必须新预览”的候选规则。
+当前源码SHA：
+{
+  "local_interactive.py": "5c52451b30c5eddfa09f6ec60167b4c396c72f6a57fda31a913bc1f05bd14646",
+  "vendor/a06_localhttp/service.py": "1e81d1afddedd10a895da4af8dd0e87a239e0c4ceefc2f57cf7e0686bcb36731",
+  "interactive-interface.json": "b34f44cb267210bcbf75e8875ba7982f16df7bc6f76afe26a01d75c254fbd087",
+  "interactive-client.js": "32a07cb8ef55f515f71ad16c56c370b2ec517dbf30281a7d05110fe8b9166fbd",
+  "core.py": "cea777c0f0eaa95615a73a043e796cd23ba077fb1b6cad9c838a184874874913"
+}
+
+另E04：SQLite忙时confirm返回RemoteDisconnected等连接错误而非结构化忙响应；释放锁后人工重试原提案只提交1次，说明恢复去重可行，但HTTP错误边界缺失。
+
+可重复命令（在任务根目录，--out用新名字）：
+& 'C:/Users/Charlie/Documents/Codex/2026-11-13/simulation-tools/python-3.14.10/python.exe' -B 'outputs/blackbox-qa-v5/error_qa.py' --target '<待测版本目录>' --case E05 --out 'outputs/blackbox-qa-v5/evidence/E05-new'
+E04用--case E04。所有监听端口及DB均由QA自己创建和停止，不操作负责人既有服务。
+
+旧目标ZIP SHA256：ed4065115f1cb9d7bee58cf3633d280918179e2d1376e8d96feee662a1a3e3f9，已保存evidence/target-before-busy-fix.zip；两份失败DB快照也已保存。完整HTTP和状态在error-run-01/results.json。
+建议统一负责人：无论Store镜像是否失败，实际RAM离线时新云模拟提交都必须受权威在线门禁约束；忙错误有界、结构化且不伪报成功；保留既有提交的原ID查询和恰好一次。具体跨域事务/补偿实现不由本QA擅定，也不回滚或重做已成功提交。

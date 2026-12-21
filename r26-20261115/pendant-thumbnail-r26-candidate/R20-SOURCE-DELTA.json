@@ -1,0 +1,53 @@
+{
+  "base_r19_sha256": "4a9d07be1aad3e221170396fc0ce5babe71b930a94cce432c956c13930189d54",
+  "added": [
+    "PAIRING-VIDEO-SQLITE-PROFILE.json",
+    "R20-DEPENDENCY-PINS.json",
+    "pairing_sqlite_process.py",
+    "portable_pairing_sqlite.py",
+    "references/r19-interface-history/A08-INPUT-PIN.json.txt",
+    "references/r19-interface-history/API-PAIRING-VIDEO-FIXTURE.md.txt",
+    "references/r19-interface-history/PAIRING-VIDEO-FIXTURE-PROFILE.json.txt",
+    "references/r19-interface-history/PERSISTENT-REPOSITORY-ADAPTATION.json.txt",
+    "references/r19-interface-history/R19-PREP-SOURCE-DELTA.json.txt",
+    "references/r19-interface-history/README.md.txt",
+    "references/r19-interface-history/TEST-SCOPE.json.txt",
+    "references/r19-interface-history/pairing_process_fixture.py.txt",
+    "references/r19-interface-history/portable_pairing_fixture.py.txt",
+    "references/r19-interface-history/serve_pairing_fixture.py.txt",
+    "references/r19-interface-history/test_pairing_fixture_http.py.txt",
+    "references/r19-interface-history/video_fixture_service.py.txt",
+    "references/r19-interface-history/video_memory_fixture.py.txt",
+    "references/r19-interface-history/video_pairing_fixture.py.txt",
+    "test_pairing_sqlite_http.py",
+    "vendor/a08_sqlite_cleanup/__init__.py",
+    "vendor/a08_sqlite_cleanup/synthetic_backend.py",
+    "video_pairing_service.py",
+    "video_sqlite_repository.py",
+    "video_sqlite_service.py"
+  ],
+  "removed_or_retired": [
+    "A08-INPUT-PIN.json",
+    "API-PAIRING-VIDEO-FIXTURE.md",
+    "PAIRING-VIDEO-FIXTURE-PROFILE.json",
+    "PERSISTENT-REPOSITORY-ADAPTATION.json",
+    "R19-PREP-SOURCE-DELTA.json",
+    "pairing_process_fixture.py",
+    "portable_pairing_fixture.py",
+    "serve_pairing_fixture.py",
+    "test_pairing_fixture_http.py",
+    "video_fixture_service.py",
+    "video_memory_fixture.py",
+    "video_pairing_fixture.py"
+  ],
+  "changed": [
+    "README.md",
+    "TEST-SCOPE.json",
+    "contacts-client.js",
+    "pairing-client-check.mjs",
+    "pairing-view.mjs",
+    "pairing-workbench.html"
+  ],
+  "unchanged": 549,
+  "stage": "CANDIDATE_INDEPENDENT_QA_PENDING"
+}

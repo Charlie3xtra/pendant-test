@@ -1,0 +1,82 @@
+{
+  "spec": {
+    "version": 4,
+    "status": "AUTHOR_POPEN_SINK_OWNERSHIP_FIX_PASS_INDEPENDENT_REVIEW_PENDING_NO_LINUX",
+    "fixed_SUT_SHA": "40c0e2a0b3f965cea30c6b6670436c359449dcc04639f62ad62d48e7a7666286",
+    "fixed03_SHA": "78d63f1b7bb31ffbbab99a1602316fa880b9a7d9a847659de461e3361f39765f",
+    "independent03_review_archive_SHA": "75b5edfd1e2f43bcfc97b50f46bed1246435a1c1e92f8a74a20678972420598e",
+    "independent03_results": {
+      "groups": 24,
+      "assertions": 129,
+      "static_checks": 15,
+      "remaining_finding": "P2-STDERR-SINK-BEFORE-POPEN"
+    },
+    "author04": {
+      "exact_sink_assertions": 13,
+      "inherited_wrapper_assertions": 28,
+      "SUT_executed": false,
+      "HTTP": 0,
+      "provider_HTTP": 0,
+      "actual_Linux": false
+    },
+    "full_contract_expected_only": {
+      "Python_checks": 45,
+      "DOM_checks": 19,
+      "HTTP": 74,
+      "provider_HTTP": 0
+    },
+    "server_dispatch": false
+  },
+  "wrappers": {
+    "CHECK-FILES.py": {
+      "file": "CHECK-FILES.py",
+      "bytes": 298,
+      "sha256": "a94b17d97764d20da5294f4c013d592d82ea40daa12c0177caa3496efa8ec577"
+    },
+    "guard_probe.py": {
+      "file": "guard_probe.py",
+      "bytes": 4599,
+      "sha256": "ae3a4e3fad01875bed679dcd65ec40c48affe956c247bacfff86f18c880c88ca"
+    },
+    "guarded_off_process.py": {
+      "file": "guarded_off_process.py",
+      "bytes": 1952,
+      "sha256": "25173393352a0c98b4df7a694acfa3fd32a8265d774d77bff175af657f0d09d6"
+    },
+    "off_import_guard.py": {
+      "file": "off_import_guard.py",
+      "bytes": 2364,
+      "sha256": "572bad58c2c58bc2f605e69f9d189e59773dfe32218c7ed58591542c93fb016f"
+    },
+    "owned_finalization.py": {
+      "file": "owned_finalization.py",
+      "bytes": 5704,
+      "sha256": "aa9944c9f9f0f3fe633fe1e7bb5fa675067db5a8af42e9fd9a6f2ca775d981ab"
+    },
+    "run_portable_off_contract.py": {
+      "file": "run_portable_off_contract.py",
+      "bytes": 17564,
+      "sha256": "dd63cc578f51af0c17a32620f45b905f56c2123a7ed22e89648f1541c0fce0f6"
+    },
+    "test_sink_ownership.py": {
+      "file": "test_sink_ownership.py",
+      "bytes": 6232,
+      "sha256": "8922950f357ce6c6f19c377dfca69aa9a3899ae299d99a1ba3430024b6f057b9"
+    },
+    "test_wrapper_precision.py": {
+      "file": "test_wrapper_precision.py",
+      "bytes": 12463,
+      "sha256": "d08a99e3b459f85ee2e9d2a0884c7dab92b05e66f1b9b2b3b9af4cc608f91c05"
+    }
+  },
+  "input03": {
+    "file": "pendant-unified-r28-portable-off-contract-03.zip",
+    "bytes": 8106583,
+    "sha256": "78d63f1b7bb31ffbbab99a1602316fa880b9a7d9a847659de461e3361f39765f"
+  },
+  "fixed_SUT": {
+    "file": "pendant-unified-client-r28-candidate-01.zip",
+    "bytes": 8244616,
+    "sha256": "40c0e2a0b3f965cea30c6b6670436c359449dcc04639f62ad62d48e7a7666286"
+  }
+}

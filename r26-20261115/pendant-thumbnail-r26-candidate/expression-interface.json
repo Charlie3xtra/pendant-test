@@ -1,0 +1,66 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "status": "INTERNAL_EXPERIMENT_NOT_PRODUCTION_PROTOCOL",
+  "revision": "expression-slice-r8",
+  "base_envelope": {
+    "scope": "SYNTHETIC_ONLY",
+    "protocol_version": "pendant-sim/0.1",
+    "actor": "FIC-D-A or FIC-D-B"
+  },
+  "domain": "expression_local_experiment",
+  "post": "/api/event",
+  "get_state": "/api/state",
+  "fixed_sender": "FIC-D-A",
+  "fixed_recipient": "FIC-D-B",
+  "samples": [
+    "FIC-EXPR-PAPER-STAR",
+    "FIC-EXPR-TWO-STROKES"
+  ],
+  "events": {
+    "expression_draft": [
+      "sample_id",
+      "optional resource_version,content_sha256,recipient,route; incompatible binding records non-ready draft and invalidates prior preview"
+    ],
+    "expression_preview": [
+      "draft_id",
+      "idempotency_key starts FIC-"
+    ],
+    "expression_confirm": [
+      "proposal_id",
+      "revision",
+      "digest",
+      "challenge",
+      "draft_id",
+      "binding_hash",
+      "expression_binding exact from preview/draft",
+      "input=physical_button (fixture only)"
+    ],
+    "expression_render_start": [
+      "actor=FIC-D-B",
+      "message_id after actual deliver receipt"
+    ],
+    "expression_render_tick": [
+      "actor=FIC-D-B",
+      "run_id",
+      "message_id",
+      "delta_ms integer 1..500"
+    ]
+  },
+  "existing_local_sqlite_events": {
+    "message_cancel": "proposal_id; durable cancellation even on busy",
+    "message_query": "proposal_id; original owner; no resend",
+    "deliver": "actor=FIC-D-B,message_id; received only",
+    "present": "expression messages rejected; receiver renderer completion required"
+  },
+  "replay": "GET /api/expression/replay?actor=FIC-D-B&message_id=... ; only already-presented owned message, zero business writes",
+  "receiver_svg": "/expression/device/FIC-D-B.svg",
+  "draft_svg": "/expression/draft.svg?actor=FIC-D-A",
+  "binding": "complete canonical resource + version + fixed recipient + explicit route + current draft association; recompute original proposal digest before commit",
+  "persistence": "own SQLite + .safety.json; preserve together; one gateway per pair",
+  "nearby_expression": "NOT_IMPLEMENTED_NO_FALLBACK",
+  "phone_notifications": "OFF_NO_PERMISSION_API",
+  "legacy": "/legacy",
+  "browser": "NOT_EXECUTED",
+  "server_cross_endpoint_execution": "NOT_EXECUTED",
+  "production_acceptance": false
+}

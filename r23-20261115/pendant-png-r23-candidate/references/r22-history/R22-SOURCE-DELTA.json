@@ -1,0 +1,53 @@
+{
+  "base_r21_sha256": "b73808665a9c97792f01ac4e8575d75b06e09b265ea26cdc7b759f828b21a66b",
+  "added": [
+    "R21-BASE-README.md",
+    "R22-BASELINE-CLOCK-SOURCE-PINS.json",
+    "R22-CLOCK-ANALYSIS.txt",
+    "R22-REVIEW-PIN.json",
+    "R22-RUNTIME-DIFF.patch",
+    "client-guard-check.mjs",
+    "client_guard_process.py",
+    "portable_pairing_clock.py",
+    "references/A08-R20-STATIC-REVIEW.md.txt",
+    "references/r19-interface-history/R21-TEST-SCOPE.json.txt",
+    "run_client_guard.py",
+    "test_client_guard_backend.py"
+  ],
+  "removed_or_retired": [],
+  "changed": [
+    "README.md",
+    "TEST-SCOPE.json",
+    "contacts-app.js",
+    "contacts-client.js",
+    "pairing-view.mjs",
+    "pairing-workbench.html",
+    "video_sqlite_repository.py",
+    "workbench-app.js"
+  ],
+  "unchanged": 584,
+  "runtime_diff_sha256": "483d8733b789c46d746b1a1fd056c4fb1625c3c164da70887462e00d105a4e23",
+  "runtime_files": [
+    "contacts-client.js",
+    "pairing-view.mjs",
+    "contacts-app.js",
+    "workbench-app.js",
+    "video_sqlite_repository.py",
+    "pairing-workbench.html"
+  ],
+  "authority_and_PNG_modules_unchanged": [
+    "album_service.py",
+    "album_store.py",
+    "extra_album_service.py",
+    "extra_album_store.py",
+    "identity_service.py",
+    "contact_service.py",
+    "contact_store.py",
+    "video_pairing_service.py",
+    "video_sqlite_service.py",
+    "png_subset_service.py",
+    "vendor/a06_png_r2/png_guard.py"
+  ],
+  "A06_r3_included": false,
+  "stage": "CANDIDATE_INDEPENDENT_INTEGRATION_QA_PENDING"
+}

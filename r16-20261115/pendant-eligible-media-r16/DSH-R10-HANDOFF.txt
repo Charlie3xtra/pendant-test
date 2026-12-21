@@ -1,0 +1,12 @@
+r10 自由手写候选合同 — 指定 DSH 服务器专线交接
+
+只接收最终冻结 pendant-expression-r10.zip、SHA256、同版独立QA及解压复跑回执。完整身份核对在包外同版回执，不以旧r6–r9服务器结果替代。
+
+核对SHA256、安全解压到全新隔离目录并核对SHA256SUMS。使用已有Python 3.10+标准库，不需Node/安装：
+python -B portable_freehand_contract.py --out /absolute/NEW-r10-evidence-directory
+
+--out必须不存在且在包外。脚本用自己生成的虚构笔画候选调用严格导入、明确两路由及接收渲染，启动/停止自己创建的127.0.0.1随机端口子进程，保存完整调用/资源/源码哈希与不同PID事实。只操作自有FIC SQLite和sidecar，不访问现有服务、凭据、生产地址或真实用户素材。失败保留原证据，不改断言或业务补发。
+
+专线回传实际命令、环境、Python版本、退出码、stdout/stderr、原始contract-receipt.json与库/sidecar SHA。需要完整套件时可用已有Node运行run.py test，但不自动安装依赖。
+
+本机任务只准备入口，不SSH、不部署现网、不调权限。即便服务器合同通过，也只说明该环境运行了回环模拟；朋友Web真实触控/浏览器、真实非触屏挂件、BLE、物理键可信认证、生产鉴权与跨端仍需单独验收。

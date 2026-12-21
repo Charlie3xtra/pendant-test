@@ -1,0 +1,29 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "pendant-record-player-http/0.1",
+  "status": "AUTHOR_CANDIDATE_INDEPENDENT_FULL_BRIDGE_QA_PENDING",
+  "state": "GET /api/record-player/state; current owner and active device derived by server",
+  "command": "POST /api/record-player/commands",
+  "exact_command_fields": ["scope", "protocol_version", "request_id", "event"],
+  "events": {
+    "place": ["tag", "media_mode: LOCAL or SIMULATED_NETWORK"],
+    "remove": [], "read_miss": [], "repeat_read": ["tag", "placement_id"],
+    "advance": ["ms"], "stop": [], "replay": ["explicit:true"],
+    "bt_enable": ["explicit:true"], "bt_connect": ["connection_id", "wait_token"],
+    "bt_audio": ["connection_id", "playing"], "bt_disconnect": ["connection_id"],
+    "bt_disable": ["explicit:true"], "bt_timeout": ["wait_token"],
+    "media_reply": ["request_id"], "media_failure": ["reference_id", "reason: NETWORK/MEDIA/OUTPUT"],
+    "player_ended": ["play_id"], "network": ["online"]
+  },
+  "original_query": "GET /api/record-player/request?request_id=FIC-...; metadata history only, no state restoration",
+  "pipeline": ["current friend/tag -> stable record/track slot", "versioned descriptor", "bounded local synthetic WAV SHA and format check", "PCM frames", "silent fake output cursor/hash", "end/stop/remove/failure release"],
+  "output": "FAKE_PCM_SINK_NO_SOUND",
+  "media": "21 generated one-second mono PCM16 WAV fixtures, 8000Hz, synthetic tones only; immutable manifest binding",
+  "offline_rule": "LOCAL file plays offline; failed SIMULATED_NETWORK source stops record and holds; network recovery does not resume",
+  "BT_rule": "connected including idle has priority; record place/remove/failure cannot stop BT; display hides record fields; record presence may rotate",
+  "update": "private owned stdin control only; resolving/playing record causes explicit rejection, not queue; stopped explicit update preserves stable binding",
+  "receipt_fault": "ROLLBACK receipt and restrictively stop record; never restore a removed/failed record to playing; BT untouched by record fail-closed",
+  "restart": "catalog and history persist; player presence, pending work, output and BT connections do not auto-restore",
+  "special": "role only; SPECIAL_UNSPECIFIED, no content or trigger; not inferred as unboxing video",
+  "not_accepted": ["real speaker/BT/NFC/motor/firmware", "real songs", "browser or UI", "production maintenance authentication", "in-play song-update product policy", "physical power-loss/storage rollback", "unpassed voice r3"]
+}

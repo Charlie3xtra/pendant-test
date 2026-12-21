@@ -1,0 +1,21 @@
+# 配对视频接口夹具 / 0.1
+
+所有路由复用统一服务端session/当前系统资格。响应声明fixture_only=true、repository_kind=INJECTED_MEMORY_TEST_FAKE、durability_accepted=false、A08_SQLite_executed=false。Python服务没有加载A08 SQLite源码；既有R18 core auth SQLite保持原实现。
+
+GET /api/pairing-video/state：只当前账户；预设案例目标、自己的未撤回配对、repository_epoch、可跳过/回看stage、reset_on_process_restart=true。拒绝owner/target查询参数。创建配对不改变identity_device_access或相册/消息权限。
+
+POST /api/pairing-video/commands 精确顶层scope=SYNTHETIC_ONLY,protocol_version=pendant-pairing-video-fixture-http/0.1,request_id=FIC-...,op,fields。所有fields含expected_repository_epoch，不能自报actor/owner/device/session/eligible。其余字段：
+
+- pair.begin：target_account，须服务端显式案例许可及当前目标归属；返回FICPAIR1:32hex单次码和到期。只有持有当前实际凭据session的主体能创建，未知/无案例目标统一不可用。
+- pair.accept：code，只指定目标且双侧当前归属有效；一次性消耗邀请、创建配对和原请求回执在memory fake的同一次事务快照中。异常回滚消耗/配对/账本；这不证明SQL事务。
+- video.choose：pair_id,choice=PLAY|SKIP。接受配对后不会自动选；显式选择推进revision。
+- video.open：pair_id，必须已有明确选择。返回RAM帧handle/expiry，不是外部媒体URL；绑定当前主体、设备、server session/epoch和pair revision。
+- pair.revoke：pair_id，当前成员才可撤回；后续每帧和list均重查。只撤回夹具访问，不声称物理删除。
+
+POST /api/pairing-video/frame：精确scope,protocol_version,handle,second,expected_repository_epoch；每次资格/session/当前配对/许可/版本/expiry重查；返回合成动画参数，real_video_bytes=false。handle不放URL或localStorage。没有摄像头、音视频上传、流式媒体或真实缓存路由。
+
+GET /api/pairing-video/request?request_id=...：只当前主体的原回执，历史用途/current_access_granted=false。按owner+ID幂等，同ID不同正文409。响应丢失只查原请求，不自动重发或自动播放；内存重启后NOT_RECORDED仍未知。SDK在首次异步散列前捕获已认证主体，切换账户/同账号重登录会使旧操作在POST前失效；迟到响应/帧不会回填新视图。
+
+仓储契约是Python Protocol而非已验SQL实现。当前A08 cleanup backend缺少若干必需方法/字段，必须显式适配并经正式固定源码+独立QA后进入另一候选。9/9作者SQLite证据与DOM修复回执分别记录；本服务未重复执行它们，也不能凭本fixture结果接受持久化。
+
+owned进程：python -B pairing_process_fixture.py NEW_OWN_CORE_DB NEW_OWN_PLAN_ROOT --explicit-memory-video-fixture。STOP/EOF只关闭自己的listener；私有stdin有有限测试时钟及loaded-source审计。重启沿用自己本次的R18身份/计划库，显式新建空内存视频repo；便携合同验证这一丢失边界，不复用他人/既有演示库。没有HTTP管理员或加载未验SQLite的开关。

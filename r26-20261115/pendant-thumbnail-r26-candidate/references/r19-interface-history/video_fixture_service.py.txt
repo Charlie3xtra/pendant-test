@@ -1,0 +1,82 @@
+"""R19 interface-preparation factory; existing auth plus injected memory fake.
+
+A08 SQLite repository/tests are not copied, imported or executed by this service.
+"""
+from contextlib import closing
+from pathlib import Path
+from urllib.parse import urlsplit
+from account_device_service import AccountServer
+from software_service import SoftwareGateway,SoftwareHandler
+from identity_service import IdentityError
+from album_service import valid_key
+from video_repository_contract import PairPrincipal
+from video_pairing_fixture import VideoPairingFixture,VERSION,reply
+
+ROOT=Path(__file__).resolve().parent
+
+class PairingFixtureGateway(SoftwareGateway):
+    def __init__(self,db,config,contact_config,profile,software_root,software_profile,video_profile,video_repository,*,allow_memory_test_fixture=False,provision=None,clock=None):
+        if allow_memory_test_fixture is not True or video_repository is None:
+            raise ValueError('EXPLICIT_INJECTED_MEMORY_TEST_FIXTURE_REQUIRED')
+        # Validate the seam before opening or mutating any core DB.
+        VideoPairingFixture(video_repository,video_profile,lambda account:None,lambda:0)
+        super().__init__(db,config,contact_config,profile,software_root,software_profile,provision,clock)
+        self.video=VideoPairingFixture(video_repository,video_profile,self.video_owner,self.now)
+
+    def video_owner(self,account):
+        self.store.require_system_user(account)
+        with closing(self.connection()) as db:
+            rows=db.execute('SELECT device_id FROM identity_device_access WHERE owner_id=? ORDER BY device_id',(account,)).fetchall()
+        if len(rows)!=1:raise IdentityError(403,'SUPPORTED_SINGLE_OWNER_FIXTURE_REQUIRED')
+        # active is device control, not the system-owner qualification fact.
+        return PairPrincipal(account,rows[0]['device_id'])
+
+    def video_context(self,authenticated):
+        self.store.require_system_user(authenticated['account_id'])
+        return self.video.context(dict(authenticated,service_epoch=self.identity_epoch))
+
+    def identity_me(self,principal):
+        result=super().identity_me(principal)
+        result['boundaries']['pairing_video_fixture']=dict(interface_version=VERSION,repository_kind=self.video.repo.repository_kind,durability_accepted=False,A08_SQLite_executed=False,release_accepted=False)
+        return result
+
+    def get_contacts(self,principal,path,query):
+        status,result=super().get_contacts(principal,path,query)
+        if path=='/api/contacts' and status==200:
+            result['pairing_video_fixture']=dict(interface_version=VERSION,repository_epoch=self.video.repo.epoch,durability_accepted=False,fixture_only=True)
+        return status,result
+
+    def video_get(self,principal,path,query):
+        context=self.video_context(principal)
+        if path=='/api/pairing-video/state' and not query:return 200,self.video.state(context)
+        if path=='/api/pairing-video/request' and set(query)=={'request_id'} and valid_key(query['request_id']):return 200,self.video.query(context,query['request_id'])
+        raise IdentityError(400,'EXACT_OWN_PAIRING_VIDEO_QUERY_REQUIRED')
+
+class PairingFixtureHandler(SoftwareHandler):
+    def do_GET(self):
+        files={'/pairing-workbench':('pairing-workbench.html','text/html; charset=utf-8'),'/pairing-workbench-app.js':('pairing-workbench-app.js','application/javascript; charset=utf-8'),'/pairing-view.mjs':('pairing-view.mjs','application/javascript; charset=utf-8')}
+        path=urlsplit(self.path).path
+        if path in files:
+            name,mime=files[path];return self.reply(200,(ROOT/name).read_bytes(),mime)
+        return super().do_GET()
+
+    def extension_get(self,gateway,principal,path,query):
+        if path.startswith('/api/pairing-video/'):return gateway.video_get(principal,path,query)
+        return super().extension_get(gateway,principal,path,query)
+
+    def extension_post(self,gateway,principal,path,body):
+        if path in ('/api/pairing-video/commands','/api/pairing-video/frame'):
+            try:
+                context=gateway.video_context(principal)
+                if path.endswith('/frame'):return 200,gateway.video.frame(context,body)
+                return gateway.video.command(context,body)
+            except IdentityError as error:
+                return error.status,reply('COMMAND_REJECTED_NO_NEW_WRITE',error=error.code,request_id=body.get('request_id'),terminal_no_write=error.code!='ORIGINAL_REQUEST_BODY_CONFLICT')
+            except RuntimeError:
+                # Owned memory-fake checkpoint failures roll back that fake only.
+                return 503,reply('VIDEO_FIXTURE_OUTCOME_UNKNOWN',retry_automatically=False,current_access_granted=False)
+        return super().extension_post(gateway,principal,path,body)
+
+def server(db,port=0,provision=None,config=None,clock=None,contact_config=None,profile=None,software_root=None,software_profile=None,video_profile=None,video_repository=None,allow_memory_test_fixture=False):
+    gateway=PairingFixtureGateway(db,config,contact_config,profile,software_root,software_profile,video_profile,video_repository,allow_memory_test_fixture=allow_memory_test_fixture,provision=provision,clock=clock)
+    http=AccountServer(('127.0.0.1',port),PairingFixtureHandler);http.gateway=gateway;http.next_cleanup=0;return http

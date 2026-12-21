@@ -1,0 +1,11 @@
+{
+  "source_zip_sha256": "1eae8e4d8db1f68afee78935de465633397df57859e6ed927c937f94c9ecf9e1",
+  "guard_sha256": "1954ae40ab851b4b920744a65f6997dc620c9e9ee7f291c2369c5be06e36240f",
+  "only_guard_copied": true,
+  "fixture_gateway_copied_or_used": false,
+  "specialist_qa_reported": "SEALED_MODULE_ONLY_PASS_WITH_L01_L02",
+  "unified_integration_accepted": false,
+  "independent_QA_archive_sha256": "a13149adba4f0941bc965c680dbdc0f9874b8a9c89273cd170582e03bf70c108",
+  "independent_QA_27_checks": true,
+  "independent_QA_76_gateway_connections_closed": true
+}

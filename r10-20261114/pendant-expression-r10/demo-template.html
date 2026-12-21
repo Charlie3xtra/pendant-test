@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>智能挂件 · 统一离线模拟</title>
+<style>
+:root{font-family:Segoe UI,Microsoft YaHei,sans-serif;color:#24352e;background:#f1f2e9;font-size:15px}*{box-sizing:border-box}body{margin:0}header{padding:28px 5vw 18px;max-width:1450px;margin:auto}h1{font-size:clamp(25px,3vw,36px);margin:0 0 10px}p{line-height:1.7;margin:8px 0}.eyebrow{color:#5c6f60;letter-spacing:.15em;font-size:12px}.scope{padding:10px 16px;border-left:4px solid #bc723c;background:#fbeddc;border-radius:4px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 10px}button,select,input{font:inherit}button,select{background:#fffefa;border:1px solid #a4b1a2;border-radius:8px;padding:9px 14px;color:#24352e}button{cursor:pointer}button:hover{background:#dfe8db}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce8c40;outline-offset:3px}select{flex:1;min-width:250px}.timeline{width:100%;accent-color:#426d4f}main{max-width:1450px;margin:auto;padding:0 5vw 40px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}.panel{background:#fffefa;border:1px solid #d0d7c9;border-radius:18px;padding:22px;min-width:0}.panel h2{font-size:18px;margin:0 0 14px}.device{background:#243b31;color:#e7f0d0;border:7px solid #b9c3ab;border-radius:26px;padding:18px;min-height:210px;box-shadow:0 5px 0 #a1ad96;margin:12px 0 20px}.device .label{font-size:11px;color:#b8c4a6}.device .screen{font-size:18px;line-height:1.6;min-height:55px;margin:10px 0;overflow-wrap:anywhere}.stars{font-size:44px;color:#f7ce79;text-align:center;margin:12px 0}.stars.active span{display:inline-block;animation:meet 1.5s ease-in-out infinite alternate}@keyframes meet{to{transform:translateY(-8px) rotate(12deg);opacity:.65}}.disc{width:75px;height:75px;border-radius:50%;background:repeating-radial-gradient(circle,#30332e 0 3px,#525849 4px 5px);border:22px solid transparent;margin:0 auto;outline:2px solid #6c745e;position:relative}.disc:after{content:'';background:#e7bc7f;position:absolute;inset:1px;border-radius:50%}.disc.rotating{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.tag{display:inline-block;background:#e7eddc;border-radius:6px;padding:4px 8px;font-size:12px;margin:3px 3px 3px 0;overflow-wrap:anywhere}.muted{color:#637463;font-size:13px}.result{background:#e5eddb;padding:12px;border-radius:8px;overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:13px;line-height:1.6}.flow{display:flex;flex-direction:column;gap:12px}.flow div{padding:14px;border:1px solid #d3dbc8;border-radius:10px}.flow .on{background:#e5eddb;border-color:#668652}.flow b{display:block;margin-bottom:6px}.flow small{color:#637463}h3{font-size:15px;margin:18px 0 8px}pre{white-space:pre-wrap;word-break:break-word;max-height:360px;overflow:auto;font-size:12px;line-height:1.6;background:#f2f4e9;padding:14px;border-radius:8px}details{margin-top:20px}.eventrow{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin:18px 0}.checks{font-size:13px;line-height:1.8}footer{font-size:12px;color:#637463;padding-top:24px;border-top:1px solid #cbd4c3;margin-top:24px}@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.server{grid-column:1/-1}.eventrow{grid-template-columns:1fr}}@media(max-width:620px){.grid{grid-template-columns:1fr}.server{grid-column:auto}.panel{padding:16px}header,main{padding-left:18px;padding-right:18px}.toolbar button{flex:1}}@media(prefers-reduced-motion:reduce){.stars.active span,.disc.rotating{animation:none}}
+</style>
+<header>
+<div class="eyebrow">LOCAL LAB / SYNTHETIC ONLY</div>
+<h1>从开箱到一条问候</h1>
+<p>同一个事件引擎，贯通挂件、唱片、相遇与消息收件。</p>
+<p class="scope">仅复放本机 Python 引擎的虚构场景。没有真实联网、蓝牙、按键、声音或私人视频。</p>
+<div class="toolbar"><select id="scenario" aria-label="选择场景"></select><button id="prev">← 上一步</button><button id="play">自动复放</button><button id="next">下一步 →</button><button id="reset">重置场景</button></div>
+<input id="seek" class="timeline" type="range" min="0" value="0" aria-label="事件进度">
+<p id="position" class="muted" aria-live="polite"></p>
+</header>
+<main>
+<div class="grid">
+<section class="panel"><h2>挂件甲 · 虚构朋友甲</h2><div id="deviceA"></div></section>
+<section class="panel server"><h2>本地模拟通路</h2><div id="route" class="tag"></div><div class="flow"><div id="commit"><b>① 模拟服务器保存</b><small>内存提交；离线云请求不排队</small></div><div id="receive"><b>② 模拟接收设备保存</b><small>模拟持久回执；本工程只有内存</small></div><div id="present"><b>③ 模拟设备展示</b><small>不代表真人已读</small></div></div><p id="counts" class="muted"></p><p class="muted">附近 BLE 是显式独立路径，不自动改走云端。联网开关只注入模拟可达性。</p></section>
+<section class="panel"><h2>挂件乙 · 虚构朋友乙</h2><div id="deviceB"></div></section>
+</div>
+<div class="eventrow"><section class="panel"><h2>当前事件</h2><div id="code" class="result"></div><p id="explain"></p><p id="eventname" class="muted"></p></section><section class="panel"><h2>预览与确认</h2><div id="preview"></div><p class="muted">复放里的 physical_button 是合成输入。此页面按钮控制复放进度，不能代替挂件实体确认。</p></section></div>
+<section class="panel"><h2>场景验收断言</h2><div id="checks" class="checks"></div><details><summary>查看原始事件与状态</summary><pre id="raw"></pre></details></section>
+<footer>双向朋友许可只用于两人相遇实验，不定义一般活动或照片 ACL。录音 14/30 天、音箱未连接超时、断连恢复与空闲策略仍未定；页面中的时间是实验值。视觉动画只是状态示意。新事件可用 run.cmd replay 在同一个 Python 引擎复放。</footer>
+</main>
+<script id="trace-data" type="application/json">__TRACE_DATA__</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('trace-data').textContent);
+const $=id=>document.getElementById(id);
+let selected=0,index=0,timer=null;
+const labels={PUBLIC_WELCOME:'欢迎，先离线体验',PUBLIC_CLOCK:'离线时钟',PAIR_PHYSICAL_CONFIRM_REQUIRED:'等待实体按键配对确认',BOUND_PUBLIC_IDLE:'已模拟绑定 · 本地就绪',FRIEND_ENCOUNTER_ANIMATION_SIMULATED:'两颗星，相遇了',MESSAGE_PREVIEW_PHYSICAL_CONFIRM_REQUIRED:'请核对消息并实体确认',MESSAGE_RECEIVED_SIMULATED:'收到一条虚构问候',MESSAGE_PRESENTED_SIMULATED:'正在展示虚构问候',COMMITTED_SIMULATED:'模拟服务器已保存',COMMIT_UNKNOWN_SIMULATED:'提交结果未知，查询原消息',TRANSPORT_ACCEPTED_SIMULATED:'交给本地链路，尚无收件回执'};
+const explanations={OFFLINE_NOT_QUEUED:'当前离线，云消息没有发送，也没有建立待发队列。',MUTUAL_ANIMATION_SIMULATED:'两端依据最后同步的相遇许可显示同一动画；离线期间可能不知道服务器新撤权。',COMMITTED_SIMULATED:'模拟服务器已保存，接收挂件尚不一定收到。',TRANSPORT_ACCEPTED_SIMULATED:'附近链路接受了模拟消息，仍需接收设备的独立回执。',RECIPIENT_PERSISTED_SIMULATED:'接收设备在本模拟的内存中保存，仍不代表展示或真人已读。',PRESENTED_SIMULATED_NOT_HUMAN_READ:'模拟设备已经展示。此处不产生真人已读结论。',ROUND_EXITED_NO_AUTO_REJOIN:'本轮主动退出已记住，再次相遇不会自动重入本轮。',AUTHORITY_REVOKED_DEVICES_NOT_YET_SYNCED:'只改变模拟权威端，两台离线挂件暂时尚未获知。',FRIEND_PERMISSION_DENIED:'当前可知的相遇或消息许可不满足，操作被拒绝。',PLAYING_SYNTHETIC:'唱片模拟引擎已记录播放指令，没有音频输出。',REMOVED_STOPPED_IMMEDIATELY:'可信的模拟移除边沿已在同一事件停止唱片音频状态。'};
+function text(id,value){$(id).textContent=value;}
+function device(id,d){
+ const root=$(id);root.replaceChildren();
+ const screen=document.createElement('div');screen.className='device';
+ const label=document.createElement('div');label.className='label';label.textContent='挂件显示内容 · 模拟';screen.append(label);
+ const body=document.createElement('div');body.className='screen';body.textContent=labels[d.screen]||d.screen;screen.append(body);
+ const stars=document.createElement('div');stars.className='stars'+(d.animation?' active':'');
+ const star=document.createElement('span');star.textContent=d.animation?'✦ · ✦':'·';stars.append(star);screen.append(stars);root.append(screen);
+ for(const v of [d.bound?'已绑定（模拟）':'未绑定',d.online?'在线（模拟）':'离线',d.auto_enabled?'自动参加已确认':'自动参加未生效或已关闭']){const t=document.createElement('span');t.className='tag';t.textContent=v;root.append(t);}
+ const record=document.createElement('p');record.className='muted';record.textContent='唱片观察：'+d.record.mode+' / '+(d.record.playing_track_simulated||'未播唱片');root.append(record);
+ const disc=document.createElement('div');disc.className='disc'+(d.record.rotation_simulated?' rotating':'');disc.setAttribute('aria-label','模拟盘面旋转观察');root.append(disc);
+ const note=document.createElement('p');note.className='muted';note.textContent=d.record.connection_id?'蓝牙已连接：挂件唱片信息隐藏':'挂件唱片信息：'+(d.record.display.title||'无');root.append(note);
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;text('play','自动复放');}
+function draw(){
+ const story=DATA[selected],frame=story.trace[index],s=frame.state;
+ $('seek').max=story.trace.length-1;$('seek').value=index;
+ text('position',`事件 ${index+1} / ${story.trace.length} · 虚拟时间 ${s.virtual_ms} ms · 仅场景复放`);
+ $('prev').disabled=index===0;$('next').disabled=index===story.trace.length-1;
+ device('deviceA',s.devices['FIC-D-A']);device('deviceB',s.devices['FIC-D-B']);
+ const messages=Object.values(s.messages),m=messages[messages.length-1];
+ text('route',m?m.route:'尚未提交消息');
+ $('commit').classList.toggle('on',!!(m&&m.cloud_committed));
+ $('receive').classList.toggle('on',!!(m&&m.recipient_persisted));
+ $('present').classList.toggle('on',!!(m&&m.presented));
+ text('counts',`云模拟提交 ${s.cloud_commits} 条 · 云未发送队列 ${s.cloud_unsent_queue.length} 条`);
+ text('code',frame.code);text('explain',explanations[frame.code]||'按当前事件更新统一模拟状态。');text('eventname',frame.event.actor+' / '+frame.event.kind);
+ const proposals=Object.values(s.proposals),p=proposals[proposals.length-1];
+ text('preview',p?`收件人：${p.recipient_label}（${p.recipient}）\n内容：${p.content}\n路径：${p.route}\n状态：${p.state}`:'尚无消息提案。预览不会发送消息。');$('preview').style.whiteSpace='pre-wrap';
+ text('checks',story.checks.map(c=>'✓ '+c.description).join('\n'));$('checks').style.whiteSpace='pre-line';
+ text('raw',JSON.stringify(frame,null,2));
+}
+DATA.forEach((story,i)=>{const o=document.createElement('option');o.value=i;o.textContent=story.title;$('scenario').append(o);});
+$('scenario').addEventListener('change',e=>{stop();selected=Number(e.target.value);index=0;draw();});
+$('prev').addEventListener('click',()=>{stop();index=Math.max(0,index-1);draw();});
+$('next').addEventListener('click',()=>{stop();index=Math.min(DATA[selected].trace.length-1,index+1);draw();});
+$('reset').addEventListener('click',()=>{stop();index=0;draw();});
+$('seek').addEventListener('input',e=>{stop();index=Number(e.target.value);draw();});
+$('play').addEventListener('click',()=>{if(timer!==null){stop();return;}if(index===DATA[selected].trace.length-1)index=0;text('play','暂停复放');timer=setInterval(()=>{index++;if(index>=DATA[selected].trace.length-1){index=DATA[selected].trace.length-1;stop();}draw();},1300);draw();});
+draw();
+</script>
+</html>

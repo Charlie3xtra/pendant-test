@@ -1,0 +1,4 @@
+{
+  "stroke": {"version":"expression-fixture/1","resource_id":"FIC-R-PEN","kind":"strokes","chunks":[{"index":0,"total":2,"events":[{"op":"down","x":2,"y":3},{"op":"move","x":8,"y":9},{"op":"up","x":8,"y":9}]},{"index":1,"total":2,"events":[{"op":"down","x":20,"y":25},{"op":"up","x":21,"y":26}]}]},
+  "animation": {"version":"expression-fixture/1","resource_id":"FIC-R-STAR","kind":"animation","chunks":[{"index":0,"total":1,"events":[{"frame":0,"duration_ms":100},{"frame":1,"duration_ms":100}]}]}
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "revision": "qualified-device-users-and-media-type-r16",
+  "interface_version": "pendant-account-device-http/0.1",
+  "server": "media_service.server(new_r16_db,port=0,config=IdentityConfig(17,600))",
+  "fixture_process": "python -B media_process_fixture.py NEW_OWN_R16_DB; stdin STOP",
+  "cli": "python -B serve_media.py --db NEW_OWN_R16_DB --port 0 --log-retention-days 17 --session-ttl-seconds 600",
+  "credential_adapter": "LOCAL_FIC_PREPROVISIONED_PASSWORDS_NOT_PRODUCTION_IDENTITY",
+  "public_test_accounts": {
+    "FIC-U-A": "FIC-PASSWORD-A-ONLY-LOCAL-EXPERIMENT",
+    "FIC-U-B": "FIC-PASSWORD-B-ONLY-LOCAL-EXPERIMENT",
+    "FIC-U-C": "FIC-PASSWORD-C-ONLY-LOCAL-EXPERIMENT"
+  },
+  "configuration": {
+    "log_retention_days": "explicit integer 14..30, no production default",
+    "session_ttl_seconds": "explicit local-test integer 30..86400, not a user production-session decision"
+  },
+  "public": [
+    "GET /",
+    "GET /identity-client.js",
+    "GET /health",
+    "POST /api/identity/login exact {scope,account_id,password}"
+  ],
+  "session_transport": "Exactly one Authorization: Bearer header; token lookup ID plus random verifier; no URL/body/cookie token accepted; raw token/password not persisted",
+  "authenticated": {
+    "GET /api/identity/me": "own account and own devices only; /api/state is same scoped projection, not legacy full snapshot",
+    "POST /api/identity/logout": "exact {scope}; RAM denial plus durable restrictive journal, old token denied even on busy SQL",
+    "POST /api/identity/device-access": "exact {scope,device_id,active:boolean,expected_revision:int}; owner only; CAS revision; no ownership transfer",
+    "GET /api/identity/view?actor=...&route=...": "own actor only; current sender draft and own outgoing; receiver sees committed headers, not peer pending draft",
+    "GET /api/identity/received?actor=...&route=...&message_id=...": "own recipient only after actual receive receipt, then returns validated resource",
+    "GET /api/identity/logs": "own metadata only, 100 recent unexpired rows; no payload/token/receipt fact",
+    "POST /api/event": "original r10 domain/event envelope, actor must match session account device ownership and active control; response stripped to scope/seq/domain/code/payload",
+    "GET /expression/draft.svg?actor=...&route=...": "own actor only, explicit route",
+    "GET /expression/device/FIC-D-A.svg or FIC-D-B.svg": "own device only",
+    "GET /api/expression/replay?actor=...&route=...&message_id=...": "own recipient and original r10 read-only replay gates"
+  },
+  "not_exposed": [
+    "public fixture/session issuer",
+    "admin authority mutation",
+    "global tick/reset",
+    "raw trace/backend/all-user state",
+    "registration",
+    "binding/transfer",
+    "real recording uploads",
+    "production hardware proof"
+  ],
+  "device_cardinality": "Each preprovisioned device has one owner; no new binding endpoint. Saved A03 permits multiple devices per person, QA premise conflicts; global per-person quota not decided here.",
+  "restart": "device control revisions and restrictive journal persist; service epoch changes, old Web sessions require login again; no automatic sends or render resume",
+  "acceptance": "CANDIDATE_LOCAL_FIC_ONLY_CURRENT_EXECUTION_IN_EXTERNAL_RECEIPTS",
+  "extra_photo_interface": "EXTRA-INTERFACE.json",
+  "C_ownership": "no device provisioned, no binding API; authenticated album scope independent",
+  "r16_system_qualification": {
+    "version": "pendant-device-qualified-user/0.1",
+    "source_authority": "references/device-qualification-source/source-authority.json",
+    "predicate": "current server identity account joined to any identity_device_access owner fact; not active control flag",
+    "enforcement": [
+      "before login session insertion",
+      "each private session authentication",
+      "actor album_get/album_command/media_content",
+      "member lookups for issuer and target",
+      "activity.invite target",
+      "extra preview/confirm target and currently effective grant issuer/target"
+    ],
+    "discovery": "authenticated GET /api/identity/me:system_user_eligible=true and boundaries.system_user_qualification",
+    "positive": "A/B/C qualified synthetic owners; C nonparticipant is still a device user",
+    "negative": "orphan credential fixture valid password403,no session; invitations/extra photo grants cannot create eligibility",
+    "stored_type_fix": "original_png must be actual bytes on retrieval; invalid type is uniform404 without changing upload validation or old contract",
+    "qualification_vs_resource_errors": "authentication401; invalid current system qualification403; qualified actor forbidden/unknown/corrupt resource404",
+    "friend_policy": "not selected or expanded",
+    "C_runtime": "not implemented; owner fact only",
+    "binding_loss_test": "controlled owned SQLite fault injection,not public unbind/transfer API",
+    "independent_QA": "PENDING_NEW_FIXED_CANDIDATE"
+  },
+  "negative_credential_fixture": "FIC-VISITOR-NO-DEVICE is not a system user; correct negative password403 and no session"
+}

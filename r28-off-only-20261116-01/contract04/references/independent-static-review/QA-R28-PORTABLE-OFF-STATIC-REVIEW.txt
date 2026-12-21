@@ -1,0 +1,21 @@
+r28 portable-OFF contract02 独立只读审查｜NOT_READY_FOR_LAUNCH_LEVEL_SERVER_PREFLIGHT
+
+本轮没有执行作者合同、Windows复验、SUT、provider、浏览器或Linux/服务器派发。统一HTTP/providerHTTP/浏览器调用均0。没有修改r28、合同输入或r29。
+输入ZIP SHA256 c5d5c17d315025dfa17cfd624638adae6bd6eeb0635f797d20b7733c035b7692，8075267字节，9成员/8清单，CRC与全清单哈希通过。
+内含同一r28 SUT ZIP 40c0e2a0b3f965cea30c6b6670436c359449dcc04639f62ad62d48e7a7666286，8244616字节、1014成员/1013清单；嵌入ZIP的CRC/全部成员SHA、SOURCE-PIN所选冻结文件和两份新包装器SHA均通过。AST只解析，没有导入执行包装器。
+
+结论：只读依赖盘点可另行安排；当前02包装器不宜进入启动级服务器合同预检，更不能据此放行服务器派发。先由负责人发行修正包装器的新合同版本，保持r28 SUT ZIP原字节，再经明确安排做原生Linux核验。没有在本次审查自动执行或派发该步骤。
+
+[P1] Linux guard拦截标准库正常平台探测。guarded_off_process.py:12 对msvcrt抛普通ImportError；guard安装后才import asyncio。所要求CPython3.14.10的标准库静态字节码显示：asyncio导入asyncio.subprocess，其再import subprocess；subprocess在71行try import msvcrt、72行仅捕获ModuleNotFoundError。普通ImportError不是这个子类，正常缺失模块探测无法按POSIX分支继续。新鲜原生Linux解释器中若subprocess尚未被预载，将在OFF服务启动前被guard阻断。这个结论来自输入源码和本机标准库的只读反汇编，不是假装在Linux运行所得；不应通过预载模块或sitecustomize绕过自身guard。仅把异常改成ModuleNotFoundError也不够：blocked_import_attempts会记录正常探测，后续“无阻断尝试”断言仍会失败。应区分正常探测失败与真正加载禁用模块。
+
+[P2] fallback收尾异常可能丢最终报告。run_portable_off_contract.py:88 的terminate + wait5没有独立异常保护；最终portable-off-report.json在92行之后才写。如果第二次wait超时或terminate/wait报错，finally会退出而没有最终FAIL档案。若stop在关闭管道前失败，fallback也没有保证stdin/stdout关闭和reader join。这是条件失败路径的代码缺口，未在本轮制造运行时卡死；不是要求硬墙钟或任意OS都能杀进程。应逐项捕获/记录有界收尾错误，在外层受保护finally优先保留最小失败报告，只管理自有Popen。
+
+严格OFF意图与默认配置一致：固定profile为enabled=false/production_defaults=false；OFF分支返回(profile,None,None)，在load_r8之前返回；新包装器不传voice-profile，直调start预期409，并检查无job/HTTP voice loop/worker。非法enabled=0及缺键enabled=true均应拒绝，而非回退OFF。这个静态判断不能替代修正后原生Linux运行。
+事件循环观测边界：仅替换asyncio.new_event_loop这个别名，不是所有事件循环构造；CPython Runner使用asyncio.events.new_event_loop，旧Fake路径本来会asyncio.run。因此空loop_creation_attempts只能证明未触达该HTTP桥别名，不可称整个应用没有事件循环或Windows作者运行未加载/使用Proactor。Linux“不加载实际Windows模块”的检查应与正常缺失模块探测分开。
+
+依赖与预期口径写明且内部一致：已有CPython3.14.x与stdlib，Linux Node24.22.1、Windows作者Node24.21.0，不安装/下载或降级。附加历史Node24.22.1回执的原ZIP/hash/CRC/member字节可对账，但该回执没有Python版本，不能证明当前Linux已有CPython3.14或当前Node仍是该版本。当前依赖必须单独只读核实，缺失即阻塞。
+README/SOURCE-PIN预期45 Python +19冻结DOM=64断言，31+43=74统一HTTP，provider0，5合同组，1测试应用+1DOM Node；静态展开一致。这里只审查预期定义，没有取得这些计数的独立执行通过。另有node --version依赖探测子进程，应在完整生命周期审计中单列；不当新增功能覆盖。
+通常成功路径明确使用自有127.0.0.1随机端口、STOP、wait、关闭后端/thumbnail/OFF桥、检查端口与stderr；不扫描或杀旧进程。总体180秒是协作预算，源码提取/同步操作和额外收尾仍可能延迟，不能升级硬实时保证。上述P2要求的是失败证据保留，不是改变这一边界。
+
+证据：SOURCE-AND-OFF-VERIFICATION.json、stdlib-static-evidence.json、带行号包装器副本和FINDINGS.json。标准库pyc只用marshal读取code object和dis反汇编，没有执行该code object或修改平台标识。上游r8旧20/22与资源/取消/平台限制仍不变。本审查不改变已封存r28最小DOM独立QA结论。
+当前r28 QA备份SHA仍为5f06c4164b9924657aa0dfbca28740a4b7b21638dc6a10896cc8bbe5755b3437，独立重开已完成。本审查另目录/另备份，不向原封存载荷追加内容。

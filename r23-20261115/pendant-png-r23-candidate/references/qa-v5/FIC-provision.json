@@ -1,0 +1,296 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "manifest_sha256": "aea5d405c2ef77a57bad48c7e3b1540429691bbcc054cd4841b86e24d9b47de4",
+  "schema_report": {
+    "spec": "a09-provision/0.1-draft",
+    "ok": true,
+    "gate": {
+      "factory_ready": true,
+      "blockers": []
+    },
+    "errors": [],
+    "warnings": [],
+    "facts": {
+      "track_count": 11,
+      "distinct_slots": 11,
+      "nfc_unique": true,
+      "gift_count": 1,
+      "digest_complete": true,
+      "owner_consistent": true,
+      "video_mode": "app_pairing",
+      "bare_link_findings": 0,
+      "manifest_version_state": "exact"
+    }
+  },
+  "factory_gate": {
+    "spec": "a09-provision/0.1-draft",
+    "factory_ready": false,
+    "reasons": [
+      {
+        "source": "attestation",
+        "note": "7 项确认缺失"
+      }
+    ],
+    "manifest": {
+      "ok": true,
+      "blockers": [],
+      "facts": {
+        "track_count": 11,
+        "distinct_slots": 11,
+        "nfc_unique": true,
+        "gift_count": 1,
+        "digest_complete": true,
+        "owner_consistent": true,
+        "video_mode": "app_pairing",
+        "bare_link_findings": 0
+      }
+    },
+    "attestations": {
+      "confirmed": [],
+      "missing": [
+        {
+          "id": "A1",
+          "key": "consent_not_pregranted",
+          "label": "受赠人同意状态为 not_asked，未预勾选、未预授权"
+        },
+        {
+          "id": "A2",
+          "key": "debug_access_not_pregranted",
+          "label": "未预置生效中的调试访问授权（须当事人激活时本人确认）"
+        },
+        {
+          "id": "A3",
+          "key": "tracks_verified_offline",
+          "label": "11 首音频已在本机离线解码自测通过（真实证据另存，不由校验器断言）"
+        },
+        {
+          "id": "A4",
+          "key": "nfc_written_and_reread",
+          "label": "11 张唱片已写卡并回读，回读 UID 与清单一致（真实证据另存）"
+        },
+        {
+          "id": "A5",
+          "key": "video_entry_pairing_checked",
+          "label": "第十一张视频入口已实测：需配对会话、可跳过、可回看、无公开直链"
+        },
+        {
+          "id": "A6",
+          "key": "no_public_media_url",
+          "label": "确认未在任何渠道产生公开可访问的媒体直链"
+        },
+        {
+          "id": "A7",
+          "key": "manifest_frozen",
+          "label": "本清单已冻结并登记摘要，后续改动须走新修订"
+        }
+      ],
+      "unknown_keys": [],
+      "total": 7,
+      "confirmed_count": 0
+    },
+    "notes": [
+      "门禁只反映清单一致性与操作者确认，不等同于真机验证通过。",
+      "A3/A4/A5 的「已确认」须由操作者承担，证据另存。"
+    ]
+  },
+  "actor": "FIC-D-A",
+  "catalog": [
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-01",
+      "track": "FIC-TRACK-01",
+      "title": "合成曲目 1",
+      "asset": "FIC-PROVISION-ASSET-1"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-02",
+      "track": "FIC-TRACK-02",
+      "title": "合成曲目 2",
+      "asset": "FIC-PROVISION-ASSET-2"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-03",
+      "track": "FIC-TRACK-03",
+      "title": "合成曲目 3",
+      "asset": "FIC-PROVISION-ASSET-3"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-04",
+      "track": "FIC-TRACK-04",
+      "title": "合成曲目 4",
+      "asset": "FIC-PROVISION-ASSET-4"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-05",
+      "track": "FIC-TRACK-05",
+      "title": "合成曲目 5",
+      "asset": "FIC-PROVISION-ASSET-5"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-06",
+      "track": "FIC-TRACK-06",
+      "title": "合成曲目 6",
+      "asset": "FIC-PROVISION-ASSET-6"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-07",
+      "track": "FIC-TRACK-07",
+      "title": "合成曲目 7",
+      "asset": "FIC-PROVISION-ASSET-7"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-08",
+      "track": "FIC-TRACK-08",
+      "title": "合成曲目 8",
+      "asset": "FIC-PROVISION-ASSET-8"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-09",
+      "track": "FIC-TRACK-09",
+      "title": "合成曲目 9",
+      "asset": "FIC-PROVISION-ASSET-9"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-10",
+      "track": "FIC-TRACK-10",
+      "title": "合成曲目 10",
+      "asset": "FIC-PROVISION-ASSET-10"
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "tag": "FIC-NFC-11",
+      "track": "FIC-TRACK-11",
+      "title": "合成曲目 11",
+      "asset": "FIC-PROVISION-ASSET-11"
+    }
+  ],
+  "resources": {
+    "FIC-PROVISION-ASSET-1": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-01",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-2": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-02",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-3": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-03",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-4": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-04",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-5": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-05",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-6": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-06",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-7": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-07",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-8": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-08",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-9": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-09",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-10": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-10",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    },
+    "FIC-PROVISION-ASSET-11": {
+      "scope": "SYNTHETIC_ONLY",
+      "kind": "fake_audio_descriptor",
+      "track": "FIC-TRACK-11",
+      "note": "A09 declared metadata only; no decoded audio bytes"
+    }
+  },
+  "nfc_aliases": [
+    {
+      "source_uid": "04b2c3d4",
+      "synthetic_tag": "FIC-NFC-01"
+    },
+    {
+      "source_uid": "04c3d4e5",
+      "synthetic_tag": "FIC-NFC-02"
+    },
+    {
+      "source_uid": "04d4e5f6",
+      "synthetic_tag": "FIC-NFC-03"
+    },
+    {
+      "source_uid": "04e5f707",
+      "synthetic_tag": "FIC-NFC-04"
+    },
+    {
+      "source_uid": "04f70818",
+      "synthetic_tag": "FIC-NFC-05"
+    },
+    {
+      "source_uid": "05081929",
+      "synthetic_tag": "FIC-NFC-06"
+    },
+    {
+      "source_uid": "05192a3a",
+      "synthetic_tag": "FIC-NFC-07"
+    },
+    {
+      "source_uid": "052a3b4b",
+      "synthetic_tag": "FIC-NFC-08"
+    },
+    {
+      "source_uid": "053b4c5c",
+      "synthetic_tag": "FIC-NFC-09"
+    },
+    {
+      "source_uid": "054c5d6d",
+      "synthetic_tag": "FIC-NFC-10"
+    },
+    {
+      "source_uid": "055d6e7e",
+      "synthetic_tag": "FIC-NFC-11"
+    }
+  ],
+  "audio_bytes_present": false,
+  "private_video": {
+    "kind": "DESCRIPTOR_ONLY_APP_IDENTITY_REQUIRED",
+    "skippable": true,
+    "replayable": true
+  }
+}

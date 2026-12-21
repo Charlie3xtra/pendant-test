@@ -1,0 +1,15 @@
+r20/r21 时钟保护核查与可执行反例
+
+基线不是直接使用 A08 SyntheticPairService.read_frame。video_sqlite_repository.py 的 now()/execute() 已有独立 repository_meta.highwater，video_pairing_service.frame() 同时检查当前会话绑定和期限。上述三个仓储/服务文件在 r20 与 r21 ZIP 中逐字节相同，摘要见 R22-BASELINE-CLOCK-SOURCE-PINS.json。
+
+实际基线运行只针对精确 r21，使用新自有根目录，未改冻结包或演示库。正常句柄到期403→回拨仍403→强制终止/真实进程重启后，公共HTTP新登录旧句柄403；隔离期限的内部调用也403。过期接受请求在回执事务失败503之后回拨/重启仍403，无半提交配对或成功回执。没有复现“统一公共HTTP已过期句柄可直接复活”，不能把上游专项缺陷直接套用。
+
+另复现一个忙库时间观察窗口：t0创建120秒邀请码；t+120持有视频SQL写锁，接受请求503，没有请求/业务入库；回拨120秒、强制终止并重启，新的显式接受旧邀请码返回200。没有自动排队/重发，问题是BEGIN IMMEDIATE失败前未持久观察时间。类似地，t+60首次帧读取遇SQL忙503，回拨并重启后，旧句柄公共HTTP因会话绑定仍403；为隔离期限而使用存储的原会话绑定进行内部帧调用则200。该内部调用刻意绕过HTTP认证，只测试期限，绝不当成公共认证通过或已证实内容泄漏。
+
+r22修复：仍保留SQL高水位，另在独占仓储锁下把观测时间写入实例/profile绑定的.time-floor.json，文件flush+fsync后原子替换；在尝试SQL事务前完成，仅持久限制性时间元数据，不入队正向动作。正常读取及业务事务使用两者高水位。数据库schema/app ID升至2，仅支持新r22根目录或其准确绑定重启，拒绝旧r20/r21库，不迁移或补造缺失时间文件。缺失/损坏时间文件、发布失败均拒绝新能力；本证据覆盖正常文件系统下的进程终止与重启，不外推断电/文件系统回滚保证。
+
+可执行反例（使用本包Python3.14标准库，全部是新自有合成库）：
+python -B portable_pairing_clock.py --package EXACT_FROZEN_R21_DIRECTORY --out NEW_BASELINE_OUT --expect-baseline-gap
+python -B portable_pairing_clock.py --out NEW_R22_OUT
+
+前一条固定核对r21清单与逐文件摘要，结果标为BASELINE_GAPS_REPRODUCED。后一条使用本包，两个忙库结果均应为403，结果PASS。每组58检查/34实际HTTP/8个OS服务进程，全部wait并核端口关闭。基线没有重新执行A08原专项；r20同路径风险是依据相同源码的推断，不宣称重复了r20全部运行验收。原始结果、加载源码摘要和stderr在外部验证包。

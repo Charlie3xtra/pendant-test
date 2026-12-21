@@ -1,0 +1,12 @@
+UI-CORRELATION-01 · 前端回执归属歧义（P2建议级别，待呈现契约审阅）
+
+最小路径：两端建立虚构绑定/许可 → 甲预览P1并确认 → 乙保存及展示M1 → 甲创建新预览P2，但不确认。
+当前显示的预览：FIC-P-03a115ec518b3caceb54c0ae
+仍被回执区域选中的上一条消息：FIC-M-a4e48962feb549516aefaceb
+该消息实际属于：FIC-P-22e39855538ca188351a702f
+三个回执节点及其aria-label仍均为“是”；节点没有显示上述消息ID或标明“上一条消息”。
+
+实际HTTP/SQLite事实：messages仍只有1条，P2没有提交；三层回执属于M1。没有发现后台误发或重复保存。歧义来自selectedProposal()取最新提案，而selectedMessage()独立取最新消息，界面未显式关联二者。
+这条反例是在原控制器/控件处理器正文、DOM替身与真实localhost HTTP上执行得到，不是浏览器视觉证据。现有公开HTTP合同未冻结回执面板应跟随“当前预览”还是“上一条已提交消息”，因此不把这个呈现问题伪写为服务端契约失败。
+建议：把回执面板关联当前proposal对应message，或明确标示其属于上一条message_id。选择哪种呈现由统一负责人审阅，不新增产品业务规则。
+可执行复现：run_frontend_http.py → frontend_http_qa.mjs；证据frontend-run-02/frontend-results.json observations及ui-correlation-counterexample.json。

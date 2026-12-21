@@ -1,0 +1,102 @@
+{
+  "profile_id": "a01-product-decisions-2026-11-13-r1",
+  "schema_version": "0.1.0-draft.1",
+  "protocol_version": "0.1",
+  "status": "DRAFT_PRODUCT_SEMANTICS_NOT_PRODUCTION",
+  "decisions_source": "Controller-relayed latest user decisions U01-U08",
+  "required_features": [
+    "explicit_purpose_consent_v1",
+    "cloud_no_offline_queue_v1",
+    "last_synced_friend_grant_v1",
+    "uploader_photo_expansion_v1",
+    "speaker_connection_priority_v1"
+  ],
+  "debug": {
+    "activation": "informed_self_confirmation",
+    "duration": "until_revoked",
+    "notice_is_consent": false,
+    "local_close_available": true
+  },
+  "recording": {
+    "purpose": "diagnostic_recording",
+    "destination": "owned_server",
+    "retention_days": null,
+    "candidate_days": [
+      14,
+      30
+    ],
+    "retention_status": "UNDECIDED",
+    "upload_when_unset": false,
+    "start_event_proposal": "server_first_acceptance",
+    "retry_extends_retention": false
+  },
+  "offline_friend_policy": {
+    "mode": "last_synced_until_revoked",
+    "age_alone_blocks": false,
+    "known_revocation_blocks": true,
+    "remote_revocation_while_offline": "UNKNOWN",
+    "signed_snapshot_migration_required": true
+  },
+  "auto_activity": {
+    "initial_suggested_enabled": true,
+    "effective_before_self_confirmation": false,
+    "revocable": true
+  },
+  "album": {
+    "old_photo_expansion": "original_uploader_confirmation",
+    "approval_binds": [
+      "assets",
+      "new_members",
+      "membership_revision",
+      "acl_revision"
+    ],
+    "exit_photo_rule": null
+  },
+  "cloud": {
+    "offline_send": false,
+    "offline_queue": false,
+    "reconnect_auto_send": false,
+    "unknown_commit_action": "QUERY_ONLY",
+    "previously_committed_server_delivery": true
+  },
+  "nearby": {
+    "status": "CANDIDATE_FEASIBILITY_ONLY",
+    "route": "nearby_ble_direct",
+    "required_scope": "peer.message",
+    "automatic_cloud_fallback": false,
+    "remote_reachability_claim": false,
+    "crypto_implemented": false,
+    "radio_tested": false
+  },
+  "speaker": {
+    "explicit_enable": true,
+    "no_connection_timeout_s": null,
+    "connected_idle_source": "bluetooth",
+    "record_preemption": false,
+    "record_ui_while_connected": false,
+    "mechanical_only": "PERMITTED_CANDIDATE_NOT_IMPLEMENTED"
+  },
+  "video": {
+    "location": "personalized_app",
+    "qr_action": [
+      "download_app",
+      "official_pairing_entry"
+    ],
+    "qr_is_authorization": false,
+    "requires_identity_binding_acl": true,
+    "play_optional": true,
+    "replay": true
+  },
+  "pending_choices": [
+    "PENDING-01_RETENTION_14_OR_30",
+    "PENDING-02_NO_CONNECTION_TIMEOUT",
+    "PENDING-03_EXIT_PHOTO_RULE"
+  ],
+  "synthetic_timing": {
+    "profile_id": "synth-dispatch60-stage30-proposal60",
+    "status": "SYNTHETIC_ONLY_UNCHANGED",
+    "product_route_gate_precedes_timer": true
+  },
+  "backend_username": "user",
+  "deployment_authorized": false
+}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; media-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>智能挂件 A06 A08 整合候选</title>
+<style id="a08-css">__A08_CSS__</style>
+<style>.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid .card{margin:0}#position{font-variant-numeric:tabular-nums}#seek{width:100%;accent-color:#854729}.receipt{border-left:4px solid #c69b80;padding:10px 14px;margin:10px 0}.receipt.on{background:#e6eedf;border-color:#526e45}.screen{background:#49392f;color:#fff6d3;border-radius:12px;padding:20px;min-height:100px;overflow-wrap:anywhere}.muted{font-size:.9rem;color:#765e51}pre{white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto}#nav button{font-size:.9rem}.code{overflow-wrap:anywhere;font-family:monospace}#content:focus-visible{outline:3px solid #6b3c27;outline-offset:3px}#seek:focus-visible{outline:3px solid #6b3c27;outline-offset:3px}@media(max-width:650px){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+<header><strong>智能挂件 · 整合候选</strong><span>本地合成记录 / A06 旁路观察 / A08 样式</span></header>
+<main><h1>一条事件链，两端看到同一事实</h1><p class="sub">候选入口复放统一引擎记录。页面按钮只选择场景和进度，不发送消息、不代替设备实体确认。</p>
+<nav id="nav" aria-label="场景"></nav>
+<div class="row"><button id="prev">上一步</button><button id="next">下一步</button><button id="reset">重置场景</button></div>
+<label>事件进度<input type="range" id="seek" min="0" value="0" aria-label="事件进度"></label><p id="position"></p>
+<section id="content" tabindex="-1" aria-live="polite">
+<div class="grid"><article class="card"><h2>虚构朋友甲</h2><div id="personA"></div></article><article class="card"><h2>虚构朋友乙</h2><div id="personB"></div></article></div>
+<article class="card"><h2>消息回执</h2><p id="route"></p><div id="saved" class="receipt">① 模拟服务器保存</div><div id="received" class="receipt">② 模拟接收设备保存</div><div id="presented" class="receipt">③ 模拟设备展示 · 不代表真人已读</div><p id="empty"></p></article>
+<article class="card"><h2>当前事件与旁路观察</h2><p id="code" class="code"></p><p id="observer" class="muted"></p><details><summary>查看投影记录</summary><pre id="raw"></pre></details></article>
+</section>
+<p class="note">本候选只运行复制的 A06 网络/离线预览观察逻辑，并复用 A08 的 CSS 与焦点样式。A08 原应用、产品状态和时序处理器未接入；所有业务状态由 UnifiedSim 产生。重连强制刷新预览仍为明确实验。真实服务、硬件、浏览器视觉及屏幕阅读器未验收。</p></main>
+<script id="candidate-data" type="application/json">__CANDIDATE_DATA__</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('candidate-data').textContent);
+const $=id=>document.getElementById(id);let scenario=0,index=0;
+const screens={PUBLIC_WELCOME:'欢迎，先离线体验',PUBLIC_CLOCK:'离线时钟',PAIR_PHYSICAL_CONFIRM_REQUIRED:'等待模拟配对实体确认',BOUND_PUBLIC_IDLE:'已模拟绑定',FRIEND_ENCOUNTER_ANIMATION_SIMULATED:'两颗星，相遇了',MESSAGE_PREVIEW_PHYSICAL_CONFIRM_REQUIRED:'请核对预览并实体确认',MESSAGE_PREVIEW_INTERRUPTED_SIMULATED:'网络中断，请重新预览',MESSAGE_RECEIVED_SIMULATED:'模拟设备已保存问候',MESSAGE_PRESENTED_SIMULATED:'模拟设备正在展示问候',COMMITTED_SIMULATED:'模拟服务器已保存',COMMIT_UNKNOWN_SIMULATED:'提交结果未知，查询原消息',TRANSPORT_ACCEPTED_SIMULATED:'交给附近链路，等待收件回执'};
+function text(id,value){$(id).textContent=value;}
+function person(id,p){const root=$(id);root.replaceChildren();const screen=document.createElement('p');screen.className='screen';screen.textContent=screens[p.screen]||p.screen;root.append(screen);for(const value of [p.bound?'已模拟绑定':'未绑定 · 可体验公开离线内容',p.online?'模拟在线':'离线',p.private_video_allowed?'App 身份与绑定已模拟通过':'私人视频不可用',p.auto_join_enabled?'自动参加已确认开启':'自动参加未生效或已关闭']){const badge=document.createElement('span');badge.className='badge';badge.textContent=value;root.append(badge);}const audio=document.createElement('p');audio.textContent=p.record.connection_id?'蓝牙连接保持：优先且隐藏唱片':'唱片：'+(p.record.playing_track_simulated||'未播放');root.append(audio);}
+function render(){const story=DATA[scenario],frame=story.frames[index],v=frame.view;$('nav').querySelectorAll('button').forEach((b,i)=>{const active=i===scenario;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('prev').disabled=index===0;$('next').disabled=index===story.frames.length-1;$('seek').max=story.frames.length-1;$('seek').value=index;text('position',`事件 ${index+1} / ${story.frames.length} · 虚拟时间 ${v.virtual_ms} ms`);person('personA',v.people[0]);person('personB',v.people[1]);const m=v.messages[v.messages.length-1];text('route',m?m.route:'尚无消息');$('saved').classList.toggle('on',!!m?.server_saved_simulated);$('received').classList.toggle('on',!!m?.recipient_saved_simulated);$('presented').classList.toggle('on',!!m?.device_presented_simulated);text('empty',`云未发送队列 ${v.cloud_unsent_queue.length} 条；展示不产生真人已读状态。`);text('code',frame.actor+' / '+frame.kind+' / '+frame.code);const audit=story.audit.filter(a=>a.seq===frame.seq);text('observer',audit.length?'A06 仅旁路观察：'+audit[0].observed_code+'；统一结果：'+frame.code:'此事件由统一引擎处理；旁路不接管确认或回执。');text('raw',JSON.stringify(frame,null,2));}
+function change(fn){const focused=document.activeElement;fn();render();if(focused?.disabled)$('content').focus();}
+DATA.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.title;b.addEventListener('click',()=>change(()=>{scenario=i;index=0;}));$('nav').append(b);});
+$('prev').addEventListener('click',()=>change(()=>{index=Math.max(0,index-1);}));$('next').addEventListener('click',()=>change(()=>{index=Math.min(DATA[scenario].frames.length-1,index+1);}));$('reset').addEventListener('click',()=>change(()=>{index=0;}));$('seek').addEventListener('input',e=>change(()=>{index=Number(e.target.value);}));render();
+</script></html>

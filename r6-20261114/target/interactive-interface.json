@@ -1,0 +1,135 @@
+{
+  "interface_version": "pendant-local-http/0.1",
+  "status": "LOCAL_SYNTHETIC_INTEGRATION_EXPERIMENT_NOT_PRODUCTION_API",
+  "revision": "state-consistency-r6",
+  "presentation_contract": {
+    "current_context": "selected actor + selected route + explicitly selected proposal_id",
+    "current_receipt_join": "message.proposal_id == proposal.proposal_id AND message.sender == proposal.actor AND message.recipient == proposal.recipient; never last-message fallback",
+    "unsubmitted": "message_id absent; saved/received/presented all false even if historical messages exist",
+    "history": "separate view-only selector shows message_id, original proposal_id, sender, recipient and route; not an implicit operation target",
+    "switch_and_restart": "actor/route selections are independent; client/server restart reconstructs correlation from SQLite IDs, not old receipt flags"
+  },
+  "bind": "127.0.0.1 only",
+  "envelope": {
+    "scope": "SYNTHETIC_ONLY",
+    "protocol_version": "pendant-sim/0.1",
+    "kind": "existing core kind",
+    "actor": "FIC-D-A or FIC-D-B"
+  },
+  "get_state": {
+    "method": "GET",
+    "path": "/api/state",
+    "response_fields": [
+      "interface_version",
+      "levels",
+      "state",
+      "backend",
+      "catalogs",
+      "last_event",
+      "safety"
+    ]
+  },
+  "dispatch": {
+    "method": "POST",
+    "path": "/api/event",
+    "body": {
+      "domain": "unified_simulation or local_sqlite",
+      "event": "existing versioned envelope"
+    },
+    "response_fields": [
+      "seq",
+      "domain",
+      "event",
+      "code",
+      "payload",
+      "state",
+      "backend",
+      "safety"
+    ]
+  },
+  "domains": {
+    "unified_simulation": "Original engine owns pairing, consent, last-synced grants, encounters, nearby messages, turntable. RAM only.",
+    "local_sqlite": "Copied A06 Store owns cloud preview/confirm/query/deliver/present. Actual loopback HTTP and local SQLite; all identities and content fictional. Does not create duplicate core cloud messages."
+  },
+  "field_adapter": {
+    "message_preview": {
+      "route": "cloud_simulated",
+      "candidate": "FIC-CANDIDATE-HELLO",
+      "idempotency_key": "explicit FIC- key; forwarded to A06; recipient/content resolved from fixed candidate"
+    },
+    "message_confirm": {
+      "proposal_id": "from returned payload",
+      "revision": "from returned payload",
+      "digest": "from returned payload",
+      "challenge": "from returned payload",
+      "input": "physical_button; mapped to A06 fixture token, NEVER real hardware proof"
+    },
+    "deliver_or_present": {
+      "actor": "FIC-D-B",
+      "message_id": "from returned payload"
+    },
+    "message_query": {
+      "actor": "FIC-D-A",
+      "proposal_id": "original returned ID"
+    }
+  },
+  "message_cancel": {
+    "domain": "local_sqlite or unified_simulation",
+    "proposal_id": "explicit current proposal ID",
+    "not_submitted": "CANCELLED_NOT_SENT; future confirmation and old-key replay cannot commit",
+    "already_submitted": "ALREADY_SUBMITTED_QUERY_ONLY; does not undo a commit"
+  },
+  "wrapper_errors": {
+    "400": "INVALID_SYNTHETIC_REQUEST",
+    "413": "LOCAL_BODY_TOO_LARGE",
+    "408": "LOCAL_REQUEST_TIMEOUT",
+    "503": "LOCAL_STORE_UNAVAILABLE or LOCAL_SAFETY_UNAVAILABLE; restrictive intent may already be applied; inspect safety + original IDs, never auto resend"
+  },
+  "local_request_experiments": {
+    "max_body_bytes": 65536,
+    "body_timeout_seconds": 2,
+    "max_nesting_depth": 32,
+    "product_protocol_limits_frozen": false
+  },
+  "network": "RAM keeps observed intent; durable sidecar orders network/policy/cancel/reset transitions; SQLite mirrors atomically before any current cloud mutation, with RAM+SQL conservative online gate",
+  "permission_gate": "local_sqlite actions require unified simulated bindings and last-synced message grants; current authority/local switches checked before new actions",
+  "receipts": [
+    "COMMITTED_SIMULATED = local SQLite message row",
+    "RECIPIENT_PERSISTED_SIMULATED = local SQLite recipient receipt",
+    "PRESENTED_SIMULATED_NOT_HUMAN_READ = separate local receipt"
+  ],
+  "reset": "Fresh unbound/offline RAM, retained durable policy restrictions, all pending cloud previews invalidated via durable reset barrier; committed messages/receipts retained",
+  "levels": {
+    "http": "ACTUAL_LOCAL_LOOPBACK",
+    "business": "SYNTHETIC_ONLY",
+    "production_server": "NOT_CONNECTED",
+    "physical_devices": "NOT_TESTED"
+  },
+  "experiments": {
+    "proposal_ttl_ms": 20000,
+    "sender_disconnect_requires_fresh_preview": true,
+    "business_intent_id_replacement": "UNDECIDED"
+  },
+  "a08_adapter_contract": "Use controller(adapter).send with dispatch(envelope); adapter is a fetch transport to this endpoint, NOT A08.create() subset state. No A08 standalone engine is authoritative here.",
+  "provisioning": "A09 validation imports fictional 11-track descriptors only; no factory-ready hardware attestations are made",
+  "provisioned_nfc_place": {
+    "domain": "unified_simulation",
+    "event_kind": "provisioned_nfc_place",
+    "actor": "FIC-D-A",
+    "uid_fixture": "exact fictional UID from GET /api/state catalogs[FIC-D-A][].source_uid",
+    "translation": "A09-pinned UID -> FIC tag -> existing core record/place; unknown UID or wrong actor rejected"
+  },
+  "assets": "A10 SVG selected from canonical state; copied originals kept; track label is a derived overlay so asset sample title is not presented as actual track",
+  "acceptance": "FIX_CANDIDATE_LOCAL_REGRESSION_PASS_INDEPENDENT_QA_RECHECK_PENDING",
+  "safety_contract": {
+    "storage": "db-path.safety.json + transactional gateway_safety ledger; preserve together",
+    "pending": "explicit pending_reconciliation + cloud_writes_blocked; backend rows may be stale while pending",
+    "recovery": "ordered state transitions only; no queued sends or receipts",
+    "sender_online": "both current RAM and SQLite must permit a new commit",
+    "cancel": "durable before SQLite; owner checked; committed result is query-only",
+    "restart": "unbound/offline default, durable policy restore, pending previews invalidated before fresh explicit operation",
+    "ownership": "one gateway process owns one DB/sidecar pair",
+    "sqlite_busy_timeout_seconds": 0.25,
+    "physical_power_loss": "NOT_TESTED"
+  }
+}

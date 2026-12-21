@@ -1,0 +1,31 @@
+{
+  "scope": "INTERFACE_PREPARATION_ONLY",
+  "A08_SQLite_status_as_relayed": "Coordinator reports cleanup-fix formal9/9 exit0 no warning or cleanup error; exact fixed cleanup ZIP and independent QA still awaited. This prep did not run it.",
+  "SQLite_source_files_not_copied": true,
+  "SQLite_imported_or_executed": false,
+  "current_repository": "MemoryPairingFixture injected explicitly; no disk/browser storage",
+  "current_core_identity_store": "Unchanged r18 auth/qualification SQLite, not the A08 video repository",
+  "contract": "video_repository_contract.PairingRepository",
+  "required_before_persistent_enable": [
+    "Owner formal SQLite rerun and independent acceptance of exact fixed input",
+    "Adapter must use current unified server qualification/session, never FicAuthority.login_fixture",
+    "Repository execute must atomically include one-time invite consumption, pair creation/change and original request receipt",
+    "Current A08 SQLite repository has no execute/query_request/list_pairs seam or repository instance epoch; these require explicit implementation/migration",
+    "Current A08 pairs lack revision; new frame capability checks pair revision and current policy fact",
+    "Map Principal(account,device), invite format FICPAIR1:32hex, session binding and source schema explicitly; no silent incompatible wire substitution",
+    "Recheck frame authorization, expiry, logout/reauth, device owner and policy withdrawal for every frame",
+    "New-process durable pair/choice/revoke/receipt tests and atomic fault tests must execute on the actual approved repository",
+    "No raw invite/handle/session secret persistence beyond the approved hash/metadata design"
+  ],
+  "not_claimed": [
+    "Server video durability",
+    "Native page reload proof",
+    "Real video/camera/stream/cache security",
+    "Physical pairing or device-possession proof",
+    "Final general friendship/directionality policy"
+  ],
+  "A08_cleanup_exact_source_SHA": "eabe133657444d3d23b60c81018c113209151991536f6be8f557df36644b7cfd",
+  "A08_cleanup_owner_evidence_SHA": "468bb0b7fa8e52174b0708982d223ca5df10828b04c73cff78326b2cd244afc0",
+  "A08_SQLite_independent_QA": "PENDING",
+  "view_teardown_scope": "Child disposal removes listeners/subscription/RAF and drops late results. Parent authenticated session and pair rights stay intact; no fine-grained server playback-session revocation is claimed."
+}

@@ -1,0 +1,142 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "protocol_version": "pendant-sim/0.1",
+  "status": "LOCAL_INTERFACE_NOT_PRODUCTION_PROTOCOL",
+  "input": {
+    "required": [
+      "scope",
+      "protocol_version",
+      "kind",
+      "actor"
+    ],
+    "actor_fixture_ids": [
+      "FIC-D-A",
+      "FIC-D-B"
+    ]
+  },
+  "output": {
+    "required": [
+      "seq",
+      "event",
+      "code",
+      "payload",
+      "state"
+    ]
+  },
+  "flow": [
+    "boot",
+    "app_auth",
+    "pair_begin",
+    "pair_confirm",
+    "sync",
+    "record",
+    "nearby",
+    "encounter",
+    "message_preview",
+    "message_confirm",
+    "deliver",
+    "present"
+  ],
+  "physical_input": "physical_button",
+  "touch_enabled": false,
+  "routes": [
+    "cloud_simulated",
+    "nearby_ble_simulated"
+  ],
+  "cloud_offline": "OFFLINE_NOT_QUEUED; reconnect never sends",
+  "revision": "expression-slice-r8",
+  "receipt_presentation": "current receipt panel joins selected actor+route+proposal_id to its exact message; no fallback to latest historical message; separate read-only historical message panel exposes message_id and original proposal_id",
+  "interactive_entry": {
+    "command": "run.cmd serve --port 8768",
+    "url": "http://127.0.0.1:8768/",
+    "interface_file": "interactive-interface.json",
+    "backend": "copied A06 SQLite Store executes actual local cloud-message transactions behind our loopback HTTP adapter",
+    "ui": "copied A08 controller(adapter).send plus HTTP adapter; standalone A08 create() subset never invoked",
+    "media": "copied A09 validator imports synthetic UID/track descriptors; A10 SVG selected/derived by canonical state",
+    "limits": "no production server, identity proof, physical device or media decoding; original core RAM messages and local SQLite messages are separate domains"
+  },
+  "observer_failure_isolation": "canonical business result always returned once; observer ERROR/MISMATCH retained in audit; no rollback, retry or fabricated observer success",
+  "optional_integration_candidate": {
+    "entry": "run.cmd integration",
+    "view": "candidate.html",
+    "canonical_engine": "core.UnifiedSim unchanged from bx40-r2",
+    "a06": "a06-python-adapter/0.1.0 copied unmodified; network/offline-preview observer ONLY, no authority",
+    "a08": "style.css copied unmodified; new read-only projection from unified snapshots",
+    "not_integrated": [
+      "A06 fixture grant/receipt extensions",
+      "A06 online authority or confirmation",
+      "A08 app/product/timing handlers",
+      "A08 activity/photo ACL or privacy backend"
+    ],
+    "baseline_output_equivalence": "all 134 canonical frames across 7 scenarios compared exactly",
+    "reconnect_rule": "same explicit local experiment; no production new-intent decision"
+  },
+  "cloud_preview_disconnect_experiment": {
+    "classification": "LOCAL_EXPERIMENT_NOT_FROZEN_PRODUCT_DECISION",
+    "trigger": "sender online -> offline before submission",
+    "effect": "all sender pending cloud previews become NEEDS_NEW_PREVIEW immediately",
+    "reconnect": "does not restore eligibility; explicit fresh preview and physical confirmation required",
+    "offline_confirm": "OFFLINE_NOT_QUEUED; no message or executable queue",
+    "after_reconnect_old_confirm": "NEW_PREVIEW_REQUIRED",
+    "unchanged": [
+      "already submitted or commit_unknown messages query original result",
+      "receiver disconnect does not invalidate sender preview",
+      "nearby_ble_simulated preview independent of cloud availability"
+    ],
+    "intent_id_policy": "UNDECIDED_NOT_IMPLEMENTED; new proposal ID is a local preview token, not a production business intent decision"
+  },
+  "confirmation_binding": [
+    "actor",
+    "proposal_id",
+    "revision",
+    "digest",
+    "challenge",
+    "policy_revision",
+    "route",
+    "recipient",
+    "content",
+    "expires_ms"
+  ],
+  "receipt_layers": [
+    "TRANSPORT_ACCEPTED_SIMULATED",
+    "COMMITTED_SIMULATED",
+    "RECIPIENT_PERSISTED_SIMULATED",
+    "PRESENTED_SIMULATED_NOT_HUMAN_READ"
+  ],
+  "adapters": {
+    "app_identity": "fixture-only principal assertion",
+    "pairing": "fixture-only challenge and physical-button event",
+    "turntable": "copied unmodified Python engine",
+    "friend_policy": "in-memory authority + per-device last-synced snapshots",
+    "cloud": "in-memory commit/delivery/query",
+    "ble": "explicit nearby fixture edge + in-memory delivery",
+    "voice": "prewritten fictional candidate ID only; no ASR",
+    "media": "descriptors only; no audio/video bytes",
+    "diagnostics": "metadata-only experiment; no recording/upload"
+  },
+  "product_undecided": {
+    "recording_retention_days": null,
+    "bt_no_connection_timeout_ms": null,
+    "disconnect_record_resume": null,
+    "album_exit_photo_policy": null
+  },
+  "experiments": {
+    "bt_no_connection_timeout_ms": 5000,
+    "record_resolve_ms": 120,
+    "proposal_ttl_ms": 20000,
+    "disconnect_record_resume": "STOP_WAIT_EXPLICIT_RECORD_EXPERIMENT"
+  },
+  "never_claim": [
+    "real authentication",
+    "cryptographic protocol verified",
+    "real network delivery",
+    "real persistent storage",
+    "hardware verified",
+    "browser visual verified without actual inspection"
+  ],
+  "acceptance": "R8_EXPERIMENTAL_SLICE_PENDING_INDEPENDENT_QA",
+  "local_gateway_safety": "interactive-interface.json safety_contract; local experiment, not production protocol",
+  "r7_isolation": "Separate r7 directory/ZIP only; frozen r6 outputs untouched",
+  "expression_review": "R8-REVIEW.md",
+  "expression_contract": "expression-interface.json"
+}

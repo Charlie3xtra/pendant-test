@@ -1,0 +1,17 @@
+{
+  "adapter_version": "a06-localhost/0.2.0",
+  "source_reference": "pendant-sim/0.1 a06-a08-integration-r3",
+  "status": "SYNTHETIC_LOCALHOST_ONLY_NOT_INTEGRATED",
+  "transport": "POST /event; 127.0.0.1 only; no TLS or real authentication",
+  "input_required": ["scope", "protocol_version", "kind", "actor"],
+  "output_required": ["seq", "event", "code", "payload", "state"],
+  "kinds": ["network", "policy_fixture", "message_preview", "message_confirm", "message_query", "deliver", "present"],
+  "local_extensions": ["policy_fixture", "fixture_confirmation", "idempotency_key"],
+  "synthetic_confirmation": "FIC-PHYSICAL-EVENT-NOT-REAL-PROOF",
+  "expiry_ms": 20000,
+  "expiry_status": "R3_EXPERIMENT_NOT_PRODUCT_DEFAULT",
+  "receipt_scope": "LOCAL_SQLITE_FIXTURE_ONLY_NOT_REAL_RECIPIENT_STORAGE",
+  "real_authentication": false,
+  "error_contract": {"invalid_request": 400, "request_timeout": 408, "body_too_large": 413, "store_unavailable": 503},
+  "production_ready": false
+}

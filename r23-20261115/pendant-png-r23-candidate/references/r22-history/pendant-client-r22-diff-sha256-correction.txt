@@ -1,0 +1,8 @@
+r22 diff 摘要元数据更正（不修改冻结包或源码）
+
+固定ZIP仍为9dd12760d2ccc184fc325e07c408977ea48be3d60317b8e9e32a7d1db372ee04。
+原交接/source-delta/replay的runtime_diff_sha256=483d8733b789c46d746b1a1fd056c4fb1625c3c164da70887462e00d105a4e23 是写盘前文本摘要，误作文件摘要。Windows write_text换行序列化后，冻结包内及外部pendant-client-r22-runtime-diff.patch实际文件SHA256均为d2849b256ab63cbd337b6bb36f76d652aa9e24f88ec9dae93aa9f911f9704594，且两者逐字节相同。冻结ZIP的SHA256SUMS.txt已正确记录实际文件摘要，605项源码清单的核对不受此元数据错误影响。
+
+另附pendant-client-r22-runtime-diff-canonical.patch，UTF-8/LF规范化审阅差异，SHA256 2245411605e45b21b3d5bd7dd0af2006e3eca1675328d7f03c7ce26c17564842。此文件仅规范化换行以便阅读，不替换冻结包内文件，也不充作完整字节重建凭证；逐文件精确字节摘要在本更正JSON及原固定清单中。
+
+原r22包、运行时代码、原交接和已上传备份均保留原字节。没有重打包、改变行为、运行新测试或重复审批调用。本更正只修正交接中的diff摘要标注，原独立集成QA待验状态保持。

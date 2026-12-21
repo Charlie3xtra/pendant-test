@@ -1,0 +1,43 @@
+{
+  "base_sha256": "d8d88ce92cb184dad72e749894e2dc153b1811ee5d64ad702c094a4f77f49d70",
+  "existing_runtime_files_changed": [],
+  "existing_nonmanifest_files_changed": [
+    "README.md"
+  ],
+  "new_runtime_sources": {
+    "RECORD-MAPPING-INTERFACE.json": {
+      "sha256": "4151f82fdb2851a95c44168375c53fbd7ea40be94807b3d81756989403d5a3f9",
+      "bytes": 1960
+    },
+    "RECORD-MAPPING-PROFILE.json": {
+      "sha256": "5b95d7e7e1040e902047d809f5c2c7b95a36a8ef21ccb497cc24c3d3efd54039",
+      "bytes": 498
+    },
+    "portable_record_mapping_slice.py": {
+      "sha256": "9f5c0534684685264ec8f42a23b0920d70e5e2f77c6990775247441311c34bdb",
+      "bytes": 15978
+    },
+    "record_mapping_bridge.py": {
+      "sha256": "a292b235a5dad1fc15de9d0032b65e9f1a3911ec67811dd6e8721a02ce37fca3",
+      "bytes": 11150
+    },
+    "record_mapping_process.py": {
+      "sha256": "066d11e4d4d764627ff6efcbfe3df0eeb25a3401318f303c2bebde346e58caf5",
+      "bytes": 3795
+    },
+    "record_mapping_service.py": {
+      "sha256": "8bb391a7569cd9296a3c2b6a8e3730b18656fd9e3cac76d9575907c7d8cbfb73",
+      "bytes": 4455
+    },
+    "run_record_mapping_validation.py": {
+      "sha256": "a4ececd9cb3acbb77d4846bef16a1b2cac3b7c268673488035cf6b230069a2a2",
+      "bytes": 1650
+    },
+    "vendor/turntable_mapping_f805/mapping.py": {
+      "sha256": "87085b807cfd7126cbd0d217f889a94f6661b23dbb176fd00070e0124d617da0",
+      "bytes": 14093
+    }
+  },
+  "runtime_diff_sha256": "aa8588774dacc6647443d79da9dfcc6bb43b355357444691f911cfc68ab8b002",
+  "module_vendor_bytes_unmodified": true
+}

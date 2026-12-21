@@ -1,0 +1,26 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "pendant-record-mapping-slice-http/0.1",
+  "candidate": "r24_additive_authenticated_descriptor_slice",
+  "independent_integration_QA": "PENDING",
+  "module_QA": "PASS_DECLARED_SCOPE_F805_FIXED_INPUT",
+  "state": "GET /api/record-mapping/state; no query; current qualified A/B owner and active device required",
+  "command": "POST /api/record-mapping/commands",
+  "exact_top_fields": ["scope", "protocol_version", "request_id", "op", "fields"],
+  "operations": {
+    "record.resolve.synthetic": ["tag"],
+    "record.complete.synthetic": ["resolution_id"],
+    "record.remove.synthetic": [],
+    "record.bluetooth.synthetic": ["connected"]
+  },
+  "original_query": "GET /api/record-mapping/request?request_id=FIC-...",
+  "authority": "server profile derives friend and device from current authenticated owner; no caller actor/friend/maintainer fields",
+  "resolution_binding": ["current account", "current auth session", "device control revision", "process-local handle", "placement generation", "catalog revision", "record/track/tag", "content/resource/version"],
+  "history": "body hash conflict409; duplicate and query never restore a resolution; unknown query is not proof no call occurred; no auto resend or positive queue",
+  "maintenance": "owned process private stdin fixture control only; no public maintenance API or new friend self-edit rights",
+  "storage": "new own FIC mapping SQLite and root, bound to core/profile/instance; per-friend catalog update CAS; no global cross-database atomicity claim",
+  "legacy_playback_engine_replaced": false,
+  "real_playback_or_media": false,
+  "special": "SPECIAL_UNSPECIFIED, null content/resource, version0, no automatic trigger",
+  "not_implemented": ["full legacy playback bridge", "record UI/client SDK", "authenticated production maintenance", "real music/device/NFC/BT/audio", "special content or trigger", "physical power-loss/storage rollback guarantees"]
+}

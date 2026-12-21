@@ -1,0 +1,74 @@
+{
+  "round": "r12-20261114",
+  "verification_timestamp": "2026-11-14T20:57:10+08:00",
+  "run1_official": {
+    "unit": "r12-album-contract",
+    "result": "FAIL",
+    "checks": 0,
+    "exit_code": 1,
+    "classification": "PACKAGE_ENVIRONMENT_DEFECT_NOT_SECURITY_REFUSAL",
+    "root_cause": "provision_bridge.DEFAULT_NODE is a hardcoded Windows path (C:\\Users\\Charlie\\...\\node.exe); on Linux node_path() raises ValueError('Existing Node 20+ required') before check #1 runs",
+    "source_modified": false,
+    "evidence_dir": "/home/user/Projects/pendant-test/r12-20261114/evidence-run1-failed"
+  },
+  "run2_diagnostic": {
+    "unit": "r12-album-diag",
+    "result": "PASS",
+    "checks": 39,
+    "exit_code": 0,
+    "note": "same script/package, documented env override PENDANT_SIM_NODE=/usr/bin/node; no source or assertion change",
+    "evidence_dir": "/home/user/Projects/pendant-test/r12-20261114/evidence-run2-node-override"
+  },
+  "unit_state_after": "inactive (both), NOT_LOADED (collected)",
+  "child_pids": [
+    2358686,
+    2358741
+  ],
+  "child_pid_state": {
+    "2358686": "EXITED",
+    "2358741": "EXITED"
+  },
+  "ports_used": [
+    37819,
+    38253
+  ],
+  "per_port_release_state": {
+    "37819": "RELEASED",
+    "38253": "RELEASED"
+  },
+  "all_ports_released": true,
+  "all_children_exited": true,
+  "residue_processes": "NONE",
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": [],
+  "cleanup_scope": "ONLY_THIS_ROUND_CHILD_PROCESSES_AND_TRANSIENT_UNITS",
+  "artifacts_deleted": false,
+  "note": "Only this round's own subprocesses and transient units were stopped. Remote package, both evidence sets, DB and sidecar are RETAINED."
+}

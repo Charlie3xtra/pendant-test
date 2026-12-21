@@ -1,0 +1,69 @@
+{
+  "contract_sha256": "c5d5c17d315025dfa17cfd624638adae6bd6eeb0635f797d20b7733c035b7692",
+  "fixed_SUT_sha256": "40c0e2a0b3f965cea30c6b6670436c359449dcc04639f62ad62d48e7a7666286",
+  "review_mode": "STATIC_READONLY_SOURCE_PIN_AST_AND_STDLIB_BYTECODE",
+  "read_only_dependency_inventory_can_be_planned": true,
+  "current_package_ready_for_launch_level_server_preflight": false,
+  "native_Linux_execution_performed": false,
+  "server_dispatch_performed": false,
+  "author_tests_executed": false,
+  "SUT_executed": false,
+  "actual_unified_HTTP": 0,
+  "actual_provider_HTTP": 0,
+  "browser_launches": 0,
+  "findings": [
+    {
+      "id": "P1-LINUX-PROBE-EXCEPTION",
+      "priority": 1,
+      "status": "STATIC_CODE_DEFECT_NATIVE_LINUX_NOT_EXECUTED",
+      "file": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-14\\smart-pendant-blackbox-qa\\outputs\\r28-portable-off-contract-static-review-01\\inputs\\guarded_off_process.py",
+      "line": 12,
+      "title": "Linux import guard converts a normal missing-module platform probe into an uncaught base ImportError",
+      "evidence": [
+        "Guard blocks msvcrt on Linux and explicitly raises ImportError.",
+        "Required CPython3.14.10 stdlib subprocess bytecode imports msvcrt at source line71 and catches only ModuleNotFoundError at72.",
+        "asyncio package imports asyncio.subprocess, which imports stdlib subprocess. Guard is installed before import asyncio."
+      ],
+      "effect": "In a fresh stock Linux process when subprocess is not already preloaded, normal asyncio import is stopped before the fixed OFF SUT starts. The contract must not depend on sitecustomize/preloading to evade its own guard. Even merely changing the exception subclass still leaves blocked_import_attempts nonempty and the later no-attempt assertion failing; expected missing-platform probes must be distinguished from forbidden modules actually loading.",
+      "recommendation": "Publish a new wrapper revision, keep the fixed r28 SUT unchanged, permit ordinary missing-platform probing while still refusing loaded Windows-only/r8 modules, then obtain native Linux evidence only after explicit dependency preflight."
+    },
+    {
+      "id": "P2-FAILURE-REPORT-FINALLY",
+      "priority": 2,
+      "status": "STATIC_CONDITIONAL_FAILURE_PATH_DEFECT_NOT_RUNTIME_REPRODUCED",
+      "file": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-14\\smart-pendant-blackbox-qa\\outputs\\r28-portable-off-contract-static-review-01\\inputs\\run_portable_off_contract.py",
+      "line": 88,
+      "report_write_line": 92,
+      "title": "A timeout/error during terminate fallback can bypass final failure report and channel cleanup",
+      "evidence": [
+        "The except handler in finally calls proc.terminate(); proc.wait(timeout=5) without its own exception guard.",
+        "portable-off-report.json is written later in that same finally, so a second TimeoutExpired/OS error escapes before report persistence.",
+        "When stop fails before closing pipes, the fallback closes errfile only; it does not guarantee stdin/stdout closure or reader join."
+      ],
+      "effect": "The documented failure-evidence/owned-cleanup path is incomplete. This does not require a hard real-time or arbitrary-kernel-kill guarantee; it requires preserving failure evidence even when stop/terminate/wait fails.",
+      "recommendation": "Contain each bounded cleanup failure, close owned channels/join the reader best-effort, and persist a minimal failure report from an outer protected finally before returning failure. No signal-by-name or unrelated process operations."
+    }
+  ],
+  "observations": [
+    {
+      "id": "O1",
+      "title": "Event-loop trap scope is narrow",
+      "detail": "Replacing asyncio.new_event_loop only covers that exported alias. CPython asyncio.Runner uses asyncio.events.new_event_loop; the frozen old Fake path calls asyncio.run. An empty loop_creation_attempts log must mean no calls to the guarded HTTP-bridge alias, not that the whole application created no event loop or Windows author runs never loaded/used Proactor."
+    },
+    {
+      "id": "O2",
+      "title": "Dependency provenance is historical, not current",
+      "detail": "The attached Linux Node24.22.1 record and its original archive/member hashes are consistent. It records no Python version; current Linux CPython3.14.x/stdlib and Node remain unverified. Missing dependencies must block; no install, fallback version or dispatch is authorized."
+    },
+    {
+      "id": "O3",
+      "title": "Expected counts are explicit, not independently executed",
+      "detail": "SOURCE-PIN and README agree: 45 Python +19 frozen DOM=64 assertions;31+43=74 unified HTTP;provider0. Static source expansion is consistent. These are expected/author counts only. No author contract, Windows rerun, SUT, provider or native Linux process was executed during this review."
+    },
+    {
+      "id": "O4",
+      "title": "Owned process wording should separate dependency probe",
+      "detail": "The coordinator also runs node --version. README one Node refers to the DOM test process; a complete process audit should list the version-probe subprocess separately. subprocess.run itself waits for it."
+    }
+  ]
+}

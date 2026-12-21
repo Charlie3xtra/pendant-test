@@ -1,0 +1,6 @@
+Running as unit: r26-thumbnail-validation.service
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 16.145s
+             CPU time consumed: 11.901s
+                   Memory peak: 38.6M (swap: 0B)

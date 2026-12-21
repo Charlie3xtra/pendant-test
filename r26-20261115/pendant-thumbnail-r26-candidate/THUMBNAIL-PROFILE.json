@@ -1,0 +1,13 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "pendant-thumbnail-r26/0.1",
+  "source_semantic_profile": "OPAQUE_NO_ANCILLARY_V1",
+  "max_width": 64,
+  "max_height": 64,
+  "max_cache_entries": 32,
+  "algorithm": "NEAREST_TOP_LEFT_ASPECT_FLOOR_RGB8_V1",
+  "upscale": false,
+  "cache": "PRIVATE_PROCESS_MEMORY_LRU_NOT_AUTHORITY",
+  "production_defaults": false,
+  "EXIF_processing": false
+}

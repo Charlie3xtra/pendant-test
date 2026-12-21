@@ -1,0 +1,85 @@
+"""Explicit test double. No file, SQL, browser storage or durable repository."""
+from copy import deepcopy
+import secrets,threading
+from identity_service import IdentityError
+
+def unavailable():
+    raise IdentityError(403, 'PAIRING_VIDEO_NOT_AVAILABLE')
+
+class MemoryPairingFixture:
+    repository_kind = 'INJECTED_MEMORY_TEST_FAKE'
+    durability_accepted = False
+
+    def __init__(self):
+        self.epoch='FIC-PV-REPO-'+secrets.token_hex(16)
+        self.lock=threading.RLock()
+        self.invites={};self.pairs={};self.links={};self.requests={}
+        self.before_commit=None  # Owned test checkpoint, never an HTTP operation.
+
+    def execute(self,owner,rid,body_sha256,action):
+        with self.lock:
+            old=self.requests.get((owner,rid))
+            if old:
+                if old['body_sha256']!=body_sha256:raise IdentityError(409,'ORIGINAL_REQUEST_BODY_CONFLICT')
+                return old['status'],deepcopy(old['result']),True
+            snapshot=deepcopy((self.invites,self.pairs,self.links))
+            try:
+                try:status,result=action()
+                except IdentityError as error:
+                    self.invites,self.pairs,self.links=deepcopy(snapshot)
+                    status,result=error.status,dict(code=error.code)
+                if self.before_commit:self.before_commit()
+                self.requests[(owner,rid)]=dict(body_sha256=body_sha256,status=status,result=deepcopy(result))
+                return status,deepcopy(result),False
+            except BaseException:
+                self.invites,self.pairs,self.links=snapshot
+                raise
+
+    def query_request(self,owner,rid):
+        with self.lock:return deepcopy(self.requests.get((owner,rid)))
+
+    def make_invite(self,token_hash,creator,target,expires,policy):
+        with self.lock:
+            if token_hash in self.invites:raise IdentityError(409,'FIC_RANDOM_COLLISION')
+            self.invites[token_hash]=dict(creator=creator,target=target,expires=expires,used=False,policy=deepcopy(policy))
+
+    def accept(self,token_hash,target,now,pair_id,eligible,policy_current):
+        with self.lock:
+            invite=self.invites.get(token_hash)
+            if not invite or invite['used'] or now>=invite['expires'] or invite['target']!=target or not eligible(invite['creator']) or not eligible(target) or not policy_current(invite['creator'],target,invite['policy']):unavailable()
+            if pair_id in self.pairs:raise IdentityError(409,'FIC_RANDOM_COLLISION')
+            self.pairs[pair_id]=dict(id=pair_id,creator=invite['creator'],target=target,choice=None,revoked=False,revision=1,policy=deepcopy(invite['policy']))
+            invite['used']=True
+            return pair_id
+
+    def get_pair(self,pair_id):
+        with self.lock:return deepcopy(self.pairs.get(pair_id))
+
+    def list_pairs(self):
+        with self.lock:return deepcopy(list(self.pairs.values()))
+
+    @staticmethod
+    def owns(pair,principal):
+        return pair and not pair['revoked'] and principal in (pair['creator'],pair['target'])
+
+    def select(self,pair_id,principal,choice):
+        with self.lock:
+            pair=self.pairs.get(pair_id)
+            if not self.owns(pair,principal) or choice not in ('PLAY','SKIP'):unavailable()
+            pair['choice']=choice;pair['revision']+=1
+
+    def revoke(self,pair_id,principal):
+        with self.lock:
+            pair=self.pairs.get(pair_id)
+            if not self.owns(pair,principal):unavailable()
+            pair['revoked']=True;pair['revision']+=1
+
+    def put_link(self,token_hash,pair_id,principal,session_binding,expires,pair_revision):
+        with self.lock:
+            pair=self.pairs.get(pair_id)
+            if not self.owns(pair,principal) or pair['choice'] is None or pair['revision']!=pair_revision:unavailable()
+            if token_hash in self.links:raise IdentityError(409,'FIC_RANDOM_COLLISION')
+            self.links[token_hash]=dict(pair_id=pair_id,principal=principal,session_binding=session_binding,expires=expires,pair_revision=pair_revision)
+
+    def get_link(self,token_hash):
+        with self.lock:return deepcopy(self.links.get(token_hash))

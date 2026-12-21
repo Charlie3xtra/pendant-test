@@ -1,0 +1,14 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "pendant-software-lab-http/0.1",
+  "retention_mode": "plan",
+  "voice_limits": {
+    "session_seconds": 2,
+    "stage_timeout_seconds": 0.05,
+    "max_attempts_per_stage": 1,
+    "max_provider_calls": 3
+  },
+  "retention_worker": {"retry_ms": 1000, "lease_ms": 30000},
+  "sqlite_busy_timeout_ms": 250,
+  "not_production_defaults": true
+}

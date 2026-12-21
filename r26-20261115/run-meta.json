@@ -1,0 +1,89 @@
+{
+  "round": "r26-20261115",
+  "unit": "r26-thumbnail-validation",
+  "argv": [
+    "python3.14",
+    "-B",
+    "-W",
+    "error::ResourceWarning",
+    "/home/user/Projects/pendant-test/r26-20261115/pendant-thumbnail-r26-candidate/run_thumbnail_validation.py",
+    "--out",
+    "/home/user/Projects/pendant-test/r26-20261115/evidence"
+  ],
+  "cwd": "/home/user/Projects/pendant-test/r26-20261115/pendant-thumbnail-r26-candidate",
+  "interpreter": "/usr/bin/python3.14",
+  "python_version": "3.14.7",
+  "exit_code": 0,
+  "duration_s": 16.37,
+  "deadline_seconds": 1800,
+  "timed_out": false,
+  "started_at": "2026-11-15T17:58:55+08:00",
+  "finished_at": "2026-11-15T17:59:12+08:00",
+  "supervision": {
+    "whole_job_timeout_in_entry": false,
+    "external_guard": "systemd-run --user RuntimeMaxSec=1800 + KillMode=control-group",
+    "MemoryMax": "512M",
+    "MemoryHigh": "384M",
+    "CPUQuota": "100%",
+    "TasksMax": 128,
+    "LimitNOFILE": 4096,
+    "instances": 1,
+    "cleanup_not_inferred_from_timeout": true
+  },
+  "expected": {
+    "result": "PASS",
+    "entry_exit_code": 0,
+    "groups_passed": 8,
+    "checks_total": 244,
+    "actual_HTTP": 241,
+    "source_unchanged": true,
+    "normal_service_lifecycles_wait_exit0": 3,
+    "R26_lifecycles": 2,
+    "new_owned_R25_negative_fixture_preparation_lifecycles": 1,
+    "expected_rejected_startups_exit1": 2,
+    "negative_errors": [
+      "EXACT_EXPLICIT_R26_THUMBNAIL_PROFILE_REQUIRED",
+      "R26_NEW_CORE_REQUIRED_NO_R25_ADOPTION"
+    ]
+  },
+  "qa_independent_counts_not_this_run": {
+    "groups": 8,
+    "checks": 792,
+    "HTTP": 351
+  },
+  "source_files_hashed": 825,
+  "source_stable": true,
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": [],
+  "new_loopback_listeners": [],
+  "unit_state": "ActiveState=inactive\nSubState=dead\nResult=success\nNRestarts=0\nExecMainCode=0\nExecMainStatus=0",
+  "post_processes": "NONE",
+  "post_children": "NONE"
+}

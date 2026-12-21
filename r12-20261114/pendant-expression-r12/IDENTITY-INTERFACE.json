@@ -1,0 +1,32 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "revision": "account-device-auth-r11",
+  "interface_version": "pendant-account-device-http/0.1",
+  "server": "account_device_service.server(db, port=0, provision=None, config=IdentityConfig(log_retention_days, session_ttl_seconds), clock=None)",
+  "fixture_process": "python -B account_process_fixture.py NEW_OWN_FIC_DB; stdin STOP closes only that process; explicit test config 14 days / 600 seconds",
+  "cli": "python -B run.py serve --port 8771 --db NEW_OWN_FIC_DB --log-retention-days 14 --session-ttl-seconds 600",
+  "credential_adapter": "LOCAL_FIC_PREPROVISIONED_PASSWORDS_NOT_PRODUCTION_IDENTITY",
+  "public_test_accounts": {
+    "FIC-U-A": "FIC-PASSWORD-A-ONLY-LOCAL-EXPERIMENT",
+    "FIC-U-B": "FIC-PASSWORD-B-ONLY-LOCAL-EXPERIMENT"
+  },
+  "configuration": {"log_retention_days": "explicit integer 14..30, no production default", "session_ttl_seconds": "explicit local-test integer 30..86400, not a user production-session decision"},
+  "public": ["GET /", "GET /identity-client.js", "GET /health", "POST /api/identity/login exact {scope,account_id,password}"],
+  "session_transport": "Exactly one Authorization: Bearer header; token lookup ID plus random verifier; no URL/body/cookie token accepted; raw token/password not persisted",
+  "authenticated": {
+    "GET /api/identity/me": "own account and own devices only; /api/state is same scoped projection, not legacy full snapshot",
+    "POST /api/identity/logout": "exact {scope}; RAM denial plus durable restrictive journal, old token denied even on busy SQL",
+    "POST /api/identity/device-access": "exact {scope,device_id,active:boolean,expected_revision:int}; owner only; CAS revision; no ownership transfer",
+    "GET /api/identity/view?actor=...&route=...": "own actor only; current sender draft and own outgoing; receiver sees committed headers, not peer pending draft",
+    "GET /api/identity/received?actor=...&route=...&message_id=...": "own recipient only after actual receive receipt, then returns validated resource",
+    "GET /api/identity/logs": "own metadata only, 100 recent unexpired rows; no payload/token/receipt fact",
+    "POST /api/event": "original r10 domain/event envelope, actor must match session account device ownership and active control; response stripped to scope/seq/domain/code/payload",
+    "GET /expression/draft.svg?actor=...&route=...": "own actor only, explicit route",
+    "GET /expression/device/FIC-D-A.svg or FIC-D-B.svg": "own device only",
+    "GET /api/expression/replay?actor=...&route=...&message_id=...": "own recipient and original r10 read-only replay gates"
+  },
+  "not_exposed": ["public fixture/session issuer", "admin authority mutation", "global tick/reset", "raw trace/backend/all-user state", "registration", "binding/transfer", "activity/album HTTP", "real recording uploads", "production hardware proof"],
+  "device_cardinality": "Each preprovisioned device has one owner; no new binding endpoint. Saved A03 permits multiple devices per person, QA premise conflicts; global per-person quota not decided here.",
+  "restart": "device control revisions and restrictive journal persist; service epoch changes, old Web sessions require login again; no automatic sends or render resume",
+  "acceptance": "CANDIDATE_PENDING_INDEPENDENT_QA; actual own HTTP/SQLite service, synthetic credentials and device provisioning; no production authentication claim"
+}

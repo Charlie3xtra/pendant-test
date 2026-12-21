@@ -1,0 +1,47 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "candidate": "r25_complete_software_playback_bridge",
+  "base_r24_sha256": "32a83309e5a1654e30defcfa4c9f1e496302ff135f2876b8144687836562a42e",
+  "base_r24_independent_QA": {
+    "date": "2026-11-15",
+    "status": "PASS_DECLARED_AUTHENTICATED_DESCRIPTOR_HTTP_SCOPE",
+    "SUT_sha256": "32a83309e5a1654e30defcfa4c9f1e496302ff135f2876b8144687836562a42e",
+    "QA_archive_sha256": "3e1949d6a29356b6f3e50669a5fec4bc1cb00b934d8954a8ed78a1bd3d0e56ab",
+    "QA_archive_bytes": 5125035,
+    "members": 255,
+    "manifest_rows": 254,
+    "CRC_and_all_member_hashes_and_embedded_input_verified": true,
+    "groups": 6,
+    "checks": 257,
+    "actual_HTTP": 179,
+    "service_lifecycles_exit0": 7,
+    "normal_cleanup_reported": true,
+    "independent_full_playback_accepted": false,
+    "public_catalog_update_accepted": false,
+    "tests_rerun_here": false,
+    "upstream_cold_databases_opened_here": false
+  },
+  "full_software_pipeline": true,
+  "output": "FAKE_PCM_SINK_NO_SOUND",
+  "local_WAV_files": 21,
+  "author_validation": {
+    "groups": 10,
+    "checks": 107,
+    "HTTP": 135,
+    "normal_service_lifecycles": 2,
+    "negative_old_generation_startup_exit1": 1,
+    "strict_finalization_stderr_clean": true
+  },
+  "evidence_trace": {
+    "steps": 12,
+    "HTTP": 13,
+    "normal_service_lifecycles": 1,
+    "new_coverage_groups": 0
+  },
+  "total_author_HTTP_observed": 148,
+  "full_bridge_independent_QA": "PENDING",
+  "special_content_trigger": "UNRESOLVED_NOT_IMPLEMENTED",
+  "active_catalog_update": "EXPLICIT_REJECTION_WHILE_RECORD_PENDING_OR_PLAYING_LAB_GUARD_NOT_PRODUCT_DECISION",
+  "real_hardware_audio_BT_NFC_music_or_browser": false,
+  "voice_r3_F02": "COORDINATOR_REPORT_22_RUN_18_PASS_4_FAIL_NOT_INTEGRATED"
+}

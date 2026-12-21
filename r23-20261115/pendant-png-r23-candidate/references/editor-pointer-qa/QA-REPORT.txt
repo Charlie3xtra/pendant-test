@@ -1,0 +1,32 @@
+手机/Web 自由手写编辑器：独立 Pointer 补充复核
+结论：本次固定源码下，纯模型6项、DOM替身20项检查全部通过；所给线索未在这些层级复现为功能缺陷。真实浏览器捕获/系统手势/实时重播未执行，不得称浏览器合格或Pointer Events完整符合。
+
+固定版本（未修改A08、共享契约、冻结r6/r7/r8/r9）
+来源：C:\Users\Charlie\Documents\Codex\2026-11-13\smart-pendant-a08\outputs\expression-editor-r9
+editor-core.js SHA256：e697515f209769a431729ab6c52e30a007027b7f732068d04eaa81f5c8ce7edf
+editor-ui.js SHA256：cece59596336b10dfd4e43f2bf6044b96814f3f34671abe2cb63b241b508e19b
+已捕获8文件，读取前后及复核结束仍同哈希，source-01/保留原字节；editor-sut.mjs仅包裹原JS正文并暴露只读snapshot观察，不替换处理器。确认仅适用这些hash。
+
+三个线索的实际证据
+1. cancel收尾：pointercancel后加上模拟隐式lostpointercapture，再注入残留move/up/lost，模型与笔画不变。新的pointerdown/move/up能独立开始，生成资源闭合且非可执行确认。残留事件是鲁棒性注入，不声称正常浏览器必然发出该序列。
+2. 新笔/旧重播：新笔立即清掉旧预览、停止旧interval并清空回放画面。手动保留并调用已清除旧回调，不能更改新画面/status/meta/resource，也不会清掉新的timer；新预览回放的两条Canvas命令路径各自begin/move，无跨笔line。只读回放不改editor snapshot或资源；本测试入口没有触发网络/通知请求。
+3. 出界/捕获：带active pointer与capture映射的替身把出界move/up显式路由给ink，up后释放并发loss，笔画正确闭合、坐标截断到127。显式loss后，后续outside up不再到ink，但编辑状态已结束，下一笔正常；别的pointerId的loss不关掉当前笔。注入NotFoundError捕获异常后，处理器收尾为独立闭合退化点，残留事件不续写，恢复正常捕获后下一笔有效。
+这只是验证“若收到上述事件/异常，原处理器怎样响应”。捕获路由、释放顺序由QA映射假定；不是浏览器原生capture/hit testing、系统手势或触摸设备实测。
+
+证据分层
+PURE_MODEL：M01–M06，直接公开编辑模型/渲染/资源输出。DOM_SUBSTITUTE：D01–D20，原样UI+Canvas命令记录、捕获映射和手动scheduler。原producer的17项与pointer-regression脚本作为来源保存，不计入本独立26项。另用Python规范JSON/SHA256复算3份资源的每块及整体摘要，避免仅依赖同一JS自校验。
+setInterval的100ms仅为声明步长；手动推进30次得到3000ms模拟时间，并非真实墙钟、掉帧或视觉流畅度验证。真实浏览器、移动系统手势、原生捕获/丢失、真实触控笔/触摸/键盘、Canvas像素/缩放/布局及计时均NOT_EXECUTED。未另起localhost页面或换浏览器入口绕过既有URL拒绝。
+本范围只在朋友端手机/Web内存编辑，不涉及非触屏挂件输入或服务器投递；不得外推到动态导入→云/Nearby→接收渲染链路。r10链路另行验收。
+
+W3C来源与边界
+用户线索URL：https://www.w3.org/TR/pointerevents/ ，当前为Level4 Working Draft 2026-10-08。
+固定语义参考：https://www.w3.org/TR/2026/REC-pointerevents3-20260630/ ，Level3 Recommendation 2026-06-30；相关4.2.7、4.2.11、5、9.2、9.5。
+规范用于设计取消、捕获与释放事件顺序；无论规范文本还是替身都不能代替原生浏览器证据。相关背景简述与URL见references/pointer-events-sources.json；没有把线索当成预定诊断。
+
+发布ZIP与当前工作目录
+旧expression-editor-r9.zip顶层有expression-editor-r9/前缀。正确映射后，core/index/style/fixture/原17项测试等相同，editor-ui.js与当前已测版本不同，新增pointer-regression.mjs未入该旧ZIP。它是版本来源差异，不据此判定编辑行为失败。集成应锁定上面的core/UI hash或本source-01原样副本，不能把旧ZIP当作本次已接受UI版本。
+
+复跑与保留
+结果：evidence/pointer-results-02.json；逐项acceptance.csv；资源跨语言摘要evidence/independent-resource-hashes.json。首轮结果与脚本仍保留；第二轮加强“回放不改模型”的只读断言，没有SUT失败记录被覆盖。
+运行：使用现有Node，node pointer_qa.mjs <source-01绝对路径> <全新结果JSON绝对路径>。建议在完整QA副本复跑，不覆盖封存文件。本测试无服务、无外连、无真实浏览器进程，Node已完成，所有interval为手动Map；无需清理他人的进程。
+旧统一r6/r7/r8/r9冻结包及QA v9备份hash未变。QA只写本目录。ZIP校验只证明本机档案完整，不是异地备份、生产或真实浏览器批准。

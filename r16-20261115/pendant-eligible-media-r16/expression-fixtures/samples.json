@@ -1,0 +1,440 @@
+{
+  "FIC-EXPR-PAPER-STAR": {
+    "title": "纸星向你挥手",
+    "payload": {
+      "scope": "SYNTHETIC_ONLY",
+      "schema": "FIC-EXPRESSION-EXPERIMENT/1",
+      "resource_id": "FIC-EXPR-PAPER-STAR",
+      "resource_version": 1,
+      "kind": "animation",
+      "canvas": [
+        128,
+        128
+      ],
+      "duration_ms": 960,
+      "chunk_count": 5,
+      "chunks": [
+        {
+          "index": 0,
+          "data": {
+            "at_ms": 0,
+            "points": [
+              [
+                58,
+                38
+              ],
+              [
+                66,
+                53
+              ],
+              [
+                83,
+                56
+              ],
+              [
+                70,
+                68
+              ],
+              [
+                73,
+                85
+              ],
+              [
+                58,
+                77
+              ],
+              [
+                43,
+                85
+              ],
+              [
+                46,
+                68
+              ],
+              [
+                33,
+                56
+              ],
+              [
+                50,
+                53
+              ]
+            ],
+            "eyes": [
+              [
+                50,
+                61
+              ],
+              [
+                66,
+                61
+              ]
+            ],
+            "wave": 0
+          },
+          "sha256": "38ffc4fc8b6486772660e42b2ed2f0a9e22725e5ed2270d11d2a90567ae22152"
+        },
+        {
+          "index": 1,
+          "data": {
+            "at_ms": 180,
+            "points": [
+              [
+                58,
+                34
+              ],
+              [
+                67,
+                52
+              ],
+              [
+                87,
+                55
+              ],
+              [
+                72,
+                69
+              ],
+              [
+                76,
+                88
+              ],
+              [
+                58,
+                79
+              ],
+              [
+                40,
+                88
+              ],
+              [
+                44,
+                69
+              ],
+              [
+                29,
+                55
+              ],
+              [
+                49,
+                52
+              ]
+            ],
+            "eyes": [
+              [
+                50,
+                61
+              ],
+              [
+                66,
+                61
+              ]
+            ],
+            "wave": 2
+          },
+          "sha256": "d34b4625dc0b08dba5dca521eda02c0c280739bbda873b950e22f0dd80a6a52f"
+        },
+        {
+          "index": 2,
+          "data": {
+            "at_ms": 360,
+            "points": [
+              [
+                58,
+                30
+              ],
+              [
+                68,
+                50
+              ],
+              [
+                90,
+                53
+              ],
+              [
+                74,
+                69
+              ],
+              [
+                78,
+                92
+              ],
+              [
+                58,
+                81
+              ],
+              [
+                38,
+                92
+              ],
+              [
+                42,
+                69
+              ],
+              [
+                26,
+                53
+              ],
+              [
+                48,
+                50
+              ]
+            ],
+            "eyes": [
+              [
+                50,
+                61
+              ],
+              [
+                66,
+                61
+              ]
+            ],
+            "wave": 4
+          },
+          "sha256": "4043a5836deedfe3acb0c4ceccc08655eef4d3c11a039e01a4f1a563b2f0e607"
+        },
+        {
+          "index": 3,
+          "data": {
+            "at_ms": 540,
+            "points": [
+              [
+                58,
+                34
+              ],
+              [
+                67,
+                52
+              ],
+              [
+                87,
+                55
+              ],
+              [
+                72,
+                69
+              ],
+              [
+                76,
+                88
+              ],
+              [
+                58,
+                79
+              ],
+              [
+                40,
+                88
+              ],
+              [
+                44,
+                69
+              ],
+              [
+                29,
+                55
+              ],
+              [
+                49,
+                52
+              ]
+            ],
+            "eyes": [
+              [
+                50,
+                61
+              ],
+              [
+                66,
+                61
+              ]
+            ],
+            "wave": 6
+          },
+          "sha256": "feaf3ade795f56fe82bb6703d3cc3164dd8002a4e0d90f6a498bd7128e49e9c0"
+        },
+        {
+          "index": 4,
+          "data": {
+            "at_ms": 720,
+            "points": [
+              [
+                58,
+                38
+              ],
+              [
+                66,
+                53
+              ],
+              [
+                83,
+                56
+              ],
+              [
+                70,
+                68
+              ],
+              [
+                73,
+                85
+              ],
+              [
+                58,
+                77
+              ],
+              [
+                43,
+                85
+              ],
+              [
+                46,
+                68
+              ],
+              [
+                33,
+                56
+              ],
+              [
+                50,
+                53
+              ]
+            ],
+            "eyes": [
+              [
+                50,
+                61
+              ],
+              [
+                66,
+                61
+              ]
+            ],
+            "wave": 8
+          },
+          "sha256": "ab16effd2c1146e75fe5f155e918a6601ccb4955a4a1ae4237e987fd3ed43589"
+        }
+      ],
+      "content_sha256": "85701abebec9877b7235df04261b9fbe7bc01d706ea23186cdd77a84c00d88e3"
+    }
+  },
+  "FIC-EXPR-TWO-STROKES": {
+    "title": "两笔小心意",
+    "payload": {
+      "scope": "SYNTHETIC_ONLY",
+      "schema": "FIC-EXPRESSION-EXPERIMENT/1",
+      "resource_id": "FIC-EXPR-TWO-STROKES",
+      "resource_version": 1,
+      "kind": "handwriting",
+      "canvas": [
+        128,
+        128
+      ],
+      "duration_ms": 960,
+      "chunk_count": 9,
+      "chunks": [
+        {
+          "index": 0,
+          "data": {
+            "at_ms": 0,
+            "op": "pen_down",
+            "point": [
+              22,
+              62
+            ]
+          },
+          "sha256": "c97af2ed5d2d736acdba07272ceefbf98427b5a00d19aa768f4d553ae9c7fe44"
+        },
+        {
+          "index": 1,
+          "data": {
+            "at_ms": 120,
+            "op": "move",
+            "point": [
+              34,
+              45
+            ]
+          },
+          "sha256": "9e3990148bca175ca0a59ec0beba2f9f1471748d2e7073bdc5a0b45bd1a4e999"
+        },
+        {
+          "index": 2,
+          "data": {
+            "at_ms": 240,
+            "op": "move",
+            "point": [
+              48,
+              62
+            ]
+          },
+          "sha256": "c61fed635ab3f128a9a323a8abad11cc0c56c7294b6393c72cc3475c06626c63"
+        },
+        {
+          "index": 3,
+          "data": {
+            "at_ms": 300,
+            "op": "pen_up"
+          },
+          "sha256": "e4401ab1eee900743e9745be78dc289a017cac97d9bdf5e88262b0bb46461c8f"
+        },
+        {
+          "index": 4,
+          "data": {
+            "at_ms": 420,
+            "op": "pen_down",
+            "point": [
+              75,
+              45
+            ]
+          },
+          "sha256": "a2a2d2d5d14de2676e82bfea35bd4082d1d00a14d06cb577dea2e094493051ae"
+        },
+        {
+          "index": 5,
+          "data": {
+            "at_ms": 540,
+            "op": "move",
+            "point": [
+              92,
+              54
+            ]
+          },
+          "sha256": "3fbf65b7cb8693d3ca1d275869be8c2760044b24d472ff3d87fb2a6fee74e72c"
+        },
+        {
+          "index": 6,
+          "data": {
+            "at_ms": 660,
+            "op": "move",
+            "point": [
+              83,
+              73
+            ]
+          },
+          "sha256": "3ec397e62481a4a23624da443d20268e9664856af56579f1b0c77a939ad0606e"
+        },
+        {
+          "index": 7,
+          "data": {
+            "at_ms": 780,
+            "op": "move",
+            "point": [
+              68,
+              62
+            ]
+          },
+          "sha256": "db6b07d9ed7c7918b443ba41dcd866669e931e7f7015ee28b05311e04a6569f6"
+        },
+        {
+          "index": 8,
+          "data": {
+            "at_ms": 840,
+            "op": "pen_up"
+          },
+          "sha256": "734a3e9b6b63d63da8fc6bab402f39a7894d6c61ed2e024bf2edb586800040f5"
+        }
+      ],
+      "content_sha256": "a211e615decdc0206ddf423ac85a932ddd09dcfa4256e9f15284870977eb597d"
+    }
+  }
+}

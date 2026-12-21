@@ -1,0 +1,97 @@
+{
+  "interface": "pendant-synthetic-png-http/0.1",
+  "scope": "SYNTHETIC_PNG_ONLY",
+  "application_status": "NEW_R16_LOCAL_CANDIDATE_QUALIFICATION_AND_STORED_TYPE_FIX_PENDING_INDEPENDENT_QA",
+  "entry": "serve_media.py",
+  "upload": {
+    "path": "/api/media/requests",
+    "op": "photo.upload.synthetic",
+    "protocol_version": "pendant-synthetic-png-http/0.1",
+    "exact_top_fields": [
+      "scope",
+      "protocol_version",
+      "request_id",
+      "op",
+      "fields"
+    ],
+    "exact_fields": [
+      "activity_id",
+      "fixture_id",
+      "media_type",
+      "content_sha256",
+      "data_base64"
+    ],
+    "authenticated_current_member": true,
+    "allowed_fixture_count": 2,
+    "json_body_max": 65536,
+    "decoded_max": 32768,
+    "actual_allowed_original_bytes_each": 98,
+    "atomic_sqlite": [
+      "album_photos",
+      "album_media_blobs",
+      "album_requests"
+    ]
+  },
+  "content": {
+    "path": "/api/media/content",
+    "query": [
+      "activity_id",
+      "photo_id"
+    ],
+    "auth": "existing bearer checked on every request",
+    "shared_acl": "MediaGateway.authorized_photo",
+    "success": "200 exact original PNG98bytes; image/png; private,no-store; nosniff",
+    "authenticated_denial": "404 MEDIA_NOT_AVAILABLE identical for forbidden/unknown/missing/corrupt/nonPNG",
+    "unauthenticated": 401,
+    "conditional_or_range": 400,
+    "HEAD_PUT_DELETE": 405
+  },
+  "grant_scope": "NONPARTICIPANT_SINGLE_SYNTHETIC_PNG_ORIGINAL_AND_METADATA_READ",
+  "new_DB_required_no_old_migration": true,
+  "no_A08_integration": true,
+  "not_implemented": [
+    "arbitrary_or_real_media",
+    "thumbnail",
+    "transcoding",
+    "EXIF_processing",
+    "native_browser",
+    "production_identity_storage",
+    "media_replace_delete_retention_policy",
+    "actual_Linux_execution"
+  ],
+  "original_image_meaning": "exact uploaded98-byte allowlisted synthetic PNG only",
+  "tests": {
+    "target_HTTP_cases": 51,
+    "media_regressions": 19,
+    "r13_unchanged": 19,
+    "adapted_C_qualification": 1,
+    "new_r16": 12,
+    "portable_contract": 43,
+    "portable_HTTP": 53,
+    "full306_rerun": false,
+    "results": "separate source/final extracted receipts"
+  },
+  "r16_system_qualification": {
+    "version": "pendant-device-qualified-user/0.1",
+    "source_authority": "references/device-qualification-source/source-authority.json",
+    "predicate": "current server identity account joined to any identity_device_access owner fact; not active control flag",
+    "enforcement": [
+      "before login session insertion",
+      "each private session authentication",
+      "actor album_get/album_command/media_content",
+      "member lookups for issuer and target",
+      "activity.invite target",
+      "extra preview/confirm target and currently effective grant issuer/target"
+    ],
+    "discovery": "authenticated GET /api/identity/me:system_user_eligible=true and boundaries.system_user_qualification",
+    "positive": "A/B/C qualified synthetic owners; C nonparticipant is still a device user",
+    "negative": "orphan credential fixture valid password403,no session; invitations/extra photo grants cannot create eligibility",
+    "stored_type_fix": "original_png must be actual bytes on retrieval; invalid type is uniform404 without changing upload validation or old contract",
+    "qualification_vs_resource_errors": "authentication401; invalid current system qualification403; qualified actor forbidden/unknown/corrupt resource404",
+    "friend_policy": "not selected or expanded",
+    "C_runtime": "not implemented; owner fact only",
+    "binding_loss_test": "controlled owned SQLite fault injection,not public unbind/transfer API",
+    "independent_QA": "PENDING_NEW_FIXED_CANDIDATE"
+  },
+  "revision": "qualified-device-users-and-media-type-r16"
+}

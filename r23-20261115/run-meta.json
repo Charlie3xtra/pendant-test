@@ -1,0 +1,62 @@
+{
+  "round": "r23-20261115",
+  "unit": "r23-png-subset-contract",
+  "run": "FIRST_ROUND_EXACT_ENTRY",
+  "command": "python3.14 -B portable_png_subset.py --out <outside evidence>",
+  "interpreter": "python3.14 (/usr/bin/python3.14)",
+  "expected_from_frozen_script": {
+    "checks": 55,
+    "HTTP": 25,
+    "service_processes": 3
+  },
+  "expected_derivation": "login 1x6=6, start 2x3=6, stop 4x3=12, audit 3x3=9, run 22x1=22 => 55",
+  "qa_8_scenarios_91_http_is_different_suite": true,
+  "pre_run_env_probe": [
+    "python3.14 -V : Python 3.14.7",
+    "python3.14 path: /usr/bin/python3.14",
+    "PENDANT_SIM_NODE : <UNSET>"
+  ],
+  "exit_code": 0,
+  "duration_s": 7.03,
+  "started_at": "2026-11-15T08:56:44+08:00",
+  "finished_at": "2026-11-15T08:56:51+08:00",
+  "isolation": {
+    "MemoryMax": "512M",
+    "MemoryHigh": "384M",
+    "CPUQuota": "100%",
+    "TasksMax": 64,
+    "LimitNOFILE": 4096,
+    "instances": 1
+  },
+  "source_files_hashed": 617,
+  "source_stable": true,
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": []
+}

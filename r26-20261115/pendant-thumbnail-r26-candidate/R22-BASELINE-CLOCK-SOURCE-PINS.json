@@ -1,0 +1,22 @@
+{
+  "r20_zip_sha256": "e784e4883d5a9f2c9a541e542ef179503ac05c8d77aa6b434120ec034fbe96ff",
+  "r21_zip_sha256": "b73808665a9c97792f01ac4e8575d75b06e09b265ea26cdc7b759f828b21a66b",
+  "r21_manifest_sha256": "c79b9bb438a4b1a96ca77247c847a38c2bafa0187d59b9496f492673a578f27a",
+  "files": {
+    "video_sqlite_repository.py": {
+      "r20": "b2d19e289e3786df2604e23a8e584fdc79744a0ea936a898ebd5005a50567494",
+      "r21": "b2d19e289e3786df2604e23a8e584fdc79744a0ea936a898ebd5005a50567494",
+      "identical": true
+    },
+    "video_pairing_service.py": {
+      "r20": "73bceb43a2356bfbc2a1cb7e6787fdc432909495799aa4eb4d967e661b7463cb",
+      "r21": "73bceb43a2356bfbc2a1cb7e6787fdc432909495799aa4eb4d967e661b7463cb",
+      "identical": true
+    },
+    "video_sqlite_service.py": {
+      "r20": "efbd59d0e6b9cf0f34423cfe33498401bfffe9b6e5019dbed9ae361e76a0667a",
+      "r21": "efbd59d0e6b9cf0f34423cfe33498401bfffe9b6e5019dbed9ae361e76a0667a",
+      "identical": true
+    }
+  }
+}

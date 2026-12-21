@@ -1,0 +1,20 @@
+A06 synthetic contract handoff — 2026-11-14
+Command: <existing Python 3.14.10> -B outputs/contract-handoff-0.1/test_http.py
+Run: formally approved require_escalated; 127.0.0.1, temporary fictional SQLite; no remote server.
+
+test_concurrent_confirm_commits_once_and_query_recovers (__main__.HTTPTests.test_concurrent_confirm_commits_once_and_query_recovers) ... ok
+test_concurrent_same_key_conflict (__main__.HTTPTests.test_concurrent_same_key_conflict) ... ok
+test_confirmation_binding_and_idempotency (__main__.HTTPTests.test_confirmation_binding_and_idempotency) ... ok
+test_invalid_requests_return_json_and_service_survives (__main__.HTTPTests.test_invalid_requests_return_json_and_service_survives) ... ok
+test_observe_unpersisted_offline_intent_needs_gateway_fence (__main__.HTTPTests.test_observe_unpersisted_offline_intent_needs_gateway_fence) ... ok
+test_offline_and_disconnect_no_automatic_queue (__main__.HTTPTests.test_offline_and_disconnect_no_automatic_queue) ... ok
+test_preview_replay_shape_and_disconnected_revision (__main__.HTTPTests.test_preview_replay_shape_and_disconnected_revision) ... ok
+test_restart_receipts_and_query (__main__.HTTPTests.test_restart_receipts_and_query) ... ok
+test_revoke_before_commit_or_delivery (__main__.HTTPTests.test_revoke_before_commit_or_delivery) ... ok
+test_sqlite_write_lock_returns_503_then_recovers (__main__.HTTPTests.test_sqlite_write_lock_returns_503_then_recovers) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 15.190s
+
+OK
+Exit 0. The fifth test demonstrates a known unsafe boundary in standalone A06 0.2: a failed offline write can leave the old preview eligible for commit. Its expected result is evidence of the gap, not a security pass. Unified r5 was not executed or modified by this task; real authentication, hardware and production services remain untested.

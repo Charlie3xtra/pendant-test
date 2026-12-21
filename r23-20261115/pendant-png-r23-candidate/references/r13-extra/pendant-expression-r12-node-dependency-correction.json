@@ -1,0 +1,13 @@
+{
+  "status":"CORRECTION_TO_FROZEN_R12_HANDOFF_DEPENDENCY_CLAIM",
+  "frozen_r12_sha256":"24bc278c69a90a5d4785ee947b367e484f9f0a331b996e7a111d783829081532",
+  "frozen_package_changed":false,
+  "incorrect_prior_claim":"portable_album_contract.py needs only Python standard library and no Node",
+  "correct_dependency":"Python driver uses standard library but default service startup calls load_provision -> provision_bridge.node_path -> existing Node to execute provision.mjs. Existing engineering requirement is Node20+; no download/install occurs.",
+  "original_linux_unconfigured_run":{"source":"COORDINATOR_DSH_SERVER_REPORT_NOT_LOCAL_EXECUTION", "exit_code":1, "checks_completed":0, "diagnostic":"Existing Node20+ required", "cause":"PENDANT_SIM_NODE unset; DEFAULT_NODE is a Windows absolute path, not portable discovery"},
+  "explicit_existing_node_run":{"source":"COORDINATOR_DSH_SERVER_REPORT_NOT_LOCAL_EXECUTION", "environment":"PENDANT_SIM_NODE=/usr/bin/node", "exit_code":0, "portable_contract_checks":39, "independent_http_assertions":48, "frozen_hashes_matched":363, "owned_processes_and_ports_released":true},
+  "corrected_linux_command":"PENDANT_SIM_NODE=/usr/bin/node python3 -B portable_album_contract.py --out NEW_OWN_DIRECTORY_OUTSIDE_EXTRACTED_PACKAGE",
+  "scope":"the explicitly configured isolated frozen r12 synthetic contract, not original unset-environment success or production/browser/media/hardware acceptance",
+  "old_failure_evidence":"RETAINED_BY_DSH; this agent has coordinator report only and does not invent a local raw server log",
+  "r13_action":"cross-platform discovery and explicit-path diagnostics, version check, simulated Linux tests and actual local Node smoke; no install/bypass; final Linux execution DSH only"
+}

@@ -1,0 +1,116 @@
+"""Interface-prep HTTP proofs. Existing r18 identity DB, memory-only video store."""
+from pathlib import Path
+from contextlib import closing
+from concurrent.futures import ThreadPoolExecutor
+import argparse,copy,json,subprocess,sys,threading,unittest
+sys.dont_write_bytecode=True;ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT))
+from test_software_http import SoftwareHTTPTests,SoftwareRecorded
+from test_contacts_http import ContactHTTPTests
+from video_fixture_service import server,PairingFixtureHandler
+from video_memory_fixture import MemoryPairingFixture
+from video_pairing_fixture import VERSION
+from contact_service import ContactConfig
+from runtime_node import discover_node
+
+class PairingRecorded(SoftwareRecorded,PairingFixtureHandler):
+    def reply(self,status,data,mime='application/json; charset=utf-8'):
+        if getattr(self.server,'lose_video_ack',False) and isinstance(data,dict) and data.get('interface_version')==VERSION and data.get('result',{}).get('code')=='PAIR_CREATED_FIXTURE' and data.get('code')=='REQUEST_RECORDED':
+            self.server.lose_video_ack=False;status=503;data=dict(error='FIC_PAIR_ACK_WITHHELD_AFTER_MEMORY_COMMIT')
+        return super().reply(status,data,mime)
+
+class PairingHTTPTests(SoftwareHTTPTests):
+    def start(self):
+        self.http=server(self.db,config=self.config,contact_config=ContactConfig(256,120),profile=json.loads((ROOT/'CONTACTS-FIC-PROFILE.json').read_text(encoding='utf-8')),software_root=self.db.parent/'FIC-plan-root',software_profile=json.loads((ROOT/'SOFTWARE-LAB-PROFILE.json').read_text(encoding='utf-8')),video_profile=json.loads((ROOT/'PAIRING-VIDEO-FIXTURE-PROFILE.json').read_text(encoding='utf-8')),video_repository=MemoryPairingFixture(),allow_memory_test_fixture=True,clock=lambda:self.clock[0],provision=self.provision)
+        self.http.RequestHandlerClass=PairingRecorded;self.http.audit_lock=threading.Lock();self.http.audit_rows=[];self.thread=threading.Thread(target=self.http.serve_forever,daemon=True);self.thread.start();self.url='http://127.0.0.1:'+str(self.http.server_port)
+    def setUp(self):
+        super().setUp();s,r=self.pv_state(self.ta);self.assertEqual(s,200);self.repo_epoch=r['repository_epoch']
+    def pv_state(self,t):return self.request('/api/pairing-video/state',token=t)
+    def pv(self,t,op,fields,rid=None,epoch=None):
+        self.seq+=1;body=dict(scope='SYNTHETIC_ONLY',protocol_version=VERSION,request_id=rid or 'FIC-PV-REQ-'+str(self.seq),op=op,fields=dict(fields,expected_repository_epoch=epoch or self.repo_epoch));return self.request('/api/pairing-video/commands',body,t)
+    def begin_pv(self,rid=None):
+        s,r=self.pv(self.ta,'pair.begin',dict(target_account='FIC-U-B'),rid);self.assertEqual(s,201,r);return r['result']['invite_code']
+    def pair_pv(self):
+        code=self.begin_pv();s,r=self.pv(self.tb,'pair.accept',dict(code=code));self.assertEqual(s,200,r);return r['result']['pair_id']
+    def open_pv(self,pair,t=None):
+        s,r=self.pv(t or self.tb,'video.open',dict(pair_id=pair));self.assertEqual(s,200,r);return r['result']['handle']
+    def frame_pv(self,t,handle,second=0):return self.request('/api/pairing-video/frame',dict(scope='SYNTHETIC_ONLY',protocol_version=VERSION,handle=handle,second=second,expected_repository_epoch=self.repo_epoch),t)
+
+    def test_V01_auth_current_owner_exact_fields_and_no_policy_fallback(self):
+        self.assertEqual(self.request('/api/pairing-video/state')[0],401);self.assertEqual(self.request('/api/pairing-video/state?owner=FIC-U-A',token=self.tb)[0],400)
+        for key in ('owner','actor','device_id','eligible','session_id'):
+            self.assertEqual(self.pv(self.ta,'pair.begin',dict(target_account='FIC-U-B',**{key:'FIC-UNTRUSTED'}))[0],400)
+        a=self.pv(self.ta,'pair.begin',dict(target_account='FIC-U-C'));b=self.pv(self.ta,'pair.begin',dict(target_account='FIC-UNKNOWN'));self.assertEqual((a[0],a[1]['result']['code']),(b[0],b[1]['result']['code']));self.assertEqual(a[0],403)
+        self.assertEqual(self.pv_state(self.tc)[1]['targets'],[]);self.assertEqual(self.pv_state(self.tc)[1]['pairs'],[]);self.assertEqual(len(self.http.gateway.video.repo.invites),0)
+
+    def test_V02_pair_stage_no_auto_video_or_message_or_album_grant(self):
+        code=self.begin_pv();self.assertEqual(self.pv(self.tc,'pair.accept',dict(code=code))[0],403);self.assertFalse(next(iter(self.http.gateway.video.repo.invites.values()))['used'])
+        s,r=self.pv(self.tb,'pair.accept',dict(code=code));self.assertEqual(s,200);pair=r['result']['pair_id'];self.assertEqual(r['result']['stage'],'PAIRED_CHOOSE_PLAY_OR_SKIP');self.assertEqual(self.pv(self.tb,'video.open',dict(pair_id=pair))[0],409)
+        self.assertEqual(len(self.pv_state(self.ta)[1]['pairs']),1);self.assertEqual(len(self.pv_state(self.tb)[1]['pairs']),1);self.assertEqual(self.pv_state(self.tc)[1]['pairs'],[]);self.assertEqual(self.http.gateway.video.repo.links,{});self.assertEqual(self.counts_contact()['contact_messages'],0)
+        with closing(self.http.gateway.connection()) as db:
+            for table in ('album_members','album_expansion_grants','album_extra_grants'):self.assertEqual(db.execute('SELECT count(*) FROM '+table).fetchone()[0],0)
+            names={x[0] for x in db.execute("SELECT name FROM sqlite_master WHERE type='table'")};self.assertFalse({'invites','pairs','links'}&names)
+
+    def test_V03_skip_rewatch_subject_session_and_pair_revision_binding(self):
+        pair=self.pair_pv();self.assertEqual(self.pv(self.tb,'video.choose',dict(pair_id=pair,choice='SKIP'))[0],200);self.assertEqual(self.http.gateway.video.repo.links,{})
+        handle=self.open_pv(pair);s,frame=self.frame_pv(self.tb,handle);self.assertEqual(s,200);self.assertEqual(frame['kind'],'SYNTHETIC_ANIMATED_PLACEHOLDER');self.assertFalse(frame['real_video_bytes'])
+        self.assertEqual(self.frame_pv(self.ta,handle)[0],403);self.assertEqual(self.frame_pv(self.tc,handle)[0],403);other=self.login('FIC-U-B');self.assertEqual(self.frame_pv(other,handle)[0],403);fresh=self.open_pv(pair,other);self.assertEqual(self.frame_pv(other,fresh)[0],200)
+        self.pv(other,'video.choose',dict(pair_id=pair,choice='PLAY'));self.assertEqual(self.frame_pv(other,fresh)[0],403);new=self.open_pv(pair,other);self.assertEqual(self.frame_pv(other,new)[0],200)
+
+    def test_V04_exact_expiry_and_frame_validation(self):
+        code=self.begin_pv();self.clock[0]+=120;self.assertEqual(self.pv(self.tb,'pair.accept',dict(code=code))[0],403)
+        pair=self.pair_pv();self.pv(self.tb,'video.choose',dict(pair_id=pair,choice='SKIP'));handle=self.open_pv(pair);self.clock[0]+=59;self.assertEqual(self.frame_pv(self.tb,handle,1)[0],200);self.clock[0]+=1;self.assertEqual(self.frame_pv(self.tb,handle)[0],403)
+        for value in (-1,True,'0',float('nan')):self.assertEqual(self.frame_pv(self.tb,handle,value)[0],400)
+
+    def test_V05_revoke_and_history_never_restore_current_frame(self):
+        code=self.begin_pv('FIC-PV-BEGIN');s,r=self.pv(self.tb,'pair.accept',dict(code=code));pair=r['result']['pair_id'];self.pv(self.tb,'video.choose',dict(pair_id=pair,choice='SKIP'));s,r=self.pv(self.tb,'video.open',dict(pair_id=pair),'FIC-PV-OPEN');handle=r['result']['handle'];self.assertEqual(self.frame_pv(self.tb,handle)[0],200)
+        self.pv(self.ta,'pair.revoke',dict(pair_id=pair));self.assertEqual(self.frame_pv(self.tb,handle)[0],403);replay=self.pv(self.tb,'video.open',dict(pair_id=pair),'FIC-PV-OPEN');self.assertTrue(replay[1]['historical_receipt_only']);self.assertFalse(replay[1]['current_access_granted']);self.assertEqual(self.frame_pv(self.tb,replay[1]['result']['handle'])[0],403);self.assertEqual(self.pv_state(self.tb)[1]['pairs'],[])
+        self.assertEqual(self.pv(self.ta,'pair.begin',dict(target_account='FIC-U-C'),'FIC-PV-BEGIN')[0],409);self.assertEqual(self.request('/api/pairing-video/request?request_id=FIC-PV-OPEN',token=self.tc)[1]['code'],'NOT_RECORDED_AT_QUERY')
+
+    def test_V06_concurrent_accept_one_invite_one_pair(self):
+        code=self.begin_pv()
+        with ThreadPoolExecutor(2) as pool:results=list(pool.map(lambda rid:self.pv(self.tb,'pair.accept',dict(code=code),rid),('FIC-PV-RACE-1','FIC-PV-RACE-2')))
+        self.assertEqual(sorted(x[0] for x in results),[200,403]);self.assertEqual(len(self.http.gateway.video.repo.pairs),1)
+        code=self.begin_pv()
+        with ThreadPoolExecutor(3) as pool:results=list(pool.map(lambda _:self.pv(self.tb,'pair.accept',dict(code=code),'FIC-PV-SAME-RID'),range(3)))
+        self.assertTrue(all(x[0]==200 for x in results));self.assertEqual(len({x[1]['result']['pair_id'] for x in results}),1);self.assertEqual(len(self.http.gateway.video.repo.pairs),2)
+
+    def test_V07_memory_transaction_fault_rolls_back_consumption_and_receipt(self):
+        code=self.begin_pv();repo=self.http.gateway.video.repo
+        def fail():raise RuntimeError('FIC_MEMORY_CHECKPOINT_ABORT')
+        repo.before_commit=fail;self.assertEqual(self.pv(self.tb,'pair.accept',dict(code=code),'FIC-PV-FAIL')[0],503);repo.before_commit=None;self.assertEqual(repo.pairs,{});self.assertFalse(next(iter(repo.invites.values()))['used']);self.assertIsNone(repo.query_request('FIC-U-B','FIC-PV-FAIL'))
+        self.assertEqual(self.pv(self.tb,'pair.accept',dict(code=code),'FIC-PV-EXPLICIT-AFTER-KNOWN-FAULT')[0],200)
+
+    def test_V08_current_qualification_and_explicit_policy_rechecked_per_frame(self):
+        pair=self.pair_pv();self.pv(self.tb,'video.choose',dict(pair_id=pair,choice='SKIP'));handle=self.open_pv(pair)
+        with closing(self.http.gateway.connection()) as db,db:db.execute("UPDATE identity_device_access SET active=0 WHERE owner_id='FIC-U-B'")
+        self.assertEqual(self.frame_pv(self.tb,handle)[0],200)
+        self.http.gateway.video.facts.clear();self.assertEqual(self.frame_pv(self.tb,handle)[0],403)
+        with closing(self.http.gateway.connection()) as db,db:db.execute("DELETE FROM identity_device_access WHERE owner_id='FIC-U-B'")
+        self.assertEqual(self.pv_state(self.tb)[0],403);self.assertEqual(self.frame_pv(self.tb,handle)[0],403)
+
+    def test_V09_no_unverified_persistent_repository_fallback(self):
+        class Unaccepted:
+            repository_kind='A08_SQLITE_UNVERIFIED';durability_accepted=False
+        newdb=self.db.parent/'FIC-not-created.sqlite';newroot=self.db.parent/'FIC-not-created-root'
+        with self.assertRaisesRegex(ValueError,'UNVERIFIED_PERSISTENT'):
+            server(newdb,config=self.config,contact_config=ContactConfig(256,120),profile=json.loads((ROOT/'CONTACTS-FIC-PROFILE.json').read_text(encoding='utf-8')),software_root=newroot,software_profile=json.loads((ROOT/'SOFTWARE-LAB-PROFILE.json').read_text(encoding='utf-8')),video_profile=json.loads((ROOT/'PAIRING-VIDEO-FIXTURE-PROFILE.json').read_text(encoding='utf-8')),video_repository=Unaccepted(),allow_memory_test_fixture=True)
+        self.assertFalse(newdb.exists());self.assertFalse(newroot.exists())
+
+    def test_V10_real_ACK_loss_queries_original_no_second_pair(self):
+        code=self.begin_pv();self.http.lose_video_ack=True;self.assertEqual(self.pv(self.tb,'pair.accept',dict(code=code),'FIC-PV-LOST-ACK')[0],503);self.assertEqual(len(self.http.gateway.video.repo.pairs),1);q=self.request('/api/pairing-video/request?request_id=FIC-PV-LOST-ACK',token=self.tb)[1];self.assertTrue(q['historical_receipt_only']);self.assertEqual(self.pv(self.tb,'pair.accept',dict(code=code),'FIC-PV-LOST-ACK')[1]['result']['pair_id'],q['result']['pair_id']);self.assertEqual(len(self.http.gateway.video.repo.pairs),1)
+
+    def test_V11_explicit_fake_reset_is_not_persistence(self):
+        pair=self.pair_pv();self.pv(self.tb,'video.choose',dict(pair_id=pair,choice='SKIP'));handle=self.open_pv(pair);old=self.repo_epoch;self.http.gateway.video.repo=MemoryPairingFixture();self.assertEqual(self.pv(self.tb,'video.open',dict(pair_id=pair),epoch=old)[0],409);self.assertEqual(self.frame_pv(self.tb,handle)[0],403);state=self.pv_state(self.tb)[1];self.assertFalse(state['durability_accepted']);self.assertTrue(state['reset_on_process_restart']);self.assertEqual(state['pairs'],[]);self.assertNotEqual(state['repository_epoch'],old)
+
+    def test_V12_async_DOM_and_actual_HTTP_teardown(self):
+        node=discover_node();r=subprocess.run([node.path,str(ROOT/'pairing-client-check.mjs'),self.url],capture_output=True,text=True,encoding='utf-8',timeout=60);self.assertEqual(r.returncode,0,r.stderr);data=json.loads(r.stdout);self.assertTrue(data['all_pass']);self.assertFalse(data['native_browser']);PairingHTTPTests.PAIRING_CLIENT_EVIDENCE=data
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--case');p.add_argument('--regression',action='store_true');a=p.parse_args();out=Path(a.out).resolve()
+    if out.exists() or out==ROOT or ROOT in out.parents:raise ValueError('new output outside package required')
+    out.mkdir(parents=True);names=[n for n in dir(PairingHTTPTests) if n.startswith('test_') and (n.startswith('test_V') or (a.regression and any(n.startswith('test_'+prefix) for prefix in ('S10','S15','T01','T13','T14')))) and (not a.case or n.startswith('test_'+a.case))]
+    result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(PairingHTTPTests(n) for n in names));report=dict(result='PASS' if result.wasSuccessful() else 'FAIL',tests=result.testsRun,case_results=[dict(name=n,passed=not any(t._testMethodName==n for t,_ in result.failures+result.errors)) for n in names],actual_HTTP=len(ContactHTTPTests.AUDIT),HTTP=ContactHTTPTests.AUDIT,lifecycles=ContactHTTPTests.LIFECYCLES,failures=len(result.failures),errors=len(result.errors),video_repository='INJECTED_MEMORY_TEST_FAKE',video_durability_accepted=False,A08_SQLite_imported=False,A08_SQLite_executed=False,core_identity_store='EXISTING_R18_SQLITE',native_browser=False)
+    (out/'pairing-http-receipt.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if result.failures or result.errors:(out/'failure-traces.txt').write_text('\n\n'.join(str(t)+'\n'+trace for t,trace in result.failures+result.errors),encoding='utf-8')
+    if hasattr(PairingHTTPTests,'PAIRING_CLIENT_EVIDENCE'):(out/'pairing-client-evidence.json').write_text(json.dumps(PairingHTTPTests.PAIRING_CLIENT_EVIDENCE,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({k:v for k,v in report.items() if k not in ('case_results','HTTP','lifecycles')}));raise SystemExit(0 if result.wasSuccessful() else 1)

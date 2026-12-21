@@ -1,0 +1,50 @@
+{
+  "status": "CONFIRMED_STATIC_SYSTEM_ELIGIBILITY_CAPABILITY_GAP_IN_FROZEN_R13_R15",
+  "r13_sha256": "df4804350045825a072a9f6bb4bb605c2de634eba9ea34ff1df05f1ffa55f4e3",
+  "r15_sha256": "889fd39395c7bcdbbbe5e59fd8ca9236fdaa5d35686c69b57c8eb422d3be617a",
+  "source_hashes": {
+    "identity_service.py": "d4bb988d67c885c10469aa6a5158df5820da053484d177fc33111893059f59b1",
+    "account_device_service.py": "e8453a22fef4bd16fffff1ab778efcd12d54fbeab71edc9e6bbd0850aa699401",
+    "album_service.py": "74db0610a83328385fec8ee10e43b45f2ce13cb6ddd306b19c89c1469d8897f7",
+    "extra_album_service.py": "aadcc0e74f43e24442de144a2957154d20fbd04a26ebc457d1e93647aaed3b91",
+    "media_service.py": "dd10dff567027d7e0589608689684cce923692af7dd61dc0380d8ca3819620cd",
+    "EXTRA-INTERFACE.json": "6ea003f84e739bacc840778837b08f2bd9eed0eecb1a3f6c8f639a832de472e2",
+    "test_extra_album_http.py": "6727821f1d0a005711ba6109b8252d49d0e4406217c54b9f4d7679b7cafc82cc",
+    "test_media_http.py": "3a46c235e9f31dd9878a4eb14806bdf4a3988b4d87ea4bfb428c2511dab7c8fd"
+  },
+  "facts": [
+    {
+      "layer": "provisioned identity",
+      "current": "USERS includes FIC-U-C but OWNERS only A/B; C has no owned device"
+    },
+    {
+      "layer": "login",
+      "current": "IdentityStore.login checks password but not qualified device ownership before issuing session"
+    },
+    {
+      "layer": "private gateway",
+      "current": "authenticate validates session/epoch/revocation/expiry but no global system-user qualification"
+    },
+    {
+      "layer": "photo target",
+      "current": "require_nonparticipant verifies identity_accounts plus participation state/revision; no device qualification predicate"
+    },
+    {
+      "layer": "photo content",
+      "current": "authorized_photo checks membership/current extra grant and media integrity; no initial system-user qualification"
+    },
+    {
+      "layer": "historical test",
+      "current": "inherited r13_01 asserts C.devices==[]; media_03 permits explicitly granted PNG for that C"
+    }
+  ],
+  "classification": "Requirement/coverage gap, not a claim that historical declared-scope HTTP results did not execute correctly",
+  "historical_results_preserved": {
+    "owner_frozen_r15_HTTP_tests": 39,
+    "owner_portable_checks": 38,
+    "new_runtime_tests_in_this_review": 0,
+    "independent_media_QA": "ongoing/pending final receipt; cannot count a device-less C case as system-eligibility acceptance"
+  },
+  "required_next_change": "new versioned candidate with actual server-controlled qualification and qualified A/B/C provisioning; invitation or extra photo approval cannot create eligibility",
+  "frozen_sources_or_receipts_modified": false
+}

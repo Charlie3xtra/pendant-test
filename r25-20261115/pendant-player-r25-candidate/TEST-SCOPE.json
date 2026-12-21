@@ -1,0 +1,15 @@
+{
+  "status": "CANDIDATE_INDEPENDENT_INTEGRATION_QA_PENDING",
+  "upstream_guard_revision": "A06_R3",
+  "upstream_module_QA": "SCOPED_PASS_WITH_LIMITATIONS",
+  "new_HTTP_tests": 9,
+  "source_HTTP": 236,
+  "source_portable_checks": 55,
+  "source_portable_HTTP": 25,
+  "client_tests_repeated": false,
+  "specialist_tests_repeated": false,
+  "format_scope": "OPAQUE_NO_ANCILLARY_V1_UNCHANGED",
+  "full_png_decoder": false,
+  "FixtureGateway_or_transaction_hooks_used": false,
+  "native_browser": false
+}

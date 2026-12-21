@@ -1,0 +1,21 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "pendant-record-mapping-slice-http/0.1",
+  "module_zip_sha256": "f805ae84cbe6855a7815556ca525eb4cde87d4ffe58bb38be987c8aa2cf9b569",
+  "max_contexts": 16,
+  "maintainer_id": "FIC-MAINTAINER-01",
+  "owner_bindings": {
+    "FIC-U-A": {
+      "device_id": "FIC-D-A",
+      "friend_id": "FIC-FRIEND-A"
+    },
+    "FIC-U-B": {
+      "device_id": "FIC-D-B",
+      "friend_id": "FIC-FRIEND-B"
+    }
+  },
+  "descriptor_only": true,
+  "public_catalog_update": false,
+  "production_defaults": false,
+  "integrated_player_generation": "R25_FULL_SOFTWARE_PLAYER"
+}

@@ -1,0 +1,60 @@
+{
+  "round": "r12-20261114",
+  "run1_official": {
+    "unit": "r12-album-contract",
+    "command": "python3 -B portable_album_contract.py --out <evidence>",
+    "result": "FAIL",
+    "checks": 0,
+    "exit_code": 1,
+    "evidence_dir": "/home/user/Projects/pendant-test/r12-20261114/evidence-run1-failed",
+    "root_cause": "provision_bridge.DEFAULT_NODE is a hardcoded Windows path; node_path() raises ValueError before any contract check runs",
+    "classification": "PACKAGE_ENVIRONMENT_DEFECT_NOT_SECURITY_REFUSAL",
+    "source_modified": false
+  },
+  "run2_diagnostic": {
+    "unit": "r12-album-diag",
+    "command": "PENDANT_SIM_NODE=/usr/bin/node python3 -B portable_album_contract.py --out <evidence>",
+    "note": "documented env override in provision_bridge.node_path(); no source change",
+    "exit_code": 0,
+    "duration_s": 6.18,
+    "started_at": "2026-11-14T20:56:34+08:00",
+    "finished_at": "2026-11-14T20:56:41+08:00",
+    "evidence_dir": "/home/user/Projects/pendant-test/r12-20261114/evidence-run2-node-override"
+  },
+  "isolation": {
+    "MemoryMax": "512M",
+    "MemoryHigh": "384M",
+    "CPUQuota": "100%",
+    "TasksMax": 64,
+    "LimitNOFILE": 4096
+  },
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": []
+}

@@ -1,0 +1,29 @@
+{
+  "base_r20_sha256": "e784e4883d5a9f2c9a541e542ef179503ac05c8d77aa6b434120ec034fbe96ff",
+  "added": [
+    "A06-PNG-SUBSET-PIN.json",
+    "PNG-SUBSET-PROFILE.json",
+    "R20-BASE-README.md",
+    "png_subset_fixtures.py",
+    "png_subset_process.py",
+    "png_subset_service.py",
+    "portable_png_subset.py",
+    "references/r19-interface-history/A06-INTERFACE-REVIEW.json.txt",
+    "references/r19-interface-history/R20-TEST-SCOPE.json.txt",
+    "test_png_subset_http.py",
+    "vendor/a06_png_r2/__init__.py",
+    "vendor/a06_png_r2/png_guard.py"
+  ],
+  "removed_or_retired": [
+    "A06-INTERFACE-REVIEW.json"
+  ],
+  "changed": [
+    "README.md",
+    "TEST-SCOPE.json",
+    "media_service.py",
+    "pairing-workbench.html"
+  ],
+  "unchanged": 575,
+  "stage": "CANDIDATE_INDEPENDENT_INTEGRATION_QA_PENDING",
+  "unified_authority_modules_unchanged": true
+}

@@ -1,0 +1,22 @@
+{
+  "evidence_level": "INTERFACE_PREPARATION_ONLY",
+  "new_video_cases": 12,
+  "affected_r18_regressions": [
+    "S10",
+    "S15",
+    "T01",
+    "T13",
+    "T14"
+  ],
+  "source_actual_HTTP": 553,
+  "upstream_specialist_tests_repeated_after_instruction": false,
+  "A08_SQLite_files_copied": false,
+  "A08_SQLite_imported": false,
+  "A08_SQLite_executed": false,
+  "core_identity_store": "EXISTING_R18_SQLITE",
+  "video_repository": "INJECTED_MEMORY_TEST_FAKE",
+  "video_durability_accepted": false,
+  "native_browser": false,
+  "actual_camera": false,
+  "A06_imported_or_executed": false
+}

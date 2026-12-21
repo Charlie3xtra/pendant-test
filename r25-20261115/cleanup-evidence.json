@@ -1,0 +1,89 @@
+{
+  "round": "r25-20261115",
+  "verification_timestamp": "2026-11-15T15:31:05+08:00",
+  "run": "FORMAL_BOUNDED_EXTERNAL_SUPERVISION",
+  "unit": "r25-record-playback",
+  "unit_state_after": "inactive",
+  "unit_collected": true,
+  "unit_result": "success / ExecMainStatus=0",
+  "supervision": {
+    "driver_has_global_timeout": false,
+    "external_guard": "systemd-run --user RuntimeMaxSec=900 + KillMode=control-group",
+    "MemoryMax": "512M",
+    "MemoryHigh": "384M",
+    "CPUQuota": "100%",
+    "TasksMax": 64,
+    "LimitNOFILE": 4096,
+    "instances": 1,
+    "timeout_is_not_proof_of_port_closure": true
+  },
+  "expected": {
+    "status": "PASS",
+    "driver_exit_code": 0,
+    "strict_parent_stderr_clean": true,
+    "scenario_count": 10,
+    "check_count": 107,
+    "actual_HTTP": 135,
+    "normal_service_lifecycles": 2,
+    "expected_old_generation_startup_exit1": 1
+  },
+  "observed_strict_run": {
+    "status": "PASS",
+    "driver_exit_code": 0,
+    "strict_parent_stderr_clean": true,
+    "scenario_count": 10,
+    "check_count": 107,
+    "actual_HTTP": 135,
+    "error": null
+  },
+  "expected_matches_observed": {
+    "status_PASS": true,
+    "driver_exit_0": true,
+    "stderr_clean_true": true,
+    "scenarios_10": true,
+    "checks_107": true,
+    "http_135": true,
+    "error_null": true
+  },
+  "all_expected_matched": true,
+  "processes_remaining": {
+    "r25_processes": 0,
+    "record_playback_processes": 0
+  },
+  "residue": "NONE",
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": [],
+  "new_loopback_listeners": [],
+  "remote_unchanged_after_retrieval": true,
+  "evidence_file_count": 27,
+  "cleanup_scope": "ONLY_THIS_ROUND_PROCESS_TREE_AND_TRANSIENT_UNIT",
+  "artifacts_deleted": false,
+  "note": "Port closure verified explicitly via listener-baseline diff and process scan, NOT inferred from the external RuntimeMaxSec guard."
+}

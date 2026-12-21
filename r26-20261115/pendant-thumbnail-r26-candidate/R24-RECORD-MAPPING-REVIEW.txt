@@ -1,0 +1,23 @@
+r24 新增统一认证唱片映射描述符接口候选
+
+基线是原字节r23 ZIP d8d88ce92cb184dad72e749894e2dc153b1811ee5d64ad702c094a4f77f49d70。
+模块固定输入f805ae84cbe6855a7815556ca525eb4cde87d4ffe58bb38be987c8aa2cf9b569，独立模块QA证据3e3f80f0c079eb1df41a3f47eb8050a8eb294f6601a35252ac8106188bed00c0，20组是18+2分次完成，模块验收范围不转移为本接口的独立验收。
+
+新增record_mapping_service.py将目录／资源解析边界加入继承r23的统一认证HTTP服务，仍提供r23既有路由。A/B的friend/device由固定服务端profile决定，当前系统资格与设备控制每次重查；C不增加唱片运行时，不能在请求中注入actor/friend/maintainer。目录按朋友隔离，10 regular+1 special，record/tag/track槽位稳定，内容和资源另外换版。
+新接口提供state、resolve、complete、remove、注入式bluetooth及原请求查询，只返回假资源描述。与旧播放引擎并存，不替换core.py或vendor/turntable/model.py，不生成SIM_START/SIM_STOP或真实播放命令，也没有新增朋友端UI／SDK。旧播放行为与新描述符不是完整联动；完整播放桥接仍未实现，特别内容／触发未核准，不推断开箱视频。
+
+维护仅为自有进程stdin控制mapping.lab-update，用固定虚构维护人调用已验CatalogStore.update；没有HTTP更新接口，没有朋友自助改歌权限，也不构成真实管理员认证。每朋友更新由模块SQLite事务/CAS保护。新增命令回执与目录共存于新mapping DB；解析状态只在进程内，回执提交失败恢复对应内存状态。该断言不扩大为主库／留存库／视频库／目录库全局原子性或网络副作用撤销。
+resolve返回的FIC resolution_id是当前会话的进程内解析引用，绑定当前设备控制revision和模块token代次／目录内容；跨账户、重登、重启、取下、蓝牙状态变化或目录更新不能用旧结果恢复。历史回执持久化时剔除resolution_id/content/resource，重复原request_id及查询只返回历史，不创建解析能力。结果未知只查原请求，不自动重发／排队。没有客户端SDK自动执行该规则的验收。
+启动必须显式--explicit-r24及新自有FIC根。mapping根包含实例/profile/core路径绑定、SQLite schema/application_id及单写者锁；旧核或错误profile、交换根不能自动收养／迁移。部分初始化失败保留证据并拒绝自动续接，不作断电恢复保证。
+
+运行：已有CPython3.14，完整解包，标准库；无需安装依赖或Node。
+启动新自有服务：python -B record_mapping_process.py --run-root /ABS/NEW/FIC-r24 --explicit-r24
+重复启动只接受同一已绑定根。STOP加换行会关闭自有服务及锁；不要对旧演示根运行。
+定向复现：python -B -W error::ResourceWarning run_record_mapping_validation.py --out /ABS/NEW/evidence
+--out必须不存在，运行器只启动自己的回环服务，不连接现有演示、服务器、真实设备或provider。
+
+本轮最终作者接入检查：7组、62条检查、49实际HTTP，两次正常自有服务生命周期均wait exit0、listener fileno=-1、线程停止、mapping/video仓储关闭。另3次预期拒绝启动均exit1且命中特定拒绝原因（第二写者、变更profile、无绑定旧核），未出现服务URL。严格包装器捕获解释器结束后的stderr，最终无ResourceWarning或Exception ignored。
+7组为主体／目录隔离、原请求与临时解析、special与目录更新、描述符生命周期、当前授权／回执回滚／加载源、真实进程保持、profile与拒绝收养。没有重跑作者30项／60检查、模块独立20组、r23完整测试或真实设备测试。
+准备运行单列：第一次7组60检查49HTTP通过；补强拒绝原因和严格资源检查后第二次7组62检查49HTTP，驱动自身创建旧库夹具未显式关闭SQLite，解释器退出时出现ResourceWarning。补closing并保留该告警转录后，第三次最终7/62/49及严格stderr检查通过。三轮不合并成21个新组；全部HTTP观察147，最终有效标准结果仍为49。候选服务runtime在这三轮之间未修改，仅测试驱动和严格包装器完善。第二轮父进程告警只有工具输出转录，不伪称原始stderr文件。
+
+当前是独立下一版的作者候选，新增HTTP／回执／上下文适配仍待独立集成QA，未称稳定发行、原生浏览器或生产通过。语音HTTP r2未接入；仍沿用r23的FakeProvider，不改变其预算、取消和不自动确认发送。PNG缩略图、EXIF及自动时地匹配缺口不变。所有r22/r23文件及既有服务保持原状。

@@ -1,0 +1,18 @@
+{
+  "a03_candidate": {
+    "source_zip_sha256": "aee74a4f0b18731e78088dd841e613bf00c667ba32fbfb63f511210c5922ec84",
+    "files": {
+      "adapter.py": "f2d30adbfba98dee4169a9dffaa860d21cfbaff8f02cf3c4683c4414898b9f68",
+      "voice_runtime.py": "f0ac71a1f142d67607fea2eb48ba5eba88ae9ec5e9b5a809c5b2ca299eea898e",
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "a05_candidate": {
+    "source_zip_sha256": "6be87a789bdbfd4b5501453e0874195213f0b8415153655758dc2ff48e380b12",
+    "files": {
+      "contract.json": "d10df8e9432cfe62916ec2e5b00053c09c3c559164bbf9ca301510283af2eb46",
+      "retention.py": "2e0cb1f01edba050c6adc0e3e947cdef6257e0bec7909356ed785c09b4ed0d8f",
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "pendant-pairing-video-fixture-http/0.1",
+  "evidence_status": "INTERFACE_PREPARATION_NOT_RELEASE_ACCEPTED",
+  "repository_kind": "INJECTED_MEMORY_TEST_FAKE",
+  "durability_accepted": false,
+  "invite_ttl_seconds": 120,
+  "handle_ttl_seconds": 60,
+  "frame_duration_seconds": 12,
+  "explicit_pair_facts": [
+    {
+      "creator": "FIC-U-A",
+      "target": "FIC-U-B",
+      "revision": 1,
+      "rule": "FIC-EXPLICIT-PAIR-AB"
+    }
+  ],
+  "not_production_defaults": true
+}

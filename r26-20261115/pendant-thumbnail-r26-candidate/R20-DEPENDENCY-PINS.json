@@ -1,0 +1,14 @@
+{
+  "candidate": "r20",
+  "stage": "SQLITE_ADAPTER_CANDIDATE_INDEPENDENT_QA_PENDING",
+  "base_r19_zip_sha256": "4a9d07be1aad3e221170396fc0ce5babe71b930a94cce432c956c13930189d54",
+  "A08_source_zip_sha256": "eabe133657444d3d23b60c81018c113209151991536f6be8f557df36644b7cfd",
+  "A08_evidence_zip_sha256": "468bb0b7fa8e52174b0708982d223ca5df10828b04c73cff78326b2cd244afc0",
+  "backend_sha256": "0470fccf4bb7286910277f1ce6887349bd8b60bc68da754e87c6227b5ce92302",
+  "backend": "vendor/a08_sqlite_cleanup/synthetic_backend.py",
+  "actual_SQLite_adapter": true,
+  "independent_QA_accepted": false,
+  "real_video": false,
+  "production_authentication": false,
+  "A06_integrated": false
+}

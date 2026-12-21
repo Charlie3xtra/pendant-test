@@ -1,0 +1,16 @@
+P1仍开放：HTTP 503处理后仍可在RAM离线时SQL提交
+本次源码版本/哈希与最新证据：evidence/error-new-E05/results.json。
+HTTP离线请求响应：{'status': 503, 'content_type': 'application/json; charset=utf-8', 'response': {'error': 'LOCAL_STORE_UNAVAILABLE'}, 'elapsed_s': 5.5681276000104845}
+RAM在线=False；SQL在线=1。
+释放自有SQLite写锁，不联网；旧预览确认返回COMMITTED_SIMULATED，计数[1, 0, 0]。
+因此结构化503本身没有消除此跨状态域门禁问题。UI归属修复、取消、SQL忙confirm错误恢复已分别通过，不与此P1混算。
+全部为QA私有端口/FIC数据库，无现网或真实设备。可重复命令见P1-ALERT.txt，使用--case E05和新的--out。
+本次关键源码哈希：{
+  "local_interactive.py": "8029e2c37fee97597909b140ba3bc34c84d4c8b201973191b00b4d3f5f8cd104",
+  "vendor/a06_localhttp/service.py": "1e81d1afddedd10a895da4af8dd0e87a239e0c4ceefc2f57cf7e0686bcb36731",
+  "interactive-interface.json": "b34f44cb267210bcbf75e8875ba7982f16df7bc6f76afe26a01d75c254fbd087",
+  "interactive-client.js": "268774cbabe66f2a7060ee15d6757c5f2a2dde3070abe78809ea83e847adedbc",
+  "core.py": "cea777c0f0eaa95615a73a043e796cd23ba077fb1b6cad9c838a184874874913",
+  "store_compat.py": "0119e44f47855d85855e94b08aa8b66351ff10202e5decc80be849a6c3370286",
+  "receipt-selection.js": "0ddc114c614c221349737259f1d0998627aef134067cb3a327e7cf34c6e81fb0"
+}

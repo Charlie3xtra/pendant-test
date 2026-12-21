@@ -1,0 +1,78 @@
+{
+  "input_sha256": "1eae8e4d8db1f68afee78935de465633397df57859e6ed927c937f94c9ecf9e1",
+  "status": "READ_ONLY_API_REVIEW_NOT_IMPORTED_OR_EXECUTED",
+  "independent_QA": "PENDING",
+  "API": {
+    "png_guard.py": [
+      {
+        "kind": "class",
+        "name": "Limits",
+        "methods": []
+      },
+      {
+        "kind": "class",
+        "name": "InvalidPNG",
+        "methods": []
+      },
+      {
+        "kind": "function",
+        "signature": "code",
+        "name": "fail"
+      },
+      {
+        "kind": "function",
+        "signature": "a, b, c",
+        "name": "paeth"
+      },
+      {
+        "kind": "function",
+        "signature": "raw, expected_sha256, limits=Limits()",
+        "name": "inspect_png"
+      }
+    ],
+    "fixture_gateway.py": [
+      {
+        "kind": "class",
+        "name": "MediaUnavailable",
+        "methods": []
+      },
+      {
+        "kind": "class",
+        "name": "FixtureGateway",
+        "methods": [
+          {
+            "name": "__init__",
+            "args": "self, path"
+          },
+          {
+            "name": "upload",
+            "args": "self, principal, activity, raw, expected_sha"
+          },
+          {
+            "name": "read",
+            "args": "self, principal, activity, pid"
+          }
+        ]
+      }
+    ]
+  },
+  "bridge": {
+    "validation_port": "inspect_png(raw, expected_sha256, explicit_limits)",
+    "reject_fixture_gateway_as_unified_authority": true,
+    "required_unified_checks": [
+      "Current server session and require_system_user owner facts",
+      "Uploader current activity membership before validation/insert",
+      "authorized_photo current member old/new sequence and exact uploader expansion",
+      "Nonparticipant single-resource extra-grant checks remain separate",
+      "Read rechecks qualification/ACL and strict bytes BLOB/hash/PNG validation",
+      "Original resource/receipt/dedup/version facts remain in unified store; no duplicate users/members/photo_acl DB"
+    ]
+  },
+  "limits": "A06 Limits defaults are experiments; any integration supplies explicit limits, not product defaults",
+  "excluded": [
+    "Interlaced PNG/APNG/unknown ancillary cases outside declared guard",
+    "Real media/native browser/production security decoder",
+    "Replacing unified system qualification/album ACL with fixture users/members tables"
+  ],
+  "integration_gate": "Independent QA first, then a new candidate and actual HTTP original-byte/old-photo/qualification regressions"
+}

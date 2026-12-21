@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-15",
+  "status": "PASS_SCOPED_FINAL_INDEPENDENT_R26_SYNTHETIC_THUMBNAIL_INCREMENT",
+  "SUT_sha256": "05527e51e8b71b5c5a39d02c34d1d90e76ab22e0ff4becdd1cddf8253e0b0bc4",
+  "QA_archive_sha256": "c770828cd5c54bc4119410db630fd969d6e0e595417f34fe67f5e099a093b7b0",
+  "QA_archive_bytes": 9082893,
+  "members": 555,
+  "manifest_rows": 554,
+  "CRC_and_all_manifest_hashes_verified": true,
+  "embedded_SUT_exact_bytes_and_SHA_verified": true,
+  "receipt_archive_and_source_bytes_equal": true,
+  "receipt_file": "pendant-thumbnail-r26-independent-qa-receipt.txt",
+  "receipt_sha256": "8cc36b7460cf8e2d81ab02d6f2d32944880e18ae8090384d152a3eeb7c243002",
+  "receipt_bytes": 7066,
+  "groups_across_runs": 8,
+  "checks": 792,
+  "actual_HTTP": 351,
+  "adopted_normal_lifecycles": 11,
+  "single_full_suite": false,
+  "adopted_runs": [
+    {
+      "run": "busy-revoke-05",
+      "checks": 58,
+      "checks_pass": 58,
+      "all_pass": true,
+      "actual_HTTP": 30,
+      "lifecycles": 3,
+      "states": 14,
+      "error": null
+    },
+    {
+      "run": "cache-faults-04",
+      "checks": 79,
+      "checks_pass": 79,
+      "all_pass": true,
+      "actual_HTTP": 33,
+      "lifecycles": 2,
+      "states": 13,
+      "error": null
+    },
+    {
+      "run": "capacity-04",
+      "checks": 184,
+      "checks_pass": 184,
+      "all_pass": true,
+      "actual_HTTP": 77,
+      "lifecycles": 1,
+      "states": 40,
+      "error": null
+    },
+    {
+      "run": "current-facts-04",
+      "checks": 69,
+      "checks_pass": 69,
+      "all_pass": true,
+      "actual_HTTP": 29,
+      "lifecycles": 1,
+      "states": 12,
+      "error": null
+    },
+    {
+      "run": "http-boundaries-04",
+      "checks": 49,
+      "checks_pass": 49,
+      "all_pass": true,
+      "actual_HTTP": 38,
+      "lifecycles": 1,
+      "states": 9,
+      "error": null
+    },
+    {
+      "run": "late-members-03",
+      "checks": 132,
+      "checks_pass": 132,
+      "all_pass": true,
+      "actual_HTTP": 61,
+      "lifecycles": 1,
+      "states": 21,
+      "error": null
+    },
+    {
+      "run": "nonparticipant-02",
+      "checks": 63,
+      "checks_pass": 63,
+      "all_pass": true,
+      "actual_HTTP": 28,
+      "lifecycles": 1,
+      "states": 10,
+      "error": null
+    },
+    {
+      "run": "pixels-02",
+      "checks": 158,
+      "checks_pass": 158,
+      "all_pass": true,
+      "actual_HTTP": 55,
+      "lifecycles": 1,
+      "states": 18,
+      "error": null
+    }
+  ],
+  "all_retained_runs": {
+    "HTTP": 474,
+    "check_records": 992,
+    "normal_lifecycles": 23,
+    "observed_states": 211
+  },
+  "author_run_separate": {
+    "groups": 8,
+    "checks": 244,
+    "HTTP": 241,
+    "rerun_here": false
+  },
+  "early_records_preserved_not_added_to_final": [
+    {
+      "run": "attempt-01",
+      "HTTP": 56,
+      "checks": 80,
+      "lifecycles": 8,
+      "cause": "QA expected create200; actual201 correct"
+    },
+    {
+      "run": "late-members-02",
+      "HTTP": 24,
+      "checks": 44,
+      "lifecycles": 1,
+      "cause": "QA expected album403 to be media404"
+    },
+    {
+      "run": "current-facts-03",
+      "HTTP": 14,
+      "checks": 22,
+      "lifecycles": 1,
+      "cause": "QA confused active control with owner qualification"
+    },
+    {
+      "run": "busy-revoke-04",
+      "HTTP": 29,
+      "checks": 54,
+      "lifecycles": 2,
+      "status": "PASS_SUPERSEDED_BY_HOLD_LOCK_RESTART05"
+    }
+  ],
+  "QA_reported_postrun": {
+    "cold_SQLite_integrity_ok": 76,
+    "ledger_or_durable_intent_body_hashes": 122,
+    "PNG_response_files_reopened": 86,
+    "analytic_pixel_observations": 85,
+    "normal_processes_wait_exit0": 23,
+    "normal_stderr_empty": true,
+    "all_ports_released": true
+  },
+  "this_task_did_not_reopen_SQLite_or_repeat_tests": true,
+  "candidate_imported": false,
+  "server_executed": false,
+  "rejected_QA_dispatch_retried": false,
+  "original_rejection_records_preserved": true,
+  "source_QA_folder": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-14\\smart-pendant-blackbox-qa\\outputs\\thumbnail-r26-independent-qa",
+  "scope": "synthetic opaque PNG thumbnail/current original authorization only",
+  "not_claimed": [
+    "full r25/voice regression",
+    "browser",
+    "real images",
+    "hardware",
+    "real sound",
+    "Linux/server execution",
+    "production parameters",
+    "cross-DB global atomic snapshot"
+  ]
+}

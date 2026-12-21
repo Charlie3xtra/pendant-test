@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-15",
+  "status": "PASS_DECLARED_FULL_SYNTHETIC_SOFTWARE_CHAIN_SCOPE",
+  "SUT_sha256": "57d07a75593cfd501a94367270dd0c15a2c53216c9be7c0d2a27732e858fe5b5",
+  "QA_archive_source": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-14\\smart-pendant-blackbox-qa\\outputs\\record-player-r25-independent-qa\\backup\\record-player-r25-independent-qa-stage-01.zip",
+  "QA_archive_sha256": "21f1a528211f20f66318a72dd3733dd02b38145751072f78cef2cf3eb85a5867",
+  "QA_archive_bytes": 16033230,
+  "members": 388,
+  "manifest_rows": 387,
+  "CRC_and_all_member_hashes_and_embedded_SUT_verified": true,
+  "receipt_name": "pendant-player-r25-independent-qa-receipt.txt",
+  "receipt_sha256": "4489ad8b4920933a7abee2f9613dee7506f638f6d2f484921f23728fd5d18368",
+  "receipt_bytes": 9558,
+  "groups_across_runs": 7,
+  "checks": 309,
+  "actual_HTTP": 189,
+  "single_full_suite": false,
+  "adopted_runs": [
+    "02 six groups",
+    "updates-04 one corrected group"
+  ],
+  "updates_04": {
+    "checks": 62,
+    "HTTP": 37,
+    "service_processes": 2,
+    "PCM_prefix_frames": 1000,
+    "post_restart_PCM_frames": 8000
+  },
+  "normal_service_lifecycles_exit0": 8,
+  "expected_negative_startup_processes_exit1": 3,
+  "all_ready_observations_including_repeated_bad_QA_sequence": {
+    "HTTP": 227,
+    "normal_service_lifecycles": 10
+  },
+  "original_QA_errors_preserved": true,
+  "upstream_QA_cold_databases_opened_here": false,
+  "new_tests_executed_here": false,
+  "server_execution_here": false,
+  "real_audio_hardware_browser_accepted": false
+}

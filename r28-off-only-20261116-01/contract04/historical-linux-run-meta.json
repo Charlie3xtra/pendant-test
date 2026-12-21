@@ -1,0 +1,57 @@
+{
+  "round": "r13-20261114",
+  "unit": "r13-extra-album-contract",
+  "run": "FIRST_ROUND_NO_ENV_INJECTION",
+  "command": "python3 -B portable_extra_album_contract.py --out <evidence>",
+  "env_injected": false,
+  "path_modified": false,
+  "pre_run_env_probe": [
+    "PENDANT_SIM_NODE : <UNSET>",
+    "which node       : /usr/bin/node",
+    "node --version   : v24.22.1",
+    "python3          : /usr/bin/python3"
+  ],
+  "exit_code": 0,
+  "duration_s": 9.69,
+  "started_at": "2026-11-14T22:29:05+08:00",
+  "finished_at": "2026-11-14T22:29:15+08:00",
+  "isolation": {
+    "MemoryMax": "512M",
+    "MemoryHigh": "384M",
+    "CPUQuota": "100%",
+    "TasksMax": 64,
+    "LimitNOFILE": 4096,
+    "instances": 1
+  },
+  "source_files_hashed": 368,
+  "source_stable": true,
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": []
+}

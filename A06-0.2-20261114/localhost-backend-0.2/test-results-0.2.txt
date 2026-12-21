@@ -1,0 +1,21 @@
+A06 localhost 0.2 synthetic HTTP — 2026-11-14
+Actual command: <existing Python 3.14.10> -B outputs/localhost-backend-0.2/test_http.py
+Execution: formally approved require_escalated, localhost 127.0.0.1, isolated fictional SQLite databases. No real server, credentials or data.
+
+Initial run: 9 tests OK, with ResourceWarning for unclosed HTTPError objects. The new test closes these objects, and standalone handler additionally treats JSON recursion as invalid; final run follows.
+
+test_concurrent_confirm_commits_once_and_query_recovers (__main__.HTTPTests.test_concurrent_confirm_commits_once_and_query_recovers) ... ok
+test_concurrent_same_key_conflict (__main__.HTTPTests.test_concurrent_same_key_conflict) ... ok
+test_confirmation_binding_and_idempotency (__main__.HTTPTests.test_confirmation_binding_and_idempotency) ... ok
+test_invalid_requests_return_json_and_service_survives (__main__.HTTPTests.test_invalid_requests_return_json_and_service_survives) ... ok
+test_offline_and_disconnect_no_automatic_queue (__main__.HTTPTests.test_offline_and_disconnect_no_automatic_queue) ... ok
+test_preview_replay_shape_and_disconnected_revision (__main__.HTTPTests.test_preview_replay_shape_and_disconnected_revision) ... ok
+test_restart_receipts_and_query (__main__.HTTPTests.test_restart_receipts_and_query) ... ok
+test_revoke_before_commit_or_delivery (__main__.HTTPTests.test_revoke_before_commit_or_delivery) ... ok
+test_sqlite_write_lock_returns_503_then_recovers (__main__.HTTPTests.test_sqlite_write_lock_returns_503_then_recovers) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 9.302s
+
+OK
+Exit 0. This tests standalone localhost, not the unified r4 wrapper, real authentication, actual hardware or production services.

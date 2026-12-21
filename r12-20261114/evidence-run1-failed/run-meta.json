@@ -1,0 +1,50 @@
+{
+  "round": "r12-20261114",
+  "unit": "r12-album-contract",
+  "command": "python3 -B portable_album_contract.py --out <new absolute evidence dir>",
+  "working_directory": "/home/user/Projects/pendant-test/r12-20261114/pendant-expression-r12",
+  "evidence_dir": "/home/user/Projects/pendant-test/r12-20261114/evidence",
+  "isolation": {
+    "MemoryMax": "512M",
+    "MemoryHigh": "384M",
+    "CPUQuota": "100%",
+    "TasksMax": 64,
+    "LimitNOFILE": 4096,
+    "instances": 1
+  },
+  "exit_code": 0,
+  "duration_s": 1.01,
+  "started_at": "2026-11-14T20:55:54+08:00",
+  "finished_at": "2026-11-14T20:55:55+08:00",
+  "source_files_hashed": 317,
+  "source_stable": true,
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": []
+}

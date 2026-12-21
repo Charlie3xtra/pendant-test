@@ -1,0 +1,73 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "version": "contact-message-fic/0.1",
+  "revision": "FIC-CONTACT-PROFILE-1",
+  "description": "Explicit per-case synthetic permission facts; no general friendship/directionality policy",
+  "directories": {
+    "FIC-U-A": [
+      {
+        "id": "FIC-CONTACT-A-B",
+        "target": "FIC-U-B",
+        "label": "虚构乙 · B"
+      },
+      {
+        "id": "FIC-CONTACT-A-C",
+        "target": "FIC-U-C",
+        "label": "虚构丙 · 未实现消息运行时"
+      },
+      {
+        "id": "FIC-CONTACT-A-B-DENY",
+        "target": "FIC-U-B",
+        "label": "虚构乙 · 明确拒绝样例"
+      },
+      {
+        "id": "FIC-CONTACT-A-B-UNSET",
+        "target": "FIC-U-B",
+        "label": "虚构乙 · 未配置许可样例"
+      }
+    ],
+    "FIC-U-B": [
+      {
+        "id": "FIC-CONTACT-B-A",
+        "target": "FIC-U-A",
+        "label": "虚构甲 · A"
+      }
+    ],
+    "FIC-U-C": []
+  },
+  "permissions": [
+    {
+      "owner": "FIC-U-A",
+      "entry": "FIC-CONTACT-A-B",
+      "decision": "ALLOW",
+      "revision": 1,
+      "rule": "FIC-EXPLICIT-AB-ALLOW"
+    },
+    {
+      "owner": "FIC-U-A",
+      "entry": "FIC-CONTACT-A-C",
+      "decision": "ALLOW",
+      "revision": 1,
+      "rule": "FIC-EXPLICIT-AC-ALLOW-NO-RUNTIME"
+    },
+    {
+      "owner": "FIC-U-A",
+      "entry": "FIC-CONTACT-A-B-DENY",
+      "decision": "DENY",
+      "revision": 1,
+      "rule": "FIC-EXPLICIT-AB-DENY"
+    },
+    {
+      "owner": "FIC-U-B",
+      "entry": "FIC-CONTACT-B-A",
+      "decision": "ALLOW",
+      "revision": 1,
+      "rule": "FIC-EXPLICIT-BA-ALLOW"
+    }
+  ],
+  "experimental_config": {
+    "max_text_codepoints": 256,
+    "preview_ttl_seconds": 120
+  },
+  "not_production_defaults": true
+}

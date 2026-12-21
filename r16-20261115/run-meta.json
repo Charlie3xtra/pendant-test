@@ -1,0 +1,59 @@
+{
+  "round": "r16-20261115",
+  "unit": "r16-media-contract",
+  "run": "FIRST_ROUND_NO_NODE_INJECTION",
+  "command": "python3 -B portable_media_contract.py --out <evidence>",
+  "env_injected": false,
+  "path_modified": false,
+  "expected_checks_from_frozen_script": 43,
+  "expected_derivation": "3 checks inside stop() x 2 children = 6, plus 37 main-body = 43",
+  "qa_independent_checks_not_used_as_expectation": 324,
+  "pre_run_env_probe": [
+    "PENDANT_SIM_NODE : <UNSET>",
+    "which node       : /usr/bin/node",
+    "node --version   : v24.22.1"
+  ],
+  "exit_code": 0,
+  "duration_s": 9.78,
+  "started_at": "2026-11-15T02:30:52+08:00",
+  "finished_at": "2026-11-15T02:31:02+08:00",
+  "isolation": {
+    "MemoryMax": "512M",
+    "MemoryHigh": "384M",
+    "CPUQuota": "100%",
+    "TasksMax": 64,
+    "LimitNOFILE": 4096,
+    "instances": 1
+  },
+  "source_files_hashed": 434,
+  "source_stable": true,
+  "public_listeners_before": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "public_listeners_after": [
+    "*:3000",
+    "*:3001",
+    "*:8989",
+    "*:9090",
+    "0.0.0.0:22",
+    "0.0.0.0:5355",
+    "0.0.0.0:5970",
+    "0.0.0.0:6767",
+    "0.0.0.0:8443",
+    "0.0.0.0:8787",
+    "[::]:22",
+    "[::]:5355"
+  ],
+  "new_public_listeners": []
+}

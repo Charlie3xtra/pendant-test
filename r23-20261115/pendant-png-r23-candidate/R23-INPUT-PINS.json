@@ -1,0 +1,22 @@
+{
+  "base_r22_sha256": "9dd12760d2ccc184fc325e07c408977ea48be3d60317b8e9e32a7d1db372ee04",
+  "sha256": "c2c7246ebb8f145af5877bb86f72a9ec7904c174dedfe8df889981a8a30703b5",
+  "byte_size": 298678,
+  "members": 786,
+  "manifest_entries": 785,
+  "all_manifest_hashes_and_bytes_verified": true,
+  "module_scope": "SCOPED_PASS_WITH_LIMITATIONS",
+  "checks": 34,
+  "synthetic_PNG_vectors": 754,
+  "gateway_connections_closed": 36,
+  "leaks": 0,
+  "unified_acceptance": false,
+  "source_zip_sha256": "4ab20327fd718042ed7068137fc321569b4cf1d23ac980ee2ada8f02d55b41a6",
+  "source_guard_sha256": "22adb36aba0e25b83a7cb380cedd9c9d947b80d7d65dcf49cfcd52ab272a3618",
+  "upstream_tests_repeated_here": false,
+  "only_guard_added": true,
+  "FixtureGateway_or_transaction_hooks_imported": false,
+  "format_policy": "OPAQUE_NO_ANCILLARY_V1_UNCHANGED",
+  "unified_candidate_status": "INDEPENDENT_INTEGRATION_QA_PENDING",
+  "client_or_time_guard_changes": false
+}

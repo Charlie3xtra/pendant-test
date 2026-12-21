@@ -1,0 +1,176 @@
+{
+  "schema": "r26-thumbnail-server-portable-handoff/1",
+  "date": "2026-11-15",
+  "execution_status": "NOT_EXECUTED_SERVER_OR_NEW_SUT_TESTS_THIS_TURN",
+  "gate_status": "FROZEN_SUT_AND_VERIFIED_FINAL_SAME_HASH_QA_READY_FOR_DSH",
+  "candidate": {
+    "file": "pendant-thumbnail-r26-candidate-01.zip",
+    "sha256": "05527e51e8b71b5c5a39d02c34d1d90e76ab22e0ff4becdd1cddf8253e0b0bc4",
+    "bytes": 7752873,
+    "members": 825,
+    "manifest_rows": 824
+  },
+  "final_QA": {
+    "status": "PASS_SCOPED_FINAL_INDEPENDENT_R26_SYNTHETIC_THUMBNAIL_INCREMENT",
+    "verified_same_SUT": true,
+    "SUT_sha256": "05527e51e8b71b5c5a39d02c34d1d90e76ab22e0ff4becdd1cddf8253e0b0bc4",
+    "receipt_file": "QA-FIXED-RECEIPT.txt",
+    "receipt_sha256": "8cc36b7460cf8e2d81ab02d6f2d32944880e18ae8090384d152a3eeb7c243002",
+    "archive_sha256": "c770828cd5c54bc4119410db630fd969d6e0e595417f34fe67f5e099a093b7b0",
+    "archive_bytes": 9082893,
+    "archive_included_in_server_packet": false,
+    "groups_across_runs": 8,
+    "checks": 792,
+    "HTTP": 351,
+    "adopted_normal_lifecycles": 11,
+    "single_full_suite": false,
+    "adopted_runs": [
+      "busy-revoke-05",
+      "cache-faults-04",
+      "capacity-04",
+      "current-facts-04",
+      "http-boundaries-04",
+      "late-members-03",
+      "nonparticipant-02",
+      "pixels-02"
+    ]
+  },
+  "entry": {
+    "file": "run_thumbnail_validation.py",
+    "sha256": "a9e01de7f32239e11e37e3b61cda4a51bc241789623d970a41078467bcd9cd4d",
+    "cwd": "/ABS/EXTRACTED_R26",
+    "argv": [
+      "/ABS/EXISTING_CPYTHON_3_14",
+      "-B",
+      "-W",
+      "error::ResourceWarning",
+      "/ABS/EXTRACTED_R26/run_thumbnail_validation.py",
+      "--out",
+      "/ABS/NEW_R26_THUMBNAIL_EVIDENCE"
+    ]
+  },
+  "preflight": {
+    "file": "CHECK-FILES.py",
+    "read_only": true,
+    "imports_candidate": false,
+    "argv": [
+      "/ABS/EXISTING_CPYTHON_3_14",
+      "-B",
+      "/ABS/SERVER_PACKET/CHECK-FILES.py",
+      "--packet-root",
+      "/ABS/SERVER_PACKET",
+      "--source-root",
+      "/ABS/EXTRACTED_R26"
+    ]
+  },
+  "environment": {
+    "interpreter": "existing CPython3.14; author and independent QA executed Windows3.14.10; Linux/server NOT_EXECUTED here",
+    "stdlib": [
+      "sqlite3 with WAL/transactions/foreign keys/URI",
+      "zlib/struct for bounded PNG",
+      "hashlib including pbkdf2_hmac",
+      "http.server/urllib/socket",
+      "subprocess/threading/queue",
+      "pathlib/json/io/base64",
+      "wave for inherited fake player",
+      "fcntl on POSIX or msvcrt on Windows"
+    ],
+    "required_capabilities": [
+      "read exact complete 825-file package without newline conversion",
+      "new writable absolute evidence root outside source; no existing output adoption",
+      "regular nonlinked paths and single-link files",
+      "loopback127.0.0.1 ephemeral bind",
+      "own subprocess spawn/wait and stdio pipes",
+      "SQLite/file exclusive locks",
+      "fsync and atomic replace"
+    ],
+    "not_required_for_this_exact_entry": [
+      "Node execution",
+      "pip/npm/dependency installation",
+      "external APIs or internet",
+      "image library/ffmpeg",
+      "audio devices",
+      "GPU/Bluetooth/NFC/motor/hardware",
+      "browser",
+      "real user pictures"
+    ]
+  },
+  "expected_author_portable_result": {
+    "receipt": "thumbnail-validation-receipt.json",
+    "result": "PASS",
+    "entry_exit_code": 0,
+    "groups_passed": 8,
+    "checks_total": 244,
+    "actual_HTTP": 241,
+    "source_unchanged": true,
+    "error": null,
+    "cleanup_error": null,
+    "normal_service_lifecycles_wait_exit0": 3,
+    "R26_lifecycles": 2,
+    "new_owned_R25_negative_fixture_preparation_lifecycles": 1,
+    "expected_rejected_startups_exit1": 2,
+    "normal_process_stderr_empty": true,
+    "negative_errors": [
+      "EXACT_EXPLICIT_R26_THUMBNAIL_PROFILE_REQUIRED",
+      "R26_NEW_CORE_REQUIRED_NO_R25_ADOPTION"
+    ],
+    "not_independent_suite_counts": "8/792/351 belongs to existing independent QA, not the server run"
+  },
+  "supervision": {
+    "whole_job_timeout_in_entry": false,
+    "DSH_bounded_job_supervision_required": true,
+    "known_local_bounds_seconds": {
+      "HTTP": 8,
+      "startup_queue": 15,
+      "private_control_queue": 10,
+      "normal_process_wait": 15,
+      "reader_join": 3,
+      "negative_subprocess_run": 15,
+      "exception_kill_wait": 5
+    },
+    "cleanup": "confirm own PIDs exited, loopback ports no listener, listener_fileno=-1/thread false, repos and fake outputs closed, R26 cache closed/entries0/bytes0",
+    "failure": "preserve original error and partial evidence; no blind rerun, source fix, privilege change or forced PASS; supervise only own process tree"
+  },
+  "return_evidence": {
+    "files": [
+      "supervisor argv/cwd/interpreter/version/exit/deadline",
+      "parent stdout/stderr",
+      "thumbnail-validation-receipt.json",
+      "source-audit.json",
+      "FIC-source-*.png",
+      "FIC-thumb-*.png",
+      "process-1..3.stdout.txt",
+      "process-1..3.stderr.txt",
+      "negative-profile.stderr.txt",
+      "negative-generation.stderr.txt",
+      "FIC-bad-profile.json",
+      "failure-traceback.txt if produced"
+    ],
+    "roots": [
+      "FIC-R26",
+      "FIC-owned-r25-negative-fixture",
+      "FIC-reject-profile including absence of core"
+    ],
+    "each_full_root": [
+      "FIC-core.sqlite",
+      "FIC-plan/retention.sqlite3",
+      "FIC-video/pairing.sqlite",
+      "FIC-mapping/FIC-record-mapping.sqlite",
+      "all existing WAL/SHM",
+      "profile/instance binding markers",
+      "safety/time-floor/lease files"
+    ],
+    "archive_rule": "stop all own writers first, preserve full evidence tree original bytes, SHA manifest and archive SHA; record missing sidecars as absent; no global cross-DB atomic snapshot claim"
+  },
+  "policy_boundaries": [
+    "synthetic unchanged OPAQUE_NO_ANCILLARY_V1 only",
+    "thumbnail shares current original ACL/qualification even on cache hit",
+    "no new friend/activity/face policy",
+    "no EXIF/time-location matching",
+    "no production thumbnail parameters selected",
+    "no new voice HTTP integration",
+    "playback pending decisions unchanged",
+    "already delivered bytes not remotely erased",
+    "servers only through DSH dedicated execution; coordinator handoff only in this task"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "date_client": "2026-11-15",
+  "timezone": "Asia/Shanghai",
+  "result": "PRIMARY_BYTE_ACL_FLOWS_PASS_WITH_ONE_P2_STORAGE_FAULT_CONTRACT_DEFECT",
+  "full_candidate_acceptance": false,
+  "candidate_zip_sha256": "889fd39395c7bcdbbbe5e59fd8ca9236fdaa5d35686c69b57c8eb422d3be617a",
+  "input_members": 404,
+  "manifest_rows": 403,
+  "selected_source_files": 39,
+  "loaded_Python_modules_each_lifecycle": 23,
+  "actual_HTTP": 147,
+  "primary_checks_pass": 207,
+  "ordinary_storage_integrity_fault_checks_pass": 20,
+  "storage_type_fault_checks": 7,
+  "storage_type_fault_checks_pass": 6,
+  "storage_type_fault_checks_fail": 1,
+  "total_check_results": 234,
+  "total_pass": 233,
+  "total_fail": 1,
+  "independent_evidence_invariants": 73,
+  "evidence_consistent": true,
+  "original_PNG_reads_verified": 19,
+  "fixed_PNG_files": 2,
+  "original_each_bytes": 98,
+  "source_PNG_hashes": [
+    {
+      "fixture_id": "FIC-PIXELS-A",
+      "byte_count": 98,
+      "sha256": "c2cf7013aa9fdbc8f8127fe2d2dd6043211a40503a9aaed7e67de023e8f478c5",
+      "IHDR": [
+        16,
+        16,
+        8,
+        6,
+        0,
+        0,
+        0
+      ],
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "all_chunk_CRC_valid": true,
+      "decompressed_scanlines": 1040,
+      "location_EXIF_chunks_present": false
+    },
+    {
+      "fixture_id": "FIC-PIXELS-B",
+      "byte_count": 98,
+      "sha256": "88ba0754cb5138a344bcbc6c21cb8af3c7e73d65dab597d40cbf77786c60e389",
+      "IHDR": [
+        16,
+        16,
+        8,
+        6,
+        0,
+        0,
+        0
+      ],
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "all_chunk_CRC_valid": true,
+      "decompressed_scanlines": 1040,
+      "location_EXIF_chunks_present": false
+    }
+  ],
+  "own_DBs": 3,
+  "service_lifecycles": 5,
+  "all_services_waited_exit0": true,
+  "all_proxies_closed": true,
+  "new_finding": "NEW-FINDING-FOR-UNIQUE-OWNER.json",
+  "real_user_media_A08_DOM_browser_actual_Linux": "NOT_EXECUTED",
+  "owner_39tests519requests_38contracts47requests_counted_as_QA": false,
+  "frozen_candidate_modified": false,
+  "r13_frozen_unchanged": true,
+  "root": "C:\\Users\\Charlie\\Documents\\Codex\\2026-11-14\\smart-pendant-blackbox-qa\\outputs\\media-r15-independent-qa",
+  "receipt": "QA-R15-RECEIPT.txt",
+  "publication": "Own evidence for authorized orchestrator/unique writer to poll; no cross-chat message sent."
+}
